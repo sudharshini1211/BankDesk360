@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>T15 Staff: SLA warning / escalation (BBB-56, BBB-57). Related to Case; Previous_Owner__c set by BD360 Case Escalate.</description>
+    <encodingKey>UTF-8</encodingKey>
+    <name>BD360 Staff Escalation</name>
+    <style>none</style>
+    <subject>[Escalated {!Case.Escalation_Level__c}] Case {!Case.CaseNumber} is at risk</subject>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

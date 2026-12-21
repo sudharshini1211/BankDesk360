@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Identity_Type__c</fullName>
+    <description>ID document type.</description>
+    <externalId>false</externalId>
+    <label>Identity Type</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>PAN</fullName>
+                <default>false</default>
+                <label>PAN</label>
+            </value>
+            <value>
+                <fullName>Aadhaar</fullName>
+                <default>false</default>
+                <label>Aadhaar</label>
+            </value>
+            <value>
+                <fullName>Passport</fullName>
+                <default>false</default>
+                <label>Passport</label>
+            </value>
+            <value>
+                <fullName>Driving Licence</fullName>
+                <default>false</default>
+                <label>Driving Licence</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

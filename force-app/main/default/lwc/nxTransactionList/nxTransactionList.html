@@ -1,0 +1,52 @@
+<template>
+    <section class="nx-card feed" aria-labelledby="txn-title">
+        <h2 id="txn-title" class="title">{title}</h2>
+
+        <template lwc:if={showFilters}>
+            <div class="pills" role="group" aria-label="Date range">
+                <template for:each={ranges} for:item="range">
+                    <button key={range.key} type="button" class={range.className} aria-pressed={range.pressed} data-key={range.key} onclick={handleRange}>{range.label}</button>
+                </template>
+            </div>
+            <div class="dates">
+                <label class="date-field">From
+                    <input type="date" data-field="fromDate" value={fromDate} onchange={handleDate}>
+                </label>
+                <label class="date-field">To
+                    <input type="date" data-field="toDate" value={toDate} onchange={handleDate}>
+                </label>
+            </div>
+        </template>
+
+        <template lwc:if={errorMessage}>
+            <p class="error" role="alert">{errorMessage}</p>
+        </template>
+
+        <template lwc:if={isLoading}>
+            <div aria-hidden="true">
+                <div class="skeleton"></div>
+                <div class="skeleton"></div>
+                <div class="skeleton"></div>
+            </div>
+            <span class="nx-sr-only" role="status">Loading transactions</span>
+        </template>
+        <template lwc:elseif={hasRows}>
+            <ul class="list">
+                <template for:each={items} for:item="item">
+                    <li key={item.id} class="row" style={item.style}>
+                        <div class="main">
+                            <span class="desc">{item.description}
+                                <template lwc:if={item.badge}><span class="nx-pill nx-pill_warning badge">{item.badge}</span></template>
+                            </span>
+                            <span class="meta">{item.meta}</span>
+                        </div>
+                        <span class={item.amountClass}>{item.amount}</span>
+                    </li>
+                </template>
+            </ul>
+        </template>
+        <template lwc:else>
+            <p class="empty">{emptyText}</p>
+        </template>
+    </section>
+</template>

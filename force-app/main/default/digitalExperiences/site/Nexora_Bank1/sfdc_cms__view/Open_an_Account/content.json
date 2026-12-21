@@ -1,0 +1,70 @@
+{
+  "type": "sfdc_cms__view",
+  "title": "Open an Account",
+  "contentBody": {
+    "component": {
+      "children": [
+        {
+          "children": [
+            {
+              "attributes": {
+                "variant": "apply",
+                "helpline": "1800-000-0000"
+              },
+              "definition": "c:nxSlimHeader",
+              "id": "27a0eac3-a9f0-50a9-bdb9-d5310bec1465",
+              "type": "component"
+            },
+            {
+              "attributes": {
+                "flowApiName": "BD360_Open_Account_Guest"
+              },
+              "definition": "c:nxApplyPage",
+              "id": "e002ebe6-d1c3-51bc-ba85-3a894d8ca67f",
+              "type": "component"
+            },
+            {
+              "attributes": {
+                "helpline": "1800-000-0000",
+                "supportEmail": "support@nexorabank.example"
+              },
+              "definition": "c:nxSiteFooter",
+              "id": "d3b19052-d988-55d4-92a7-334961e8b3e6",
+              "type": "component"
+            }
+          ],
+          "id": "b8cc3286-2b16-5be0-9c51-fe1682f25e9d",
+          "name": "content",
+          "title": "Content",
+          "type": "region"
+        },
+        {
+          "children": [
+            {
+              "attributes": {
+                "customHeadTags": "",
+                "description": "",
+                "pageTitle": "Open a Nexora Savings Account online",
+                "recordId": "{!recordId}"
+              },
+              "definition": "community_builder:seoAssistant",
+              "id": "1c3dc85d-9059-52cd-ad32-30549a30aafd",
+              "type": "component"
+            }
+          ],
+          "id": "a91fa60d-193c-536a-b1b4-00d500bd9287",
+          "name": "sfdcHiddenRegion",
+          "title": "sfdcHiddenRegion",
+          "type": "region"
+        }
+      ],
+      "definition": "community_layout:sldsFlexibleLayout",
+      "id": "a614593b-0374-5b57-88be-6578990655b6",
+      "type": "component"
+    },
+    "dataProviders": [],
+    "themeLayoutType": "Inner",
+    "viewType": "custom-open-an-account"
+  },
+  "urlName": "open-an-account"
+}

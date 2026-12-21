@@ -1,0 +1,22 @@
+<template>
+    <header class="header">
+        <div class="nx-wrap bar">
+            <button type="button" class="logo" onclick={handleLogo} aria-label="Nexora Net Banking dashboard">NEXORA <span class="logo-accent">BANK</span></button>
+            <button type="button" class="menu" aria-expanded={menuExpanded} aria-controls="portal-tabs" onclick={handleMenu}>Menu</button>
+            <nav id="portal-tabs" class={navClass} aria-label="Portal">
+                <template for:each={tabs} for:item="tab">
+                    <button key={tab.key} type="button" class={tab.className} data-key={tab.key} aria-current={tab.ariaCurrent} onclick={handleTab}>{tab.label}</button>
+                </template>
+            </nav>
+            <div class="user">
+                <button type="button" class="bell" aria-label="Notifications: see my requests" onclick={handleBell}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"></path></svg>
+                </button>
+                <span class="initials" title={fullName} aria-label={fullName}>{initials}</span>
+                <button type="button" class="logout" onclick={handleLogout}>Logout</button>
+            </div>
+        </div>
+    </header>
+    <c-nx-idle-timeout></c-nx-idle-timeout>
+    <c-nx-password-gate></c-nx-password-gate>
+</template>

@@ -1,0 +1,32 @@
+<template>
+    <section class="nxe" aria-label="Emails sent">
+        <header class="nxe-head">
+            <h2 class="nxe-title">Emails sent</h2>
+            <span class="nxe-count">{countLabel}</span>
+        </header>
+
+        <template lwc:if={errorMessage}>
+            <p class="nxe-note" role="alert">{errorMessage}</p>
+        </template>
+        <template lwc:elseif={hasEmails}>
+            <ul class="nxe-list">
+                <template for:each={emails} for:item="email">
+                    <li key={email.id}>
+                        <!-- whole row is the button (44px hit area) -->
+                        <button type="button" class="nxe-row" data-id={email.id} onclick={handleOpen}>
+                            <span class="nxe-subject">{email.subject}</span>
+                            <span class="nxe-meta">
+                                <span class="nxe-to">{email.toAddress}</span>
+                                <lightning-formatted-date-time value={email.sentOn} year="numeric" month="short" day="numeric" hour="2-digit" minute="2-digit"></lightning-formatted-date-time>
+                            </span>
+                            <span class={email.statusClass}>{email.statusLabel}</span>
+                        </button>
+                    </li>
+                </template>
+            </ul>
+        </template>
+        <template lwc:elseif={loaded}>
+            <p class="nxe-note">No emails yet.</p>
+        </template>
+    </section>
+</template>

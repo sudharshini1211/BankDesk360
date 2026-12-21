@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BD360_Card_Block</fullName>
+    <active>true</active>
+    <businessProcess>BD360_Service_Process</businessProcess>
+    <description>BankDesk360 request type: Card Block</description>
+    <label>Card Block</label>
+</RecordType>

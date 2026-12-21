@@ -1,0 +1,29 @@
+/* nexoraEmailCopies - "Emails sent" card (tokens: c/nexoraTheme). Only transform/opacity animate. */
+@import 'c/nexoraTheme';
+
+:host { display: block; font-family: inherit; margin-bottom: 12px; }
+.nxe { border-radius: var(--nx-radius); background: var(--nx-white); border: 1px solid var(--nx-border); box-shadow: var(--nx-shadow); overflow: hidden; }
+.nxe-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: linear-gradient(135deg, var(--nx-navy) 0%, var(--nx-navy-light) 100%); }
+.nxe-title { margin: 0; font-size: 0.95rem; font-weight: 700; color: #ffffff; }
+.nxe-count { min-width: 24px; padding: 2px 8px; border-radius: var(--nx-radius-pill); background: var(--nx-gold); color: var(--nx-navy); font-size: 0.75rem; font-weight: 700; text-align: center; }
+.nxe-list { list-style: none; margin: 0; padding: 4px 0; }
+.nxe-row {
+    display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; width: 100%; min-height: var(--nx-tap); padding: 8px 16px;
+    border: 0; background: transparent; text-align: left; font-family: inherit; cursor: pointer;
+    transition: transform var(--nx-dur-micro) var(--nx-ease-out);
+}
+.nxe-row:hover { background: var(--nx-cloud); }
+.nxe-row:active { transform: scale(0.97); }
+.nxe-row:focus-visible { outline: 3px solid var(--nx-teal); outline-offset: -3px; }
+.nxe-subject { font-size: 0.85rem; font-weight: 600; color: var(--nx-teal-dark); }
+.nxe-meta { grid-column: 1; display: flex; flex-wrap: wrap; gap: 0 8px; font-size: 0.75rem; color: var(--nx-slate); }
+.nxe-to { overflow-wrap: anywhere; }
+.nxe-pill { grid-column: 2; grid-row: 1 / span 2; align-self: center; padding: 2px 10px; border-radius: var(--nx-radius-pill); font-size: 0.7rem; font-weight: 700; }
+.nxe-pill_sent { background: var(--nx-success-bg); color: var(--nx-success); }
+.nxe-pill_draft { background: var(--nx-warning-bg); color: var(--nx-warning); }
+.nxe-note { margin: 0; padding: 12px 16px; font-size: 0.82rem; color: var(--nx-slate); }
+
+@media (prefers-reduced-motion: reduce) {
+    .nxe-row { transition: none; }
+    .nxe-row:active { transform: none; }
+}

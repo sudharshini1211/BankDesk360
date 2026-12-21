@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Previous_Owner__c</fullName>
+    <description>Email template T15: name of the user or queue that owned the case before the last escalation (set by flow BD360 Case Escalate).</description>
+    <externalId>false</externalId>
+    <label>Previous Owner</label>
+    <length>255</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

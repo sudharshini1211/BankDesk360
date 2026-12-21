@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MessagingChannel xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Net Banking chat for LOGGED-IN customers only (issue #54). Placed on the logged-in portal pages (Accounts, Service Requests, My Profile). User Verification ON with keyset BD360 Portal Chat Keyset: the portal header sends a signed token from ChatTokenService, so the assistant knows the verified customer. Same Omni flow BD360_Chat_Inbound, agent and human fallback as BD360 Portal Chat (visitor chat, no verification).</description>
+    <isAgentMessageResetInactivityEnabled>false</isAgentMessageResetInactivityEnabled>
+    <isEndUserDataCaptured>false</isEndUserDataCaptured>
+    <isEstimatedWaitTimeEnabled>false</isEstimatedWaitTimeEnabled>
+    <isFeedbackEnabled>false</isFeedbackEnabled>
+    <isQueuePositionEnabled>false</isQueuePositionEnabled>
+    <isSynchronousChatEnabled>false</isSynchronousChatEnabled>
+    <isVoiceModeEnabled>false</isVoiceModeEnabled>
+    <masterLabel>BD360 Net Banking Chat</masterLabel>
+    <messagingChannelType>EmbeddedMessaging</messagingChannelType>
+    <sessionHandlerFlow>BD360_Chat_Inbound</sessionHandlerFlow>
+    <sessionHandlerQueue>BD360_Chat_Support</sessionHandlerQueue>
+    <sessionHandlerType>Flow</sessionHandlerType>
+</MessagingChannel>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customSettingsType>Hierarchy</customSettingsType>
+    <description>One switch to pause all customer and staff notifications (email, WhatsApp, Slack, portal welcome email) while scripts load demo data. Org default record: Paused = true pauses, false (or no record) = normal.</description>
+    <enableFeeds>false</enableFeeds>
+    <label>BD360 Notification Switch</label>
+    <visibility>Public</visibility>
+</CustomObject>

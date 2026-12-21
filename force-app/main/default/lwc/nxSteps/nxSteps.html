@@ -1,0 +1,15 @@
+<template>
+    <section class="nx-wrap section" aria-labelledby="nx-steps-title">
+        <h2 id="nx-steps-title" class="title">Open your account in 4 steps</h2>
+        <p class="lead">No branch visit. You can save and continue later.</p>
+        <ol class="grid">
+            <template for:each={steps} for:item="step">
+                <li key={step.number} class="step">
+                    <span class="number" aria-hidden="true">{step.number}</span>
+                    <h3>{step.title}</h3>
+                    <p>{step.text}</p>
+                </li>
+            </template>
+        </ol>
+    </section>
+</template>

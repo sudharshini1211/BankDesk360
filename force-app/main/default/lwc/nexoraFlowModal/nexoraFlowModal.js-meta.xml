@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <isExposed>false</isExposed>
+    <masterLabel>BD360 Flow Modal</masterLabel>
+    <description>Runs a screen flow in a modal window (helper for nexoraCaseActions).</description>
+</LightningComponentBundle>

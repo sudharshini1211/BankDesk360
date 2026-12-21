@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <!-- 10 Dec (user request: Tara could not see records for her role). Team Leads and Service Agents open the customer behind a case; an approved address change updates the address as the approver (AddressChangeService, with sharing). -->
+    <sharingOwnerRules>
+        <fullName>BD360_Service_Team_Access</fullName>
+        <accessLevel>Edit</accessLevel>
+        <accountSettings>
+            <caseAccessLevel>None</caseAccessLevel>
+            <contactAccessLevel>Edit</contactAccessLevel>
+            <opportunityAccessLevel>None</opportunityAccessLevel>
+        </accountSettings>
+        <description>BankDesk360: Team Lead and Service Agent roles service customers owned by bank staff or the setup user. Team Leads and Service Agents open the customer behind a case; an approved address change updates the address as the approver (AddressChangeService, with sharing).</description>
+        <label>BD360 Service Team Access</label>
+        <sharedTo>
+            <roleAndSubordinatesInternal>BD360_Team_Lead</roleAndSubordinatesInternal>
+        </sharedTo>
+        <sharedFrom>
+            <allInternalUsers></allInternalUsers>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <!-- 11 Dec (issue #101, A98): approvers could not open the records they approve. Onboarding Officer (Anil, L1 approver) and Compliance (Kabir, L2 approver) get read access to the customer created from an application. -->
+    <sharingOwnerRules>
+        <fullName>BD360_Officer_Read</fullName>
+        <accessLevel>Read</accessLevel>
+        <accountSettings>
+            <caseAccessLevel>None</caseAccessLevel>
+            <contactAccessLevel>Read</contactAccessLevel>
+            <opportunityAccessLevel>None</opportunityAccessLevel>
+        </accountSettings>
+        <description>BankDesk360: Onboarding Officers (L1 application approvers) read the customer behind the applications they create and approve.</description>
+        <label>BD360 Officer Read</label>
+        <sharedTo>
+            <role>BD360_Onboarding_Officer</role>
+        </sharedTo>
+        <sharedFrom>
+            <allInternalUsers></allInternalUsers>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>BD360_Compliance_Read</fullName>
+        <accessLevel>Read</accessLevel>
+        <accountSettings>
+            <caseAccessLevel>None</caseAccessLevel>
+            <contactAccessLevel>Read</contactAccessLevel>
+            <opportunityAccessLevel>None</opportunityAccessLevel>
+        </accountSettings>
+        <description>BankDesk360: Compliance (L2 application approvers) read the customer behind the applications they review and approve.</description>
+        <label>BD360 Compliance Read</label>
+        <sharedTo>
+            <role>BD360_Compliance</role>
+        </sharedTo>
+        <sharedFrom>
+            <allInternalUsers></allInternalUsers>
+        </sharedFrom>
+    </sharingOwnerRules>
+</SharingRules>

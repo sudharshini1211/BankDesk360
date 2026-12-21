@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <classAccesses>
+        <apexClass>AgentCreateRequestAction</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
+        <apexClass>AgentHandoverCaseAction</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
+        <apexClass>AgentRequestStatusAction</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
+        <apexClass>CaseSummaryService</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
+        <apexClass>ChatIdentityService</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
+        <apexClass>ServiceRequestService</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <description>BBB-50 to BBB-53: assign to the Agentforce agent user. Only the read-status, open-request and case-summary actions; no approve, reverse or block access.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>BD360 Agent Actions</label>
+    <recordTypeVisibilities>
+        <recordType>Case.BD360_Chat_Handover</recordType>
+        <visible>true</visible>
+    </recordTypeVisibilities>
+</PermissionSet>

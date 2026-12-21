@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>ApplicationForm$Name</field>
+    </columns>
+    <columns>
+        <field>ApplicationForm$Status__c</field>
+    </columns>
+    <columns>
+        <field>ApplicationForm$KYC_Result__c</field>
+    </columns>
+    <columns>
+        <field>ApplicationForm$PEP_Flag__c</field>
+    </columns>
+    <columns>
+        <field>ApplicationForm$Risk_Rating__c</field>
+    </columns>
+    <columns>
+        <field>ApplicationForm$Submitted_On__c</field>
+    </columns>
+    <columns>
+        <field>ApplicationForm$Decided_By__c</field>
+    </columns>
+    <description>Compliance: applications flagged as PEP or sent to Manual Review by KYC, newest first (REPORTS-1412).</description>
+    <filter>
+        <criteriaItems>
+            <column>ApplicationForm$PEP_Flag__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>1</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>ApplicationForm$KYC_Result__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>Manual Review,PEP</value>
+        </criteriaItems>
+        <booleanFilter>1 OR 2</booleanFilter>
+    </filter>
+    <format>Tabular</format>
+    <name>BD360 PEP and Manual Review</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>BD360_Applications__c</reportType>
+    <rowLimit>20</rowLimit>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <sortColumn>ApplicationForm$Submitted_On__c</sortColumn>
+    <sortOrder>Desc</sortOrder>
+    <timeFrameFilter>
+        <dateColumn>ApplicationForm$CreatedDate</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>

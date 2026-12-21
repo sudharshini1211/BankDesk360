@@ -1,0 +1,12 @@
+{
+  "type": "sfdc_cms__route",
+  "title": "Terms and Conditions",
+  "contentBody": {
+    "activeViewId": "Terms",
+    "configurationTags": [],
+    "pageAccess": "Public",
+    "routeType": "custom-terms",
+    "urlPrefix": "terms"
+  },
+  "urlName": "terms"
+}

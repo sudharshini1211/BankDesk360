@@ -1,0 +1,12 @@
+{
+  "type": "sfdc_cms__route",
+  "title": "Help and Support",
+  "contentBody": {
+    "activeViewId": "Help",
+    "configurationTags": [],
+    "pageAccess": "Public",
+    "routeType": "custom-help",
+    "urlPrefix": "help"
+  },
+  "urlName": "help"
+}

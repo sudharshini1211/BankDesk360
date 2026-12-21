@@ -1,0 +1,73 @@
+<template>
+    <main class="nx-wrap page" onrequest={handleRequest}>
+        <template lwc:if={errorMessage}>
+            <div class="error" role="alert">{errorMessage}</div>
+        </template>
+
+        <!-- Dashboard: greeting + promo -->
+        <template lwc:if={isDashboard}>
+            <div class="top">
+                <div class="greeting">
+                    <c-nx-greeting-avatar first-name={profile.firstName} gender={profile.gender} last-login={profile.lastLogin}></c-nx-greeting-avatar>
+                </div>
+                <template lwc:if={showCardPromo}>
+                    <div class="promo"><c-nx-card-promo></c-nx-card-promo></div>
+                </template>
+            </div>
+        </template>
+        <template lwc:else>
+            <header class="intro">
+                <h1 class="heading">{pageTitle}</h1>
+                <p class="sub">{pageSub}</p>
+            </header>
+        </template>
+
+        <!-- Account + card (Dashboard, Accounts, Cards) -->
+        <template lwc:if={showSummary}>
+            <section aria-label="My accounts and cards">
+                <template lwc:if={isLoading}>
+                    <div class="skeletons" aria-hidden="true">
+                        <div class="skeleton"></div>
+                        <div class="skeleton"></div>
+                    </div>
+                    <span class="nx-sr-only" role="status">Loading your accounts</span>
+                </template>
+                <template lwc:else>
+                    <c-portal-account-summary summary={summary} show={summaryMode}></c-portal-account-summary>
+                </template>
+            </section>
+        </template>
+
+        <!-- Dashboard: quick actions, recent transactions, my requests -->
+        <template lwc:if={isDashboard}>
+            <section class="nx-card quick" aria-labelledby="quick-title">
+                <h2 id="quick-title" class="title">Quick actions</h2>
+                <div class="quick-grid">
+                    <template for:each={quickActions} for:item="action">
+                        <button key={action.type} type="button" class="quick-btn" data-request={action.type} onclick={handleQuickAction}>{action.label}</button>
+                    </template>
+                </div>
+            </section>
+            <div class="two-col">
+                <c-nx-transaction-list title="Recent transactions" max-rows="10"></c-nx-transaction-list>
+                <c-request-status></c-request-status>
+            </div>
+        </template>
+
+        <!-- Accounts: transaction history with dates -->
+        <template lwc:if={isAccounts}>
+            <c-nx-transaction-list title="Transaction history" show-filters max-rows="200"></c-nx-transaction-list>
+        </template>
+
+        <!-- Service Requests -->
+        <template lwc:if={isRequests}>
+            <div data-section="requests"><c-request-catalog></c-request-catalog></div>
+            <c-request-status></c-request-status>
+        </template>
+
+        <!-- Profile -->
+        <template lwc:if={isProfile}>
+            <c-nx-portal-profile profile={profile}></c-nx-portal-profile>
+        </template>
+    </main>
+</template>

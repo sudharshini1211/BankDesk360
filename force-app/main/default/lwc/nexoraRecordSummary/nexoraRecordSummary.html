@@ -1,0 +1,30 @@
+<template>
+    <article class="nxs">
+        <header class="nxs-head">
+            <span class="nxs-icon" aria-hidden="true">
+                <lightning-icon icon-name={iconName} size="small" variant="inverse"></lightning-icon>
+            </span>
+            <div class="nxs-text">
+                <p class="nxs-eyebrow" data-id="eyebrow">{objectLabel}</p>
+                <template lwc:if={hasData}><h2 class="nxs-title" data-id="title">{headingText}</h2></template>
+                <template lwc:else><div class="nx-skeleton nxs-skel-title" aria-busy="true" aria-label="Loading"></div></template>
+            </div>
+            <template lwc:if={statusValue}>
+                <span class={statusClass} data-id="status">{statusValue}</span>
+            </template>
+        </header>
+        <template lwc:if={hasData}>
+            <dl class="nxs-tiles">
+                <template for:each={tiles} for:item="tile">
+                    <div key={tile.key} class="nxs-tile" style={tile.style} data-id="tile">
+                        <dt>{tile.label}</dt>
+                        <dd>{tile.value}</dd>
+                    </div>
+                </template>
+            </dl>
+        </template>
+        <template lwc:if={errorMessage}>
+            <p class="nxs-error" data-id="error">{errorMessage}</p>
+        </template>
+    </article>
+</template>

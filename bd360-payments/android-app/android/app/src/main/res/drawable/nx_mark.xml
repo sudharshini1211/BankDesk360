@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nexora Bank mark (original): gold N with a teal underline, same shapes as the site favicon -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <group android:scaleX="1.4" android:scaleY="1.4" android:translateX="9.2" android:translateY="3.6">
+        <path android:fillColor="#F2B134" android:pathData="M17,46V18h6l18,19V18h6v28h-6L23,27v19z"/>
+        <path android:fillColor="#00A6A6" android:pathData="M19,50h26a2,2 0,0 1,0 4h-26a2,2 0,0 1,0 -4z"/>
+    </group>
+</vector>

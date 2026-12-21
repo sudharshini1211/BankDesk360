@@ -1,0 +1,25 @@
+@import 'c/nxStyles';
+
+.section { padding-top: 56px; }
+.strip {
+    background: var(--nx-cream); border-radius: 20px; padding: 20px;
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+}
+.title { font-family: var(--nx-font-body); font-weight: 700; color: var(--nx-navy); padding: 0 12px; font-size: 15px; }
+.chip {
+    display: inline-flex; align-items: center; height: 52px; padding: 0 20px; border-radius: 14px;
+    background: var(--nx-white); color: var(--nx-navy); font: inherit; font-weight: 600; font-size: 14px;
+    border: 1px solid var(--nx-cream-border); cursor: pointer;
+    transition: transform var(--nx-fast) var(--nx-ease-out);
+}
+.chip:hover { transform: translateY(-2px); }
+.chip:active { transform: scale(0.97); }
+.chip_navy { background: var(--nx-navy); color: var(--nx-white); border-color: var(--nx-navy); }
+.chip_danger { color: var(--nx-danger); }
+
+@media (max-width: 767px) {
+    .section { padding-top: 40px; }
+    .title { flex-basis: 100%; padding: 0 4px; }
+    .chip { flex: 1 1 calc(50% - 6px); justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { .chip:hover, .chip:active { transform: none; } }

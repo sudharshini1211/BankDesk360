@@ -1,0 +1,116 @@
+@import 'c/nxStyles';
+
+.page { display: flex; flex-direction: column; min-height: calc(100vh - 72px); }
+.main { flex: 1; display: flex; flex-wrap: wrap; }
+
+/* ---------- left: photo + headline ---------- */
+.visual {
+    flex: 1 1 560px; min-height: 560px; position: relative; overflow: hidden;
+    display: flex; flex-direction: column; justify-content: flex-end; padding: 64px; box-sizing: border-box;
+}
+.visual__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.visual__fade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 37, 64, 0) 35%, rgba(10, 37, 64, 0.88) 100%); }
+.visual__title { position: relative; color: var(--nx-white); font-size: 46px; line-height: 1.1; max-width: 460px; }
+.visual__text { position: relative; margin: 12px 0 0; color: var(--nx-on-navy-bright); font-size: 18px; }
+
+/* ---------- right: card ---------- */
+.side { flex: 1 1 440px; display: flex; align-items: center; justify-content: center; padding: 48px 32px; box-sizing: border-box; }
+.card {
+    width: 100%; max-width: 420px; background: var(--nx-white); border: 1px solid var(--nx-border); border-radius: 20px;
+    padding: 36px; box-shadow: 0 12px 32px rgba(10, 37, 64, 0.08); display: flex; flex-direction: column; gap: 18px;
+    box-sizing: border-box; animation: nx-rise var(--nx-medium) var(--nx-ease-out);
+}
+.card_large { zoom: 1.1; }
+.card_larger { zoom: 1.2; }
+.card_shake { animation: nx-shake 300ms var(--nx-ease-out); }
+.secure { display: flex; align-items: center; gap: 8px; color: var(--nx-teal-dark); font-size: 13px; font-weight: 600; }
+.title { font-size: 26px; }
+
+.toggle { display: flex; gap: 6px; background: var(--nx-mist); padding: 4px; border-radius: var(--nx-radius-pill); }
+.toggle__item {
+    flex: 1; min-height: var(--nx-tap); border: 0; border-radius: var(--nx-radius-pill); background: transparent;
+    color: var(--nx-navy); font: inherit; font-weight: 600; font-size: 14px; cursor: pointer;
+}
+.toggle__item_active { background: var(--nx-navy); color: var(--nx-white); }
+
+.field { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: var(--nx-navy); }
+.field input {
+    height: 48px; border: 1px solid var(--nx-border); border-radius: var(--nx-radius-input); padding: 0 14px;
+    font: inherit; font-weight: 400; color: var(--nx-ink); box-sizing: border-box;
+}
+.field input:focus { border-color: var(--nx-teal-dark); outline: 3px solid var(--nx-info-bg); outline-offset: 0; }
+
+.row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; flex-wrap: wrap; gap: 8px; }
+.remember { display: flex; align-items: center; gap: 8px; color: var(--nx-slate-2); min-height: var(--nx-tap); cursor: pointer; }
+.remember input { width: 18px; height: 18px; accent-color: var(--nx-teal-dark); }
+.row .nx-link { font-size: 13px; }
+
+.info { margin: 0; background: var(--nx-warning-bg); color: var(--nx-warning); border-radius: 8px; padding: 10px 14px; font-size: 14px; }
+.error { margin: 0; background: var(--nx-danger-bg); color: var(--nx-danger); border-radius: 8px; padding: 10px 14px; font-size: 14px; }
+
+.submit {
+    height: 52px; border-radius: 12px; border: 0; background: var(--nx-teal-dark); color: var(--nx-white);
+    font: inherit; font-weight: 700; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px;
+    transition: transform var(--nx-fast) var(--nx-ease-out);
+}
+.submit:hover { background: var(--nx-navy); }
+.submit:active { transform: scale(0.97); }
+.submit[disabled] { opacity: 0.75; cursor: progress; }
+.spinner {
+    width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.4); border-top-color: var(--nx-white);
+    animation: nx-spin 700ms linear infinite;
+}
+.signup { margin: 0; font-size: 14px; color: var(--nx-slate); text-align: center; }
+.signup .nx-link { min-height: 0; }
+.note {
+    background: var(--nx-warning-bg); border-left: 4px solid var(--nx-warning-border); border-radius: 8px;
+    padding: 12px 14px; font-size: 13px; color: var(--nx-warning); line-height: 1.5;
+}
+
+/* ---------- footer ---------- */
+.footer { background: var(--nx-white); border-top: 1px solid var(--nx-border); font-size: 12px; color: var(--nx-slate); }
+.footer__row { padding-top: 16px; padding-bottom: 16px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+/* < 768px: photo becomes a 220px strip above the form */
+@media (max-width: 767px) {
+    .visual { flex-basis: 100%; min-height: 220px; padding: 24px; }
+    .visual__title { font-size: 28px; }
+    .visual__text { font-size: 15px; }
+    .side { padding: 24px 16px; }
+    .card { padding: 24px; }
+}
+
+@keyframes nx-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes nx-shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+}
+@keyframes nx-spin { to { transform: rotate(360deg); } }
+/* ---------- app mode (opened by the Nexora Bank mobile app) ---------- */
+.appview { min-height: 100vh; display: flex; flex-direction: column; background: linear-gradient(160deg, var(--nx-navy) 0%, var(--nx-navy-2) 100%); }
+.appview__top { padding: 40px 24px 36px; text-align: center; color: var(--nx-white); }
+.appview__logo { animation: nx-drop 480ms cubic-bezier(0.34, 1.56, 0.64, 1) both; filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.35)); }
+.appview__title { margin: 16px 0 4px; font-size: 28px; color: var(--nx-white); animation: nx-rise 420ms var(--nx-ease-out) 100ms both; }
+.appview__text { margin: 0; color: var(--nx-on-navy-bright); font-size: 15px; animation: nx-rise 420ms var(--nx-ease-out) 160ms both; }
+.appview__sheet {
+    flex: 1; background: var(--nx-white); border-radius: 28px 28px 0 0; padding: 28px 22px 32px;
+    display: flex; flex-direction: column; gap: 18px; box-sizing: border-box;
+    animation: nx-sheet 420ms var(--nx-ease-out) 120ms both; box-shadow: 0 -12px 30px rgba(0, 0, 0, 0.18);
+}
+.appview__sheet.card_shake { animation: nx-shake 300ms var(--nx-ease-out); }
+.appview__sheet .field input { height: 52px; font-size: 16px; border-radius: 12px; }
+.pw { position: relative; display: flex; }
+.pw input { flex: 1; padding-right: 72px; }
+.pw__toggle {
+    position: absolute; right: 4px; top: 4px; bottom: 4px; min-width: 64px; border: 0; background: none;
+    color: var(--nx-teal-dark); font: inherit; font-weight: 600; font-size: 14px; cursor: pointer; border-radius: 8px;
+}
+.submit_app { height: 56px; border-radius: 14px; font-size: 17px; box-shadow: 0 8px 20px rgba(0, 124, 124, 0.28); }
+.appview__safe { margin: 0; text-align: center; font-size: 12px; color: var(--nx-slate); }
+
+@keyframes nx-drop { from { opacity: 0; transform: translateY(-20px) scale(0.85); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes nx-sheet { from { transform: translateY(40px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+    .card, .card_shake, .appview__logo, .appview__title, .appview__text, .appview__sheet, .appview__sheet.card_shake { animation: none; }
+}

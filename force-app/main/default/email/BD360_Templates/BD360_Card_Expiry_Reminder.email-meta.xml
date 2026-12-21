@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>T14 Customer: card expires in 30 days (mentor Should). Related to IssuedCard.</description>
+    <encodingKey>UTF-8</encodingKey>
+    <name>BD360 Card Expiry Reminder</name>
+    <style>none</style>
+    <subject>Your Nexora debit card expires soon</subject>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

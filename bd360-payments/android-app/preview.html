@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /></head>
+<body><div id="root"></div>
+<script>
+// LAYOUT PREVIEW ONLY (dev server, never in the APK): fake login + fake API answers, synthetic values
+localStorage.setItem('bd360_auth', JSON.stringify({ accessToken: 'preview', refreshToken: 'preview', baseUrl: 'https://preview.invalid' }));
+localStorage.setItem('nx_recent_payments', JSON.stringify([
+  { payee: 'Mukesh Stores', amount: 450, at: new Date().toISOString(), ref: 'p1' },
+  { payee: 'City Power', amount: 1200, at: new Date(Date.now() - 864e5).toISOString(), ref: 'p2' },
+  { payee: 'Anu Rao', amount: 300, at: new Date(Date.now() - 2 * 864e5).toISOString(), ref: 'p3' }]));
+window.fetch = async (url, options) => {
+  if (options && options.method === 'POST') { await new Promise((r) => setTimeout(r, 300)); return { ok: true, status: 201, json: async () => ({ status: 'SUCCESS', transactionId: 'FAT-PREVIEW', amount: 1250, newBalance: 123750.5, message: 'ok' }) }; }
+  const body = String(url).includes('userinfo') ? { given_name: 'Priya' }
+    : { accounts: [{ financialAccountId: 'a1', name: 'Nexora Savings Account', balance: 125000.5 }] };
+  return { ok: true, status: 200, json: async () => body };
+};
+</script>
+<script type="module">
+import { createRoot } from 'react-dom/client';
+import { createElement } from 'react';
+import App from '/src/App.jsx';
+import '/src/styles.css';
+createRoot(document.getElementById('root')).render(createElement(App));
+</script></body></html>

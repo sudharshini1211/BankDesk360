@@ -1,0 +1,106 @@
+/*
+ * Nexora Bank – site tokens (DESIGN-SPEC.md section 1)
+ * Loaded once per page by the nx* components (c/nxBrand → loadStyle).
+ * 1. Fonts are self-hosted in this static resource (no Google Fonts, no CSP changes).
+ * 2. Every colour is defined ONCE here as a CSS custom property. Components use var(--nx-...).
+ *    Custom properties on :root are inherited into every component's shadow DOM.
+ * 3. The --dxp-* styling hooks are mapped to the same values, so the LWR site theme and
+ *    standard components (for example the embedded Screen Flow) match the brand.
+ */
+
+/* ---------- fonts (SIL Open Font License, see fonts/LICENSE-*.txt) ---------- */
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/inter-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 500; font-display: swap; src: url('fonts/inter-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/inter-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/inter-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/plus-jakarta-sans-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/plus-jakarta-sans-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 800; font-display: swap; src: url('fonts/plus-jakarta-sans-latin-800-normal.woff2') format('woff2'); }
+
+:root {
+    /* ---------- brand colours ---------- */
+    --nx-navy: #0A2540;
+    --nx-navy-2: #163B63;
+    --nx-teal: #00A6A6;          /* borders and accents only – never text */
+    --nx-teal-dark: #007C7C;     /* buttons and links (passes contrast) */
+    --nx-gold: #F2B134;
+    --nx-gold-light: #F7C95E;
+    --nx-gold-deep: #D9951A;
+    --nx-mist: #F4F6F9;
+    --nx-cloud: #F8FAFC;
+    --nx-white: #FFFFFF;
+    --nx-cream: #FFF8EA;         /* quick services strip */
+    --nx-cream-border: #F1E2C2;
+    --nx-ink: #1F2937;
+    --nx-slate: #6B7280;
+    --nx-slate-2: #44536A;
+    --nx-border: #E5E7EB;
+    --nx-border-strong: #CBD2DC;
+    --nx-on-navy: #C8D3E0;       /* body text on navy */
+    --nx-on-navy-soft: #8FA3BA;  /* small print on navy */
+    --nx-on-navy-bright: #E3EAF2;
+    --nx-online: #1E8E5A;
+
+    /* ---------- status colours (background / text) ---------- */
+    --nx-success-bg: #E6F4EC;  --nx-success: #1E7B4F;
+    --nx-warning-bg: #FFF4DB;  --nx-warning: #8A5A00;  --nx-warning-border: #E8A317;
+    --nx-danger-bg: #FDECEA;   --nx-danger: #B42318;   --nx-danger-tint: #FFF8F7;
+    --nx-info-bg: #E6F6F6;     --nx-info: #006B6B;
+    --nx-neutral-bg: #EEF1F5;  --nx-neutral: #44536A;  /* a rejected application uses neutral, never red */
+
+    /* ---------- type ---------- */
+    --nx-font-body: 'Inter', Arial, Helvetica, sans-serif;
+    --nx-font-heading: 'Plus Jakarta Sans', 'Inter', Arial, Helvetica, sans-serif;
+
+    /* ---------- shape, depth, layout ---------- */
+    --nx-radius-card: 16px;
+    --nx-radius-card-lg: 20px;
+    --nx-radius-input: 10px;
+    --nx-radius-pill: 999px;
+    --nx-shadow-card: 0 8px 24px rgba(10, 37, 64, 0.08);
+    --nx-shadow-lift: 0 14px 32px rgba(10, 37, 64, 0.14);
+    --nx-max-width: 1280px;
+    --nx-gutter: 32px;
+    --nx-tap: 44px;
+
+    /* ---------- motion (Nexora design rules principles 5, 6, 9) ---------- */
+    --nx-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --nx-ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+    --nx-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    --nx-ease-settle: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --nx-fast: 160ms;
+    --nx-medium: 280ms;
+    --nx-slide: 700ms;
+
+    /* ---------- LWR site styling hooks mapped to the brand ---------- */
+    --dxp-g-root: var(--nx-white);
+    --dxp-g-root-contrast: var(--nx-ink);
+    --dxp-g-brand: var(--nx-teal-dark);
+    --dxp-g-brand-contrast: var(--nx-white);
+    --dxp-g-brand-1: var(--nx-navy-2);
+    --dxp-g-neutral: var(--nx-border);
+    --dxp-g-neutral-contrast: var(--nx-ink);
+    --dxp-s-link-text-color: var(--nx-teal-dark);
+    --dxp-s-link-text-color-hover: var(--nx-navy);
+    --dxp-s-button-color: var(--nx-teal-dark);
+    --dxp-s-button-color-hover: var(--nx-navy);
+    --dxp-s-button-radius: 12px;
+    --dxp-s-form-element-radius: var(--nx-radius-input);
+    --dxp-s-body-font-family: var(--nx-font-body);
+    --dxp-s-html-font-family: var(--nx-font-body);
+    --dxp-s-text-heading-large-font-family: var(--nx-font-heading);
+    --dxp-s-text-heading-medium-font-family: var(--nx-font-heading);
+    --dxp-s-text-heading-small-font-family: var(--nx-font-heading);
+    --dxp-c-l-text-heading-color: var(--nx-navy);
+}
+
+@media (max-width: 767px) {
+    :root { --nx-gutter: 16px; }
+}
+
+body {
+    margin: 0;
+    font-family: var(--nx-font-body);
+    color: var(--nx-ink);
+    background: var(--nx-white);
+}

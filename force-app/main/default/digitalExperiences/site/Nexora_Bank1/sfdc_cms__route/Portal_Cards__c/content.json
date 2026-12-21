@@ -1,0 +1,12 @@
+{
+  "type": "sfdc_cms__route",
+  "title": "Cards",
+  "contentBody": {
+    "activeViewId": "Portal_Cards",
+    "configurationTags": [],
+    "pageAccess": "RequiresLogin",
+    "routeType": "custom-portal-cards",
+    "urlPrefix": "portal-cards"
+  },
+  "urlName": "portal-cards"
+}

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Profile xmlns="http://soap.sforce.com/2006/04/metadata">
+    <custom>true</custom>
+    <description>Net Banking customers of level Personal (opening deposit below Rs 5 lakh). Licence Customer Community Login. Set once by PortalUserSetupJob. Access via permission set BD360_Portal_Customer.</description>
+    <userLicense>Customer Community Login</userLicense>
+</Profile>

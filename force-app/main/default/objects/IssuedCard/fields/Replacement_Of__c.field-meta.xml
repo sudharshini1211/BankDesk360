@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Replacement_Of__c</fullName>
+    <description>The blocked card this one replaces.</description>
+    <externalId>false</externalId>
+    <label>Replacement Of</label>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <referenceTo>IssuedCard</referenceTo>
+    <relationshipLabel>BD360 Replacements</relationshipLabel>
+    <relationshipName>BD360_Replacements</relationshipName>
+    <required>false</required>
+    <type>Lookup</type>
+</CustomField>

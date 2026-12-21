@@ -1,0 +1,74 @@
+<template>
+    <!-- Banner (navy), the same look as the Open an Account page -->
+    <section class="banner">
+        <div class="nx-wrap banner-inner">
+            <div class="banner-text">
+                <span class="eyebrow">TRACK MY APPLICATION</span>
+                <h1 class="banner-title">Where is my account application?</h1>
+                <p class="banner-sub">Enter your application number and the email or date of birth you gave us.</p>
+            </div>
+        </div>
+    </section>
+
+    <main class="nx-wrap layout">
+        <section class="form-card" aria-labelledby="nx-track-title">
+            <h2 id="nx-track-title" class="card-title">Check your application status</h2>
+            <form class="form" onsubmit={handleCheck} novalidate>
+                <lightning-input label="Application number" placeholder="AF-00000000" value={reference}
+                    data-field="reference" onchange={handleField} required
+                    message-when-value-missing="Enter your application number."></lightning-input>
+
+                <fieldset class="choice">
+                    <legend class="choice-legend">Confirm it is you with one of these</legend>
+                    <div class="choice-pills" role="radiogroup" aria-label="Confirm with">
+                        <template for:each={methods} for:item="method">
+                            <button key={method.value} type="button" class={method.className} role="radio"
+                                aria-checked={method.checked} data-method={method.value} onclick={handleMethod}>{method.label}</button>
+                        </template>
+                    </div>
+                    <template lwc:if={useEmail}>
+                        <lightning-input type="email" label="Email used in the application" value={email}
+                            data-field="email" onchange={handleField} required
+                            message-when-value-missing="Enter your email."></lightning-input>
+                    </template>
+                    <template lwc:else>
+                        <lightning-input type="date" label="Date of birth" value={birthDate} date-style="medium"
+                            data-field="birthDate" onchange={handleField} required
+                            message-when-value-missing="Enter your date of birth."></lightning-input>
+                    </template>
+                </fieldset>
+
+                <button type="submit" class="nx-btn nx-btn_primary nx-btn_large check" disabled={checking} data-id="check">
+                    <template lwc:if={checking}>Checking…</template>
+                    <template lwc:else>Check status</template>
+                </button>
+            </form>
+
+            <template lwc:if={status}>
+                <div class="result result_ok" role="status" data-id="status">
+                    <span class="result-icon" aria-hidden="true">✓</span>
+                    <div>
+                        <p class="result-ref">Application {shownReference}</p>
+                        <p class="result-text">{status}</p>
+                    </div>
+                </div>
+            </template>
+            <template lwc:if={errorMessage}>
+                <p class="result result_error" role="alert" data-id="error">{errorMessage}</p>
+            </template>
+        </section>
+
+        <aside class="side">
+            <div class="ready">
+                <h3>Where do I find my application number?</h3>
+                <p>It is shown on the last screen after you submit, and in the confirmation email. It looks like AF-00000123.</p>
+            </div>
+            <div class="note">
+                For your safety we only show the status here. Haven't applied yet?&nbsp;
+                <button type="button" class="nx-link note-link" data-target="apply" onclick={handleNav}>Open an account</button>.
+                Need help?&nbsp;
+                <button type="button" class="nx-link note-link" data-target="chat" onclick={handleNav}>Ask Nexora Assist</button>.
+            </div>
+        </aside>
+    </main>
+</template>

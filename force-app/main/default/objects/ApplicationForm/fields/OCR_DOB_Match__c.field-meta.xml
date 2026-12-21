@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>OCR_DOB_Match__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>KYC via DigiLocker: true when the date of birth on the PAN / Aadhaar matches the applicant's birth date. The DOB itself is not stored.</description>
+    <externalId>false</externalId>
+    <label>KYC DOB Match</label>
+    <type>Checkbox</type>
+</CustomField>

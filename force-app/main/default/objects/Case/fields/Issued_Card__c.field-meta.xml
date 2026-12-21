@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Issued_Card__c</fullName>
+    <description>Card for card block / debit card requests.</description>
+    <externalId>false</externalId>
+    <label>Card</label>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <referenceTo>IssuedCard</referenceTo>
+    <relationshipLabel>BD360 Card Cases</relationshipLabel>
+    <relationshipName>BD360_Card_Cases</relationshipName>
+    <required>false</required>
+    <type>Lookup</type>
+</CustomField>

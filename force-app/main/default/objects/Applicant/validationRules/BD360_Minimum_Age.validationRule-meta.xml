@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BD360_Minimum_Age</fullName>
+    <active>true</active>
+    <description>Phase 5A (18+ rule): date of birth is required and the applicant must be at least BD360_Setting__mdt.Default.Minimum_Age__c years old. Runs on create and when the date of birth changes, so older records are not blocked when other fields are edited.</description>
+    <errorConditionFormula>AND(
+  OR(ISNEW(), ISCHANGED(BirthDate)),
+  OR(
+    ISBLANK(BirthDate),
+    ADDMONTHS(BirthDate, 12 * $CustomMetadata.BD360_Setting__mdt.Default.Minimum_Age__c) &gt; TODAY()
+  )
+)</errorConditionFormula>
+    <errorDisplayField>BirthDate</errorDisplayField>
+    <errorMessage>The applicant must be at least 18 years old and the date of birth is required.</errorMessage>
+</ValidationRule>

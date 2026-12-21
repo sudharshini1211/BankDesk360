@@ -1,0 +1,35 @@
+<template>
+    <footer class="footer">
+        <div class="nx-wrap columns">
+            <div class="column">
+                <span class="brand">NEXORA <span class="brand__accent">BANK</span></span>
+                <span>Helpline {helpline}</span>
+                <span>{supportEmail}</span>
+            </div>
+            <nav class="column" aria-label="Accounts">
+                <strong class="column__title">Accounts</strong>
+                <button type="button" class="link" data-target="apply" onclick={handleAction}>Savings Account</button>
+                <button type="button" class="link" data-target="login" onclick={handleAction}>Debit Card</button>
+                <button type="button" class="link" data-target="apply" onclick={handleAction}>Open an Account</button>
+            </nav>
+            <nav class="column" aria-label="Services">
+                <strong class="column__title">Services</strong>
+                <button type="button" class="link" data-target="login" onclick={handleAction}>Block card</button>
+                <button type="button" class="link" data-target="login" onclick={handleAction}>Fee dispute</button>
+                <button type="button" class="link" data-target="login" onclick={handleAction}>Address change</button>
+                <button type="button" class="link" data-target="login" onclick={handleAction}>Statement</button>
+            </nav>
+            <nav class="column" aria-label="Support">
+                <strong class="column__title">Support</strong>
+                <button type="button" class="link" data-target="help" onclick={handleAction}>Help Center</button>
+                <button type="button" class="link" data-target="chat" onclick={handleAction}>Nexora Assist</button>
+                <button type="button" class="link" data-target="chat" onclick={handleAction}>Report fraud</button>
+                <button type="button" class="link" data-target="terms" onclick={handleAction}>Terms &amp; Conditions</button>
+            </nav>
+        </div>
+        <div class="nx-wrap legal">
+            <span>© {year} Nexora Bank · BankDesk360 demo. Nexora Bank is a fictional bank built for a Salesforce proof of concept. All data is synthetic.</span>
+            <span>Privacy · Terms · Accessibility</span>
+        </div>
+    </footer>
+</template>

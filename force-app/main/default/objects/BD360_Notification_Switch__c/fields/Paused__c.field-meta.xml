@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Paused__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>true = no email, WhatsApp, Slack post or portal welcome email is sent (data loads only). Turn it off right after the load.</description>
+    <externalId>false</externalId>
+    <label>Paused</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

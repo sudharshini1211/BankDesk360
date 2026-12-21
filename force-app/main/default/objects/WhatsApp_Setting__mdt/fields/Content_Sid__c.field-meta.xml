@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Content_Sid__c</fullName>
+    <description>Optional Twilio content template (starts with HX). When filled, messages are sent as this template with our text as variable {{1}} (new Twilio trial senders accept only templates: error 21654 "ContentSid Required"). Empty = plain Body text.</description>
+    <externalId>false</externalId>
+    <fieldManageability>SubscriberControlled</fieldManageability>
+    <label>Content Template SID</label>
+    <length>64</length>
+    <required>false</required>
+    <unique>false</unique>
+    <type>Text</type>
+</CustomField>

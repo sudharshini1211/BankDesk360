@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ReportType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <baseObject>FinancialAccount</baseObject>
+    <category>other</category>
+    <deployed>true</deployed>
+    <description>BankDesk360 deposit accounts with product, type and balance (REPORTS-1412).</description>
+    <label>BD360 Financial Accounts</label>
+    <sections>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Name</field>
+            <table>FinancialAccount</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Type</field>
+            <table>FinancialAccount</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Status</field>
+            <table>FinancialAccount</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Product</field>
+            <table>FinancialAccount</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Current_Balance__c</field>
+            <table>FinancialAccount</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>OpeningDate</field>
+            <table>FinancialAccount</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>CreatedDate</field>
+            <table>FinancialAccount</table>
+        </columns>
+        <masterLabel>BD360 Financial Accounts</masterLabel>
+    </sections>
+</ReportType>

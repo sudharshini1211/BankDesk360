@@ -1,0 +1,48 @@
+/* digiLockerLink - DigiLocker link card in the Nexora Bank style (tokens: c/nexoraTheme). */
+@import 'c/nexoraTheme';
+
+:host { display: block; font-family: inherit; }
+.nxd { padding: var(--nx-space-3); border-radius: var(--nx-radius); background: var(--nx-white); border: 1px solid var(--nx-border); box-shadow: var(--nx-shadow); }
+
+.nxd-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: var(--nx-space-2); }
+.nxd-badge { padding: 2px 10px; border-radius: var(--nx-radius-pill); background: var(--nx-navy); color: var(--nx-gold); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.nxd-title { flex: 1 1 auto; margin: 0; font-size: 1.05rem; font-weight: 700; color: var(--nx-navy); }
+.nxd-timer { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: var(--nx-radius-pill); background: var(--nx-warning-bg); color: var(--nx-warning); font-size: 0.75rem; font-weight: 600; }
+
+.nxd-steps { position: relative; margin: 0 0 var(--nx-space-3); padding: 0; list-style: none; }
+.nxd-steps::before { content: ''; position: absolute; left: 15px; top: 8px; bottom: 8px; width: 2px; background: var(--nx-border); }
+.nxd-step { position: relative; display: flex; gap: 12px; align-items: flex-start; padding: 6px 0; animation: nx-enter var(--nx-dur-page) var(--nx-ease-out) both; animation-delay: calc(var(--i, 0) * var(--nx-stagger)); }
+.nxd-step p { margin: 5px 0 0; line-height: 1.45; color: var(--nx-ink); }
+.nxd-num { position: relative; flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: var(--nx-info-bg); color: var(--nx-info); font-weight: 700; border: 2px solid var(--nx-white); }
+
+.nxd-label { display: block; margin-bottom: 6px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--nx-slate); }
+.nxd-linkbox { display: flex; gap: 8px; }
+.nxd-input { flex: 1 1 auto; min-width: 0; min-height: var(--nx-tap); padding: 0 12px; border-radius: var(--nx-radius-input); border: 1px solid var(--nx-border); background: var(--nx-cloud); color: var(--nx-ink); font-family: inherit; font-size: 0.85rem; }
+.nxd-input:focus { border-color: var(--nx-teal); outline: none; box-shadow: 0 0 0 3px rgba(0, 166, 166, 0.2); }
+
+.nxd-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: var(--nx-space-2); }
+.nxd-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: var(--nx-tap); padding: 0 18px; border-radius: var(--nx-radius-pill);
+    font-family: inherit; font-weight: 600; font-size: 0.9rem; text-decoration: none; cursor: pointer;
+    transition: transform var(--nx-dur-micro) var(--nx-ease-out), box-shadow var(--nx-dur-micro) var(--nx-ease-out);
+}
+.nxd-btn:hover { transform: translateY(-2px); text-decoration: none; }
+.nxd-btn:active { transform: scale(0.97); }
+.nxd-btn_primary { background: var(--nx-teal-dark); color: #ffffff; border: 0; box-shadow: var(--nx-shadow); }
+.nxd-btn_primary:hover { color: #ffffff; box-shadow: var(--nx-shadow-hover); }
+.nxd-btn_ghost { background: var(--nx-white); color: var(--nx-teal-dark); border: 1px solid var(--nx-border); }
+
+.nxd-msg { font-size: 0.85rem; font-weight: 600; padding: 4px 12px; border-radius: var(--nx-radius-pill); animation: nx-enter var(--nx-dur-micro) var(--nx-ease-out) both; }
+.nxd-msg_ok { background: var(--nx-success-bg); color: var(--nx-success); }
+.nxd-msg_err { background: var(--nx-danger-bg); color: var(--nx-danger); }
+.nxd-empty { margin: 0; color: var(--nx-slate); }
+
+@media (max-width: 600px) {
+    .nxd { padding: var(--nx-space-2); }
+    .nxd-linkbox { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .nxd-step, .nxd-msg { animation: none; }
+    .nxd-btn:hover, .nxd-btn:active { transform: none; }
+}

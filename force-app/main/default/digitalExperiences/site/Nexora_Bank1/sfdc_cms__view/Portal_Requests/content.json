@@ -1,0 +1,58 @@
+{
+  "type": "sfdc_cms__view",
+  "title": "Service Requests",
+  "contentBody": {
+    "component": {
+      "children": [
+        {
+          "children": [
+            {
+              "attributes": {},
+              "definition": "c:nxPortalHeader",
+              "id": "09b8eb90-4c4e-46e0-b628-7aaf950f4051",
+              "type": "component"
+            },
+            {
+              "attributes": {
+                "page": "requests"
+              },
+              "definition": "c:nxPortalHome",
+              "id": "cc4261f2-497b-4626-8041-81624c07e469",
+              "type": "component"
+            }
+          ],
+          "id": "69f57d7a-a64a-4329-a0fb-7e67fcc2df87",
+          "name": "content",
+          "title": "Content",
+          "type": "region"
+        },
+        {
+          "children": [
+            {
+              "attributes": {
+                "customHeadTags": "",
+                "description": "",
+                "pageTitle": "Service Requests | Nexora Net Banking",
+                "recordId": "{!recordId}"
+              },
+              "definition": "community_builder:seoAssistant",
+              "id": "ce9ed362-3eff-47f5-bc19-d6344ae5e519",
+              "type": "component"
+            }
+          ],
+          "id": "7f3de215-5d21-4150-85db-5dd6664619f5",
+          "name": "sfdcHiddenRegion",
+          "title": "sfdcHiddenRegion",
+          "type": "region"
+        }
+      ],
+      "definition": "community_layout:sldsFlexibleLayout",
+      "id": "cb409db5-ba71-4d94-88f0-9f57350f2780",
+      "type": "component"
+    },
+    "dataProviders": [],
+    "themeLayoutType": "NetBanking",
+    "viewType": "custom-service-requests"
+  },
+  "urlName": "service-requests"
+}

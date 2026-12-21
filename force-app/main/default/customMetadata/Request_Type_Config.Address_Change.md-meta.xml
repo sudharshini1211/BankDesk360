@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Address Change</label>
+    <protected>false</protected>
+    <values>
+        <field>Record_Type__c</field>
+        <value xsi:type="xsd:string">BD360_Address_Change</value>
+    </values>
+    <values>
+        <field>Queue_Name__c</field>
+        <value xsi:type="xsd:string">BD360_Account_Services</value>
+    </values>
+    <values>
+        <field>Entitlement_Name__c</field>
+        <value xsi:type="xsd:string">BD360 Address Change</value>
+    </values>
+    <values>
+        <field>Needs_OTP__c</field>
+        <value xsi:type="xsd:boolean">true</value>
+    </values>
+    <values>
+        <field>Portal_Label__c</field>
+        <value xsi:type="xsd:string">Change my address</value>
+    </values>
+    <values>
+        <field>Portal_Description__c</field>
+        <value xsi:type="xsd:string">Update the address we hold for you.</value>
+    </values>
+    <values>
+        <field>Sort_Order__c</field>
+        <value xsi:type="xsd:double">3</value>
+    </values>
+    <values>
+        <field>Resolution_Steps__c</field>
+        <value xsi:type="xsd:string">Check the case cockpit: OTP Verified must be true.
+Check the new address: street, state and city from the list, 6-digit PIN code.
+The case was sent for approval automatically: Account Services approve for Standard customers, Team Leads for Enhanced checks (Premium, PEP, KYC review).
+Approve or reject it from Approval History on this page (or Items to Approve). Write the reason when you reject.
+On approval the customer's address is updated and the case closes by itself; the customer gets an email.</value>
+    </values>
+</CustomMetadata>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>BD360 Record Summary</masterLabel>
+    <description>Reusable Nexora record header: title, status pill and up to 6 key fields as tiles. Configured per page in Lightning App Builder. No Apex.</description>
+    <targets>
+        <target>lightning__RecordPage</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__RecordPage">
+            <property name="eyebrow" type="String" label="Small label above the title"/>
+            <property name="titleField" type="String" label="Title field API name" default="Name"/>
+            <property name="statusField" type="String" label="Status field API name (optional)"/>
+            <property name="fieldList" type="String" label="Key fields (comma separated, max 6)"/>
+            <property name="iconName" type="String" label="SLDS icon" default="utility:record"/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

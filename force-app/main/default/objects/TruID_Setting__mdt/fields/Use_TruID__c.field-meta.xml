@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Use_TruID__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>True = Submitted applications are checked with TruID OCR. False = the existing KYC simulator (KycService) is used.</description>
+    <externalId>false</externalId>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Use TruID</label>
+    <type>Checkbox</type>
+</CustomField>

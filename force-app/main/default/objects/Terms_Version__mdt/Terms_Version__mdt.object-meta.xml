@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Phase 5B: versions of the Nexora Bank (fictional) demo Terms and Conditions. The record with Is Current = true is shown to applicants; the accepted version is saved on the ApplicationForm.</description>
+    <label>Terms Version</label>
+    <pluralLabel>Terms Versions</pluralLabel>
+    <visibility>Public</visibility>
+</CustomObject>

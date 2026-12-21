@@ -1,0 +1,69 @@
+<template>
+    <div class="grid">
+        <template lwc:if={showAccounts}>
+        <template lwc:if={hasAccounts}>
+            <template for:each={accounts} for:item="account">
+                <article key={account.id} class="nx-card panel">
+                    <div class="head">
+                        <h2 class="title">{account.title}</h2>
+                        <span class={account.statusClass}>{account.statusLabel}</span>
+                    </div>
+                    <span class="muted">{account.maskedNumber}</span>
+                    <template lwc:if={account.hasBranch}>
+                        <span class="muted branch">{account.branchText}</span>
+                    </template>
+                    <div>
+                        <div class="label">Available balance</div>
+                        <div class="balance">{account.balance}</div>
+                    </div>
+                    <template lwc:if={account.hasMinimum}>
+                        <div class="minimum">{account.minimumText}</div>
+                    </template>
+                    <div class="actions">
+                        <button type="button" class="chip" data-request="Statement_Request" onclick={handleRequest}>Get statement</button>
+                        <button type="button" class="chip" data-request="Fee_Dispute" onclick={handleRequest}>Dispute a fee</button>
+                        <button type="button" class="chip" data-request="Address_Change" onclick={handleRequest}>Change address</button>
+                    </div>
+                </article>
+            </template>
+        </template>
+        <template lwc:else>
+            <article class="nx-card panel">
+                <h2 class="title">Your account</h2>
+                <p class="muted empty">Your account is being set up. It will appear here once the bank approves your application.</p>
+            </article>
+        </template>
+        </template>
+
+        <template lwc:if={showCards}>
+        <template lwc:if={card}>
+            <article class="nx-card panel">
+                <div class="head">
+                    <h2 class="title">Debit Card</h2>
+                    <span class={card.statusClass}>{card.statusLabel}</span>
+                </div>
+                <div class={card.visualClass} aria-label="Nexora debit card ending in the digits shown">
+                    <div class="circle" aria-hidden="true"></div>
+                    <div class="card-top"><strong class="brand">NEXORA</strong><span class="chip-gold" aria-hidden="true"></span></div>
+                    <div class="card-number">{card.number}</div>
+                    <div class="card-bottom"><span>{card.holder}</span><span>{card.validThru}</span></div>
+                </div>
+                <template lwc:if={card.isActive}>
+                    <button type="button" class="nx-btn nx-btn_danger block" data-request="Card_Block" onclick={handleRequest}>Block this card</button>
+                </template>
+                <template lwc:else>
+                    <p class="muted">This card is blocked. You can ask for a new debit card.</p>
+                    <button type="button" class="nx-btn nx-btn_outline" data-request="Debit_Card_Request" onclick={handleRequest}>Request a new debit card</button>
+                </template>
+            </article>
+        </template>
+        <template lwc:elseif={noCardMessage}>
+            <article class="nx-card panel">
+                <h2 class="title">Debit Card</h2>
+                <p class="muted">You do not have a debit card yet. Ask for one under Service Requests: it is issued at once when your account is active.</p>
+                <button type="button" class="nx-btn nx-btn_primary" data-request="Debit_Card_Request" onclick={handleRequest}>Request a debit card</button>
+            </article>
+        </template>
+        </template>
+    </div>
+</template>

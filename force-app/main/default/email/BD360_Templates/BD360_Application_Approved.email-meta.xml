@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>T03 Applicant: application approved (BBB-33). Related to ApplicationForm. {APPLICANT_FIRST_NAME} and {ACCOUNT_TYPE} are filled by the sender.</description>
+    <encodingKey>UTF-8</encodingKey>
+    <name>BD360 Application Approved</name>
+    <style>none</style>
+    <subject>Congratulations! Your Nexora Bank account is approved</subject>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

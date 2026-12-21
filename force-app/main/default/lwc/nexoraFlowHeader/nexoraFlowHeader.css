@@ -1,0 +1,97 @@
+/* nexoraFlowHeader - navy gradient banner + step tracker. Tokens come from c/nexoraTheme. */
+@import 'c/nexoraTheme';
+
+:host { display: block; font-family: inherit; margin-bottom: var(--nx-space-2); }
+
+.nxf-banner {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--nx-radius);
+    padding: var(--nx-space-3);
+    color: #ffffff;
+    background: linear-gradient(135deg, var(--nx-navy) 0%, var(--nx-navy-light) 100%);
+    box-shadow: var(--nx-shadow);
+}
+/* soft teal glow in the corner - decoration only */
+.nxf-banner::after {
+    content: '';
+    position: absolute;
+    right: -60px;
+    top: -60px;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 166, 166, 0.35) 0%, rgba(0, 166, 166, 0) 70%);
+    pointer-events: none;
+}
+
+.nxf-top { position: relative; z-index: 1; display: flex; align-items: flex-start; gap: var(--nx-space-2); }
+.nxf-icon {
+    flex: 0 0 auto;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px;
+    border-radius: var(--nx-radius);
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.nxf-text { flex: 1 1 auto; min-width: 0; }
+.nxf-eyebrow { margin: 0 0 4px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--nx-gold); }
+.nxf-title { margin: 0; font-size: 1.35rem; line-height: 1.25; font-weight: 700; color: #ffffff; }
+.nxf-subtitle { margin: 6px 0 0; font-size: 0.9rem; line-height: 1.45; color: rgba(255, 255, 255, 0.82); }
+.nxf-count {
+    flex: 0 0 auto;
+    padding: 4px 12px;
+    border-radius: var(--nx-radius-pill);
+    font-size: 0.75rem; font-weight: 700;
+    background: rgba(242, 177, 52, 0.18);
+    color: var(--nx-gold);
+    border: 1px solid rgba(242, 177, 52, 0.4);
+    white-space: nowrap;
+}
+
+/* ---- Step tracker ---- */
+.nxf-steps {
+    position: relative; z-index: 1;
+    display: flex; gap: var(--nx-space-1);
+    margin: var(--nx-space-3) 0 0; padding: 0; list-style: none;
+}
+.nxf-step {
+    flex: 1 1 0; min-width: 0;
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.8rem; color: rgba(255, 255, 255, 0.6);
+    animation: nx-enter var(--nx-dur-page) var(--nx-ease-out) both;
+    animation-delay: calc(var(--i, 0) * var(--nx-stagger));
+}
+.nxf-dot {
+    flex: 0 0 auto;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 28px; height: 28px; border-radius: 50%;
+    font-weight: 700; font-size: 0.8rem;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    transition: transform var(--nx-dur-micro) var(--nx-ease-settle);
+}
+.nxf-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nxf-step_done { color: rgba(255, 255, 255, 0.85); }
+.nxf-step_done .nxf-dot { background: var(--nx-teal); border-color: var(--nx-teal); color: #ffffff; }
+.nxf-step_current { color: #ffffff; font-weight: 700; }
+.nxf-step_current .nxf-dot { background: #ffffff; border-color: #ffffff; color: var(--nx-navy); transform: scale(1.08); box-shadow: 0 0 0 4px rgba(0, 166, 166, 0.45); }
+.nxf-check { width: 14px; height: 14px; fill: none; stroke: #ffffff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 20; stroke-dashoffset: 20; animation: nx-draw 300ms var(--nx-ease-out) forwards; }
+
+.nxf-track { position: relative; z-index: 1; height: 4px; margin-top: var(--nx-space-2); border-radius: var(--nx-radius-pill); background: rgba(255, 255, 255, 0.15); overflow: hidden; }
+.nxf-fill { height: 100%; background: linear-gradient(90deg, var(--nx-teal) 0%, var(--nx-gold) 100%); transform-origin: left center; transition: transform var(--nx-dur-panel) var(--nx-ease-out); }
+
+/* Small screens: show only the dots, the current step keeps its name */
+@media (max-width: 600px) {
+    .nxf-banner { padding: var(--nx-space-2); }
+    .nxf-title { font-size: 1.15rem; }
+    .nxf-name { display: none; }
+    .nxf-step_current .nxf-name { display: inline; }
+    .nxf-count { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nxf-step { animation: none; }
+    .nxf-step_current .nxf-dot { transform: none; }
+    .nxf-check { animation: none; stroke-dashoffset: 0; }
+    .nxf-fill { transition: none; }
+}

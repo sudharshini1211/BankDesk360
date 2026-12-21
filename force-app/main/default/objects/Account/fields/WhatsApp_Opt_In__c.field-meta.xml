@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WhatsApp_Opt_In__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Phase 5C: the customer agreed to be contacted on WhatsApp (request updates, assistant). Unticked = never message on WhatsApp. Opt-out also by replying STOP on WhatsApp.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Tick only when the customer has agreed to WhatsApp messages.</inlineHelpText>
+    <label>WhatsApp Opt-In</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

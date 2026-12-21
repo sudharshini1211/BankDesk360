@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BD360_Chat_Handover</fullName>
+    <active>true</active>
+    <businessProcess>BD360_Service_Process</businessProcess>
+    <description>BankDesk360: a portal chat the Nexora Bank Assistant handed over to a person (who, why, summary). Created by AgentHandoverCaseAction, issue #51. Not a service request type: no request email on creation.</description>
+    <label>Chat Hand-over</label>
+</RecordType>

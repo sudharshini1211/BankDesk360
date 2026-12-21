@@ -1,0 +1,114 @@
+{
+  "type": "sfdc_cms__view",
+  "title": "Home",
+  "contentBody": {
+    "component": {
+      "children": [
+        {
+          "children": [
+            {
+              "attributes": {
+                "showUtilityBar": true,
+                "helpline": "1800-000-0000"
+              },
+              "definition": "c:nxSiteHeader",
+              "id": "9725d113-77da-5060-b1f8-bd577c5e46ab",
+              "type": "component"
+            },
+            {
+              "attributes": {
+                "intervalSeconds": 5
+              },
+              "definition": "c:nxHeroCarousel",
+              "id": "0d60a4fd-6b23-56e8-9bd1-fd449b1a3c5d",
+              "type": "component"
+            },
+            {
+              "attributes": {},
+              "definition": "c:nxProductCards",
+              "id": "473680c4-6ab4-52e4-a7c7-f04eb9fcf552",
+              "type": "component"
+            },
+            {
+              "attributes": {},
+              "definition": "c:nxQuickServices",
+              "id": "a8f7545e-3972-54ed-9c44-7a0f0f0bc395",
+              "type": "component"
+            },
+            {
+              "attributes": {
+                "heading": "Plan your loan"
+              },
+              "definition": "c:nxLoanCalculator",
+              "id": "2aa9634a-9341-5ea0-9fca-2f2c826d27d0",
+              "type": "component"
+            },
+            {
+              "attributes": {},
+              "definition": "c:nxSteps",
+              "id": "fde8210b-3344-5eac-97e5-d11166e262b4",
+              "type": "component"
+            },
+            {
+              "attributes": {},
+              "definition": "c:nxStoryCards",
+              "id": "064e33b6-c992-5b62-87bd-5cc579a34480",
+              "type": "component"
+            },
+            {
+              "attributes": {},
+              "definition": "c:nxHelpStrip",
+              "id": "fb76c879-5410-5801-a09d-6aead305b835",
+              "type": "component"
+            },
+            {
+              "attributes": {},
+              "definition": "c:nxSafetyBanner",
+              "id": "fc7b5f69-a160-5fee-89da-3381cea7d995",
+              "type": "component"
+            },
+            {
+              "attributes": {
+                "helpline": "1800-000-0000",
+                "supportEmail": "support@nexorabank.example"
+              },
+              "definition": "c:nxSiteFooter",
+              "id": "59b570d2-b5d5-5d46-8b88-b6004fac92aa",
+              "type": "component"
+            }
+          ],
+          "id": "6099717a-e8e7-5509-8b2c-028cf5b5e282",
+          "name": "content",
+          "title": "Content",
+          "type": "region"
+        },
+        {
+          "children": [
+            {
+              "attributes": {
+                "customHeadTags": "",
+                "description": "Open a Nexora Bank savings account online, block a card, track requests. Fictional bank for a Salesforce demo.",
+                "pageTitle": "Nexora Bank \u2013 Personal banking",
+                "recordId": "{!recordId}"
+              },
+              "definition": "community_builder:seoAssistant",
+              "id": "a136b412-7771-5f56-b489-55d8e941788f",
+              "type": "component"
+            }
+          ],
+          "id": "5a6fe4a9-d177-5378-97fa-4550654cbe60",
+          "name": "sfdcHiddenRegion",
+          "title": "sfdcHiddenRegion",
+          "type": "region"
+        }
+      ],
+      "definition": "community_layout:sldsFlexibleLayout",
+      "id": "fe677ab9-670f-57e9-a407-45b9f10cdeb1",
+      "type": "component"
+    },
+    "dataProviders": [],
+    "themeLayoutType": "Inner",
+    "viewType": "home"
+  },
+  "urlName": "home"
+}

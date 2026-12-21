@@ -1,0 +1,70 @@
+<template>
+    <article class="nxa">
+        <header class="nxa-head">
+            <lightning-icon icon-name="utility:magicwand" size="x-small" variant="inverse"></lightning-icon>
+            <h2 class="nxa-title">Actions &amp; recommendations</h2>
+        </header>
+
+        <div class="nxa-body">
+            <template lwc:if={hasData}>
+                <!-- One-click actions -->
+                <div class="nxa-actions">
+                    <button class="nxa-btn nxa-btn_primary" onclick={handleSummarize} data-id="summarize">
+                        <lightning-icon icon-name="utility:sparkles" size="x-small" variant="inverse"></lightning-icon>
+                        <span>Summarize case</span>
+                    </button>
+                    <button class="nxa-btn nxa-btn_ghost" onclick={toggleUpdate} aria-expanded={showUpdate} data-id="toggle-update">
+                        <lightning-icon icon-name={updateIcon} size="x-small"></lightning-icon>
+                        <span>{updateLabel}</span>
+                    </button>
+                </div>
+
+                <!-- Quick update (Lightning Data Service, no Apex) -->
+                <div class={updateClass}>
+                    <template lwc:if={showUpdate}>
+                        <lightning-record-edit-form object-api-name="Case" record-id={recordId}
+                            onsubmit={handleSubmit} onsuccess={handleSuccess} onerror={handleError} data-id="update-form">
+                            <lightning-messages></lightning-messages>
+                            <lightning-input-field field-name="Status"></lightning-input-field>
+                            <lightning-input-field field-name="Priority"></lightning-input-field>
+                            <lightning-input-field field-name="Resolution_Notes__c"></lightning-input-field>
+                            <div class="nxa-save-row">
+                                <button type="submit" class="nxa-btn nxa-btn_primary" disabled={saving} data-id="save">
+                                    <template lwc:if={saving}><span class="nxa-spinner" aria-hidden="true"></span></template>
+                                    <span>Save</span>
+                                </button>
+                                <template lwc:if={savedTick}>
+                                    <span class="nxa-saved" role="status" data-id="saved">
+                                        <svg viewBox="0 0 24 24" class="nxa-tick" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                                        Saved
+                                    </span>
+                                </template>
+                            </div>
+                        </lightning-record-edit-form>
+                    </template>
+                </div>
+
+                <!-- Recommended next steps -->
+                <h3 class="nxa-sub">Recommended next steps</h3>
+                <ul class="nxa-recs">
+                    <template for:each={recommendations} for:item="rec">
+                        <li key={rec.key} class={rec.css} style={rec.style} data-id="rec">
+                            <lightning-icon icon-name={rec.icon} size="x-small" class="nxa-rec-icon"></lightning-icon>
+                            <div>
+                                <p class="nxa-rec-title">{rec.title}</p>
+                                <p class="nxa-rec-text">{rec.text}</p>
+                            </div>
+                        </li>
+                    </template>
+                </ul>
+                <p class="nxa-note">Advice only – it never changes the case by itself.</p>
+            </template>
+            <template lwc:elseif={errorMessage}>
+                <p class="nxa-error" data-id="error">{errorMessage}</p>
+            </template>
+            <template lwc:else>
+                <div class="nx-skeleton nxa-skel" aria-busy="true" aria-label="Loading"></div>
+            </template>
+        </div>
+    </article>
+</template>

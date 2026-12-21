@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>OCR_Error__c</fullName>
+    <description>Clear error message from the last TruID OCR check (missing document, bad credentials, retry limit reached).</description>
+    <externalId>false</externalId>
+    <label>OCR Error</label>
+    <length>255</length>
+    <required>false</required>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,70 @@
+{
+  "type": "sfdc_cms__view",
+  "title": "Terms and Conditions",
+  "contentBody": {
+    "component": {
+      "children": [
+        {
+          "children": [
+            {
+              "attributes": {
+                "variant": "apply",
+                "helpline": "1800-000-0000"
+              },
+              "definition": "c:nxSlimHeader",
+              "id": "ebd1ede5-1cc9-4a3d-821e-57b17d9d4c7f",
+              "type": "component"
+            },
+            {
+              "attributes": {
+                "scrollable": false
+              },
+              "definition": "c:bd360Terms",
+              "id": "0cdfd853-02fb-4f96-aa67-057c0a415130",
+              "type": "component"
+            },
+            {
+              "attributes": {
+                "helpline": "1800-000-0000",
+                "supportEmail": "support@nexorabank.example"
+              },
+              "definition": "c:nxSiteFooter",
+              "id": "af32e231-e435-44de-b8a9-9a273577997f",
+              "type": "component"
+            }
+          ],
+          "id": "44e51f2c-7f3a-458c-9788-655c94b4f646",
+          "name": "content",
+          "title": "Content",
+          "type": "region"
+        },
+        {
+          "children": [
+            {
+              "attributes": {
+                "customHeadTags": "",
+                "description": "",
+                "pageTitle": "Terms & Conditions | Nexora Bank",
+                "recordId": "{!recordId}"
+              },
+              "definition": "community_builder:seoAssistant",
+              "id": "5977283f-2461-44ae-b0a3-ff97e149693c",
+              "type": "component"
+            }
+          ],
+          "id": "3b05b691-6c91-4ee4-8f18-fa4a9eed93d9",
+          "name": "sfdcHiddenRegion",
+          "title": "sfdcHiddenRegion",
+          "type": "region"
+        }
+      ],
+      "definition": "community_layout:sldsFlexibleLayout",
+      "id": "e409e2d8-0c66-4a1f-98fa-9e2901edeaa3",
+      "type": "component"
+    },
+    "dataProviders": [],
+    "themeLayoutType": "Inner",
+    "viewType": "custom-terms"
+  },
+  "urlName": "terms"
+}

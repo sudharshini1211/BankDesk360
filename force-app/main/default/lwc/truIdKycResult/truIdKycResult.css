@@ -1,0 +1,69 @@
+/* truIdKycResult - document cards + facts grid in the Nexora Bank style (tokens: c/nexoraTheme). */
+@import 'c/nexoraTheme';
+
+:host { display: block; font-family: inherit; }
+.nxk { padding: 4px 0; }
+.nxk-title { margin: 0 0 var(--nx-space-2); font-size: 1.05rem; font-weight: 700; color: var(--nx-navy); }
+
+/* ---- Document cards ---- */
+.nxk-docs { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.nxk-doc {
+    padding: var(--nx-space-2);
+    border-radius: var(--nx-radius);
+    background: var(--nx-white);
+    border: 1px solid var(--nx-border);
+    border-left: 4px solid var(--tone, var(--nx-border));
+    box-shadow: var(--nx-shadow);
+    animation: nx-enter var(--nx-dur-page) var(--nx-ease-out) both;
+    animation-delay: calc(var(--i, 0) * var(--nx-stagger));
+    transition: transform var(--nx-dur-micro) var(--nx-ease-out), box-shadow var(--nx-dur-micro) var(--nx-ease-out);
+}
+.nxk-doc:hover { transform: translateY(-2px); box-shadow: var(--nx-shadow-hover); }
+.nxk-doc_good { --tone: var(--nx-success); }
+.nxk-doc_bad { --tone: var(--nx-danger); }
+.nxk-doc_wait { --tone: var(--nx-warning); }
+.nxk-doc-head { display: flex; align-items: center; gap: 8px; }
+.nxk-doc-icon { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 8px; background: var(--nx-info-bg); }
+.nxk-doc-type { flex: 1 1 auto; font-weight: 700; color: var(--nx-navy); }
+.nxk-doc-label { margin: 12px 0 2px; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--nx-slate); }
+.nxk-doc-number { margin: 0; font-size: 1.05rem; font-weight: 600; letter-spacing: 0.08em; color: var(--nx-ink); font-variant-numeric: tabular-nums; }
+
+/* ---- Status pills (the SLDS class names stay so other code and tests keep working) ---- */
+.slds-badge {
+    padding: 2px 10px; border-radius: var(--nx-radius-pill);
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.02em; text-transform: none;
+    background: var(--nx-neutral-bg); color: var(--nx-neutral); border: 0;
+}
+.slds-badge.slds-theme_success { background: var(--nx-success-bg); color: var(--nx-success); }
+.slds-badge.slds-theme_error { background: var(--nx-danger-bg); color: var(--nx-danger); }
+.slds-badge.slds-theme_warning { background: var(--nx-warning-bg); color: var(--nx-warning); }
+
+/* ---- Facts grid ---- */
+.nxk-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0 var(--nx-space-2); margin: var(--nx-space-2) 0 0; padding: 0; }
+.nxk-fact { padding: 10px 0; border-bottom: 1px solid var(--nx-border); }
+.nxk-fact dt { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--nx-slate); margin-bottom: 2px; }
+.nxk-fact dd { margin: 0; font-weight: 600; color: var(--nx-ink); display: flex; align-items: center; gap: 8px; }
+.slds-text-color_success, .slds-text-color_error {
+    display: inline-block; padding: 1px 10px; border-radius: var(--nx-radius-pill); font-size: 0.8rem; font-weight: 700;
+}
+.slds-text-color_success { background: var(--nx-success-bg); color: var(--nx-success) !important; }
+.slds-text-color_error { background: var(--nx-danger-bg); color: var(--nx-danger) !important; }
+
+/* Retry meter: x of 3 (only transform animates) */
+.nxk-meter { flex: 0 0 64px; height: 6px; border-radius: var(--nx-radius-pill); background: var(--nx-neutral-bg); overflow: hidden; }
+.nxk-meter-fill { display: block; height: 100%; background: var(--nx-teal); transform-origin: left center; transition: transform var(--nx-dur-panel) var(--nx-ease-out); }
+
+/* ---- Notes ---- */
+.nxk-note { display: flex; gap: 8px; align-items: flex-start; margin: 12px 0 0; padding: 12px; border-radius: var(--nx-radius-input); font-size: 0.85rem; line-height: 1.45; }
+.nxk-note_info { background: var(--nx-info-bg); color: var(--nx-info); }
+.nxk-note_warning { background: var(--nx-warning-bg); color: var(--nx-warning); animation: nx-shake 320ms var(--nx-ease-out); }
+.nxk-note-icon { flex: 0 0 auto; margin-top: 1px; }
+
+.nxk-empty { display: flex; align-items: center; gap: 12px; padding: var(--nx-space-2); border: 1px dashed var(--nx-border); border-radius: var(--nx-radius); background: var(--nx-cloud); color: var(--nx-slate); }
+.nxk-empty p { margin: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+    .nxk-doc { animation: none; transition: none; }
+    .nxk-doc:hover { transform: none; }
+    .nxk-note_warning { animation: none; }
+}

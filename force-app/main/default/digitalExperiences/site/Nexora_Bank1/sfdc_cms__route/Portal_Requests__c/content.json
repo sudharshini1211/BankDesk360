@@ -1,0 +1,12 @@
+{
+  "type": "sfdc_cms__route",
+  "title": "Service Requests",
+  "contentBody": {
+    "activeViewId": "Portal_Requests",
+    "configurationTags": [],
+    "pageAccess": "RequiresLogin",
+    "routeType": "custom-service-requests",
+    "urlPrefix": "service-requests"
+  },
+  "urlName": "service-requests"
+}

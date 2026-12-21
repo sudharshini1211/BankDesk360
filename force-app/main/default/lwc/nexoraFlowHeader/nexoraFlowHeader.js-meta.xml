@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>BD360 Flow Header</masterLabel>
+    <description>Nexora Bank branded screen header with title, subtitle and step tracker for BD360 screen flows. Display only.</description>
+    <targets>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+            <property name="eyebrow" type="String" label="Eyebrow (small label)" role="inputOnly"/>
+            <property name="heading" type="String" label="Title" role="inputOnly"/>
+            <property name="subtitle" type="String" label="Subtitle" role="inputOnly"/>
+            <property name="steps" type="String" label="Step names (comma separated)" role="inputOnly"/>
+            <property name="currentStep" type="Integer" label="Current step number" role="inputOnly"/>
+            <property name="iconName" type="String" label="SLDS icon (e.g. utility:identity)" role="inputOnly"/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

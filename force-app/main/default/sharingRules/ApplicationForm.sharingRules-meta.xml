@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <!-- 11 Dec (issue #101, A98): applications are Private and owned by the setup user, so Anil (L1 approver) and Meena
+         could not open any application. Compliance (Kabir) already reads all applications through View All in BD360_Compliance. -->
+    <sharingOwnerRules>
+        <fullName>BD360_Officer_Edit</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>BankDesk360: Onboarding Officers create, edit and approve (L1) applications, whoever owns them.</description>
+        <label>BD360 Officer Edit</label>
+        <sharedTo>
+            <role>BD360_Onboarding_Officer</role>
+        </sharedTo>
+        <sharedFrom>
+            <allInternalUsers></allInternalUsers>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>BD360_Manager_Read</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>BankDesk360: Service Managers see every application for oversight (read only).</description>
+        <label>BD360 Manager Read</label>
+        <sharedTo>
+            <role>BD360_Service_Manager</role>
+        </sharedTo>
+        <sharedFrom>
+            <allInternalUsers></allInternalUsers>
+        </sharedFrom>
+    </sharingOwnerRules>
+</SharingRules>

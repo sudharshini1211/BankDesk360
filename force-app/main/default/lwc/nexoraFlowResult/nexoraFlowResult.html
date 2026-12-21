@@ -1,0 +1,42 @@
+<template>
+    <section class={cardClass} role="status" aria-live="polite">
+        <div class="nxr-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" class="nxr-svg nx-tick">
+                <circle cx="32" cy="32" r="25" />
+                <template lwc:if={isSuccess}><path d="M21 33l7 7 15-16" /></template>
+                <template lwc:if={isWarning}><path d="M32 20v15M32 43v1" /></template>
+                <template lwc:if={isError}><path d="M24 24l16 16M40 24L24 40" /></template>
+                <template lwc:if={isInfo}><path d="M32 29v14M32 21v1" /></template>
+            </svg>
+        </div>
+        <span class="slds-assistive-text">{srText}</span>
+
+        <h2 class="nxr-title" data-id="title">{heading}</h2>
+        <template lwc:if={message}><p class="nxr-message" data-id="message">{message}</p></template>
+
+        <template lwc:if={reference}>
+            <p class="nxr-ref nx-enter" style="--i:1" data-id="reference">
+                <span class="nxr-ref-label">{referenceLabel}</span>
+                <span class="nxr-ref-value">{reference}</span>
+            </p>
+        </template>
+
+        <template lwc:if={hasRows}>
+            <dl class="nxr-rows">
+                <template for:each={rows} for:item="row">
+                    <div key={row.key} class="nxr-row nx-enter" style={row.style} data-id="row">
+                        <dt>{row.label}</dt>
+                        <dd>{row.value}</dd>
+                    </div>
+                </template>
+            </dl>
+        </template>
+
+        <template lwc:if={nextSteps}>
+            <div class="nxr-next" data-id="next">
+                <p class="nxr-next-title">What happens next</p>
+                <p class="nxr-next-text">{nextSteps}</p>
+            </div>
+        </template>
+    </section>
+</template>

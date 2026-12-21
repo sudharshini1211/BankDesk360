@@ -1,0 +1,68 @@
+{
+  "type": "sfdc_cms__view",
+  "title": "Help and Support",
+  "contentBody": {
+    "component": {
+      "children": [
+        {
+          "children": [
+            {
+              "attributes": {
+                "variant": "apply",
+                "helpline": "1800-000-0000"
+              },
+              "definition": "c:nxSlimHeader",
+              "id": "9a48d70b-4b00-46d0-b116-82f341e5f2cd",
+              "type": "component"
+            },
+            {
+              "attributes": {},
+              "definition": "c:nxHelpCenter",
+              "id": "08afb886-6c74-41f9-89c1-8a721ee7a813",
+              "type": "component"
+            },
+            {
+              "attributes": {
+                "helpline": "1800-000-0000",
+                "supportEmail": "support@nexorabank.example"
+              },
+              "definition": "c:nxSiteFooter",
+              "id": "40d362a1-4454-4a36-b347-0d6daceca604",
+              "type": "component"
+            }
+          ],
+          "id": "c8ca6836-6b25-4d58-94e5-cf6b6e18c354",
+          "name": "content",
+          "title": "Content",
+          "type": "region"
+        },
+        {
+          "children": [
+            {
+              "attributes": {
+                "customHeadTags": "",
+                "description": "",
+                "pageTitle": "Help & Support | Nexora Bank",
+                "recordId": "{!recordId}"
+              },
+              "definition": "community_builder:seoAssistant",
+              "id": "ac2cb20c-0b81-428c-8b10-f1a0f1077d60",
+              "type": "component"
+            }
+          ],
+          "id": "757aa1d1-29a1-4c64-a52c-46eb6c4b0d34",
+          "name": "sfdcHiddenRegion",
+          "title": "sfdcHiddenRegion",
+          "type": "region"
+        }
+      ],
+      "definition": "community_layout:sldsFlexibleLayout",
+      "id": "5320af98-4a10-4fee-b8b7-015598ff148c",
+      "type": "component"
+    },
+    "dataProviders": [],
+    "themeLayoutType": "Inner",
+    "viewType": "custom-help"
+  },
+  "urlName": "help"
+}

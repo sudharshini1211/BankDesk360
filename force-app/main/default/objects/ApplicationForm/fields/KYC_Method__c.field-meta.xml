@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KYC_Method__c</fullName>
+    <description>Which KYC route produced the KYC result: Simulator (KycService), OCR (TruID document OCR) or DigiLocker (TruID DigiLocker).</description>
+    <externalId>false</externalId>
+    <label>KYC Method</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value><fullName>OCR</fullName><default>false</default><label>OCR</label></value>
+            <value><fullName>DigiLocker</fullName><default>false</default><label>DigiLocker</label></value>
+            <value><fullName>Simulator</fullName><default>false</default><label>Simulator</label></value>
+            <value><fullName>OKYC</fullName><default>false</default><label>Aadhaar OKYC</label></value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

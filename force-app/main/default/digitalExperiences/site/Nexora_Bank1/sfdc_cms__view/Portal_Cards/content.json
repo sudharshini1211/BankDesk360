@@ -1,0 +1,58 @@
+{
+  "type": "sfdc_cms__view",
+  "title": "Cards",
+  "contentBody": {
+    "component": {
+      "children": [
+        {
+          "children": [
+            {
+              "attributes": {},
+              "definition": "c:nxPortalHeader",
+              "id": "3bcc53d6-d8fd-4adc-9b63-abbd93ff86e1",
+              "type": "component"
+            },
+            {
+              "attributes": {
+                "page": "cards"
+              },
+              "definition": "c:nxPortalHome",
+              "id": "4040ed32-ae97-49b1-b2f3-5f7d668340d5",
+              "type": "component"
+            }
+          ],
+          "id": "76947db1-130f-4086-8eb0-95a3b900fc62",
+          "name": "content",
+          "title": "Content",
+          "type": "region"
+        },
+        {
+          "children": [
+            {
+              "attributes": {
+                "customHeadTags": "",
+                "description": "",
+                "pageTitle": "Cards | Nexora Net Banking",
+                "recordId": "{!recordId}"
+              },
+              "definition": "community_builder:seoAssistant",
+              "id": "6df9b093-0e70-4126-89a5-848de16baa06",
+              "type": "component"
+            }
+          ],
+          "id": "838ca4ca-dd5d-4a7f-990e-514d5715b153",
+          "name": "sfdcHiddenRegion",
+          "title": "sfdcHiddenRegion",
+          "type": "region"
+        }
+      ],
+      "definition": "community_layout:sldsFlexibleLayout",
+      "id": "d342c1be-11d3-424b-b88b-5cd4f3104125",
+      "type": "component"
+    },
+    "dataProviders": [],
+    "themeLayoutType": "NetBanking",
+    "viewType": "custom-portal-cards"
+  },
+  "urlName": "portal-cards"
+}

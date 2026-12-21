@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Nexora KYC Document Upload</masterLabel>
+    <description>Website form step 3: upload PAN and Aadhaar files to the visitor's own Draft application (PortalApplicationService.uploadDocument).</description>
+    <targets>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+            <property name="applicationId" type="String" label="Application Id" role="inputOnly"/>
+            <property name="uploadToken" type="String" label="Upload token" role="inputOnly"/>
+            <property name="panUploaded" type="Boolean" label="PAN uploaded" role="outputOnly"/>
+            <property name="aadhaarUploaded" type="Boolean" label="Aadhaar uploaded" role="outputOnly"/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

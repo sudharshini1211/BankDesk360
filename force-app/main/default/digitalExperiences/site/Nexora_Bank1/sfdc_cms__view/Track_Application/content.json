@@ -1,0 +1,68 @@
+{
+  "type": "sfdc_cms__view",
+  "title": "Track My Application",
+  "contentBody": {
+    "component": {
+      "children": [
+        {
+          "children": [
+            {
+              "attributes": {
+                "variant": "apply",
+                "helpline": "1800-000-0000"
+              },
+              "definition": "c:nxSlimHeader",
+              "id": "494a2c07-a706-5b0f-b644-8b6823ec1aef",
+              "type": "component"
+            },
+            {
+              "attributes": {},
+              "definition": "c:nxTrackApplication",
+              "type": "component",
+              "id": "166e79ff-9593-5482-b804-fb7560801b11"
+            },
+            {
+              "attributes": {
+                "helpline": "1800-000-0000",
+                "supportEmail": "support@nexorabank.example"
+              },
+              "definition": "c:nxSiteFooter",
+              "id": "890a1b6e-8347-568f-b261-66188cf5b39b",
+              "type": "component"
+            }
+          ],
+          "id": "e21d12fe-1c24-53f7-9f80-5ac0786c1f8e",
+          "name": "content",
+          "title": "Content",
+          "type": "region"
+        },
+        {
+          "children": [
+            {
+              "attributes": {
+                "customHeadTags": "",
+                "description": "",
+                "pageTitle": "Track my application | Nexora Bank",
+                "recordId": "{!recordId}"
+              },
+              "definition": "community_builder:seoAssistant",
+              "id": "922521e7-f6fc-5f34-a655-60276a98a6d1",
+              "type": "component"
+            }
+          ],
+          "id": "cfbca283-654a-5362-82f7-84b83795ac1f",
+          "name": "sfdcHiddenRegion",
+          "title": "sfdcHiddenRegion",
+          "type": "region"
+        }
+      ],
+      "definition": "community_layout:sldsFlexibleLayout",
+      "id": "75009d14-a473-5162-8885-bca9e35e0467",
+      "type": "component"
+    },
+    "dataProviders": [],
+    "themeLayoutType": "Inner",
+    "viewType": "custom-track-application"
+  },
+  "urlName": "track-application"
+}

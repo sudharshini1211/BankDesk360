@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <content>BD360_Home</content>
+        <formFactor>Large</formFactor>
+        <skipRecordTypeSelect>false</skipRecordTypeSelect>
+        <type>Flexipage</type>
+        <pageOrSobjectType>standard-home</pageOrSobjectType>
+    </actionOverrides>
+    <brand>
+        <headerColor>#0B5CAB</headerColor>
+        <logo>Screenshot_20261203_104440</logo>
+        <logoVersion>1</logoVersion>
+        <shouldOverrideOrgTheme>false</shouldOverrideOrgTheme>
+    </brand>
+    <description>Old standard-navigation version of the staff app. Use BankDesk360 (console app BD360_Console) instead.</description>
+    <formFactors>Large</formFactors>
+    <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
+    <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>
+    <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>
+    <isOmniPinnedViewEnabled>false</isOmniPinnedViewEnabled>
+    <label>BankDesk360 (Standard)</label>
+    <navType>Standard</navType>
+    <tabs>standard-home</tabs>
+    <tabs>BD360_New_Application</tabs>
+    <tabs>standard-ApplicationForm</tabs>
+    <tabs>standard-Applicant</tabs>
+    <tabs>standard-ApplicationFormProduct</tabs>
+    <tabs>standard-Account</tabs>
+    <tabs>standard-Contact</tabs>
+    <tabs>standard-FinancialAccount</tabs>
+    <tabs>standard-IssuedCard</tabs>
+    <tabs>standard-BranchUnit</tabs>
+    <tabs>standard-Product2</tabs>
+    <tabs>standard-Case</tabs>
+    <tabs>Case_Escalation__c</tabs>
+    <tabs>OTP_Verification__c</tabs>
+    <tabs>standard-Entitlement</tabs>
+    <tabs>standard-MessagingSession</tabs>
+    <tabs>standard-MessagingEndUser</tabs>
+    <tabs>Integration_Log__c</tabs>
+    <tabs>standard-report</tabs>
+    <tabs>standard-Dashboard</tabs>
+    <uiType>Lightning</uiType>
+    <utilityBar>BankDesk360_UtilityBar</utilityBar>
+</CustomApplication>

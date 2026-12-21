@@ -1,0 +1,13 @@
+<template>
+    <section class="nx-wrap section" aria-labelledby="nx-help-title">
+        <h2 id="nx-help-title" class="title">Need help?</h2>
+        <div class="grid">
+            <template for:each={tiles} for:item="tile">
+                <button key={tile.key} type="button" class={tile.style} data-target={tile.target} onclick={handleTile}>
+                    <strong class="tile__title">{tile.title}</strong>
+                    <span class="tile__text">{tile.text}</span>
+                </button>
+            </template>
+        </div>
+    </section>
+</template>

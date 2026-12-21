@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Phase 5C: human fallback for the Nexora Bank Assistant chat (portal web chat and WhatsApp). Omni-Channel routes messaging sessions here when the agent escalates or is unavailable. Also owns the "Live chat hand-over" cases (AgentHandoverCaseAction, issue #51).</description>
+    <doesIncludeBosses>false</doesIncludeBosses>
+    <doesSendEmailToMembers>false</doesSendEmailToMembers>
+    <name>BD360 Chat Support</name>
+    <queueMembers>
+        <users>
+            <user>rahul.agent@nexorabank-bd360.demo</user>
+            <user>admin@nexorabank.example.bd360</user>
+        </users>
+    </queueMembers>
+    <queueRoutingConfig>BD360_Chat_Routing</queueRoutingConfig>
+    <queueSobject>
+        <sobjectType>Case</sobjectType>
+    </queueSobject>
+    <queueSobject>
+        <sobjectType>MessagingSession</sobjectType>
+    </queueSobject>
+</Queue>

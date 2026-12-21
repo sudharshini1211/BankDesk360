@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Send_Reminder</name>
+        <label>Send Reminder</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>EmailService</actionName>
+        <actionType>apex</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>recordId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>templateName</name>
+            <value>
+                <stringValue>BD360_Card_Expiry_Reminder</stringValue>
+            </value>
+        </inputParameters>
+        <nameSegment>EmailService</nameSegment>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
+    <apiVersion>62.0</apiVersion>
+    <decisions>
+        <name>Expires_In_30_Days</name>
+        <label>Expires In 30 Days</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>Not yet</defaultConnectorLabel>
+        <rules>
+            <name>Due</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.ExpiryDate</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>reminderDate</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Send_Reminder</targetReference>
+            </connector>
+            <label>Due</label>
+        </rules>
+    </decisions>
+    <description>Email template T14 (mentor "Should"): every day at 08:00, each Issued card that expires exactly 30 days from today gets one reminder email to the card holder.</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>Today + 30 days.</description>
+        <name>reminderDate</name>
+        <dataType>Date</dataType>
+        <expression>{!$Flow.CurrentDate} + 30</expression>
+    </formulas>
+    <interviewLabel>BD360 Card Expiry Reminder {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>BD360 Card Expiry Reminder</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Expires_In_30_Days</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Card_Status__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Issued</stringValue>
+            </value>
+        </filters>
+        <object>IssuedCard</object>
+        <schedule>
+            <frequency>Daily</frequency>
+            <startDate>2026-12-03</startDate>
+            <startTime>08:00:00.000Z</startTime>
+        </schedule>
+        <triggerType>Scheduled</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

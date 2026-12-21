@@ -1,0 +1,85 @@
+<template>
+    <div class="nxk">
+        <template lwc:if={showTitle}>
+            <h2 class="nxk-title">
+                {titleText}<template lwc:if={applicationName}> – {applicationName}</template>
+            </h2>
+        </template>
+
+        <template lwc:if={hasResult}>
+            <!-- One card per document (PAN, Aadhaar) -->
+            <div class="nxk-docs" role="list" aria-label="Document check result per document">
+                <template for:each={documents} for:item="row">
+                    <article key={row.key} class={row.cardClass} role="listitem" style={row.style}>
+                        <div class="nxk-doc-head">
+                            <span class="nxk-doc-icon" aria-hidden="true">
+                                <lightning-icon icon-name="utility:identity" size="x-small"></lightning-icon>
+                            </span>
+                            <span class="nxk-doc-type">{row.type}</span>
+                            <span class={row.badgeClass} data-id="badge">{row.label}</span>
+                        </div>
+                        <p class="nxk-doc-label">Number read</p>
+                        <p class="nxk-doc-number">{row.detail}</p>
+                    </article>
+                </template>
+            </div>
+
+            <!-- Facts in a compact 2-column grid -->
+            <dl class="nxk-facts">
+                <div class="nxk-fact">
+                    <dt>KYC method</dt>
+                    <dd data-id="method">{methodLabel}</dd>
+                </div>
+                <div class="nxk-fact">
+                    <dt>Name on document</dt>
+                    <dd>{displayName}</dd>
+                </div>
+                <div class="nxk-fact">
+                    <dt>Name matches application</dt>
+                    <dd><span class={nameMatchClass} data-id="name-match">{nameMatchLabel}</span></dd>
+                </div>
+                <template lwc:if={showDob}>
+                    <div class="nxk-fact">
+                        <dt>Date of birth matches</dt>
+                        <dd><span class={dobMatchClass} data-id="dob-match">{dobMatchLabel}</span></dd>
+                    </div>
+                </template>
+                <div class="nxk-fact">
+                    <dt>Retries used</dt>
+                    <dd>
+                        <span data-id="retries">{retryLabel}</span>
+                        <span class="nxk-meter" aria-hidden="true"><span class="nxk-meter-fill" style={retryStyle}></span></span>
+                    </dd>
+                </div>
+                <div class="nxk-fact">
+                    <dt>Checked on</dt>
+                    <dd>
+                        <template lwc:if={checkedOn}>
+                            <lightning-formatted-date-time value={checkedOn} year="numeric" month="short" day="2-digit" hour="2-digit" minute="2-digit"></lightning-formatted-date-time>
+                        </template>
+                        <template lwc:else>-</template>
+                    </dd>
+                </div>
+            </dl>
+
+            <template lwc:if={retryScheduled}>
+                <p class="nxk-note nxk-note_info" data-id="retry-note">
+                    <lightning-icon icon-name="utility:clock" size="x-small" class="nxk-note-icon"></lightning-icon>
+                    A temporary problem occurred. Salesforce will try again automatically in about a minute.
+                </p>
+            </template>
+            <template lwc:if={errorMessage}>
+                <div class="nxk-note nxk-note_warning" role="alert" data-id="error">
+                    <lightning-icon icon-name="utility:warning" size="x-small" class="nxk-note-icon"></lightning-icon>
+                    {errorMessage}
+                </div>
+            </template>
+        </template>
+        <template lwc:else>
+            <div class="nxk-empty" data-id="empty">
+                <lightning-icon icon-name="utility:file" size="small"></lightning-icon>
+                <p>No TruID document check has run yet.</p>
+            </div>
+        </template>
+    </div>
+</template>

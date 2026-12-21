@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Issue #110: lets CustomerSetupService unlock / re-lock an application that final approval has locked
+     (Setup > Process Automation Settings > "Enable record locking and unlocking in Apex"). -->
+<ApexSettings xmlns="http://soap.sforce.com/2006/04/metadata">
+    <enableApexApprovalLockUnlock>true</enableApexApprovalLockUnlock>
+</ApexSettings>

@@ -1,0 +1,12 @@
+{
+  "type": "sfdc_cms__route",
+  "title": "Accounts",
+  "contentBody": {
+    "activeViewId": "Portal_Accounts",
+    "configurationTags": [],
+    "pageAccess": "RequiresLogin",
+    "routeType": "custom-portal-accounts",
+    "urlPrefix": "portal-accounts"
+  },
+  "urlName": "portal-accounts"
+}

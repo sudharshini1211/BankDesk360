@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Aadhaar_Last4__c</fullName>
+    <description>Last 4 digits of the Aadhaar number typed by the applicant, compared with the OCR result. The full number is never stored.</description>
+    <externalId>false</externalId>
+    <label>Aadhaar Last 4 (entered)</label>
+    <length>4</length>
+    <required>false</required>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

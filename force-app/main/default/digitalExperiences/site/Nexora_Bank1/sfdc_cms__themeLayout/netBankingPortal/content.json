@@ -1,0 +1,47 @@
+{
+  "type": "sfdc_cms__themeLayout",
+  "title": "Net Banking Portal",
+  "contentBody": {
+    "component": {
+      "attributes": {
+        "hideThemeFooter": false,
+        "showThemeFooterAtBottom": true,
+        "stickyThemeHeader": false
+      },
+      "children": [
+        {
+          "id": "7d45517d-9517-5240-8380-24f7f81a2083",
+          "name": "header",
+          "title": "Theme Header",
+          "type": "region"
+        },
+        {
+          "children": [
+            {
+              "attributes": {
+                "clientVersion": "WebV1",
+                "deploymentName": "BD360_Net_Banking_Chat",
+                "hideChatButtonOnLoad": "Default",
+                "isExpSiteAuthMode": false,
+                "mobileDeploymentName": "",
+                "scrtUrl": "https://nexorabank.my.salesforce-scrt.com",
+                "siteEndpoint": "https://your-site.my.site.com/ESWBD360NetBank1796729125115"
+              },
+              "definition": "experience_messaging:embeddedMessaging",
+              "id": "cafdd9d4-a03d-5a1f-9043-d287456990e4",
+              "type": "component"
+            }
+          ],
+          "id": "b9d68c6a-2cdf-5072-9f99-1ced0489cc4e",
+          "name": "footer",
+          "title": "Theme Footer",
+          "type": "region"
+        }
+      ],
+      "definition": "community_byo:scopedHeaderAndFooter",
+      "id": "186452a0-5017-5600-a929-9e2b8a366920",
+      "type": "component"
+    }
+  },
+  "urlName": "net-banking-portal"
+}

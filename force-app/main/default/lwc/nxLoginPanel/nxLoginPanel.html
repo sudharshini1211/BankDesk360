@@ -1,0 +1,127 @@
+<template>
+    <!-- App mode: the Nexora Bank mobile app opened this login (OAuth). Compact, phone-style screen. -->
+    <template lwc:if={appMode}>
+        <div class="appview">
+            <div class="appview__top">
+                <svg class="appview__logo" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+                    <rect width="64" height="64" rx="16" fill="#163B63"></rect>
+                    <path d="M17 46V18h6l18 19V18h6v28h-6L23 27v19z" fill="#F2B134"></path>
+                    <rect x="17" y="50" width="30" height="4" rx="2" fill="#00A6A6"></rect>
+                </svg>
+                <h1 class="appview__title">Welcome back</h1>
+                <p class="appview__text">Log in to continue to the Nexora Bank app</p>
+            </div>
+
+            <form class={appSheetClass} onsubmit={handleSubmit} novalidate>
+                <div class="secure">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+                    Secure login · Nexora Net Banking
+                </div>
+
+                <label class="field">Username
+                    <input name="username" type="text" autocomplete="username" autocapitalize="none" placeholder="Your Net Banking username"
+                        value={username} oninput={handleUsername} required>
+                </label>
+                <label class="field">Password
+                    <span class="pw">
+                        <input name="password" type={passwordType} autocomplete="current-password" placeholder="Your password"
+                            value={password} oninput={handlePassword} required>
+                        <button type="button" class="pw__toggle" onclick={togglePassword} aria-label={passwordToggleLabel}>{passwordToggleText}</button>
+                    </span>
+                </label>
+
+                <div class="row">
+                    <label class="remember">
+                        <input type="checkbox" checked={rememberMe} onchange={handleRemember}>Remember me
+                    </label>
+                    <button type="button" class="nx-link" data-target="forgotPassword" onclick={handleAction}>Forgot password?</button>
+                </div>
+
+                <template lwc:if={idleMessage}>
+                    <p class="info" role="status">{idleMessage}</p>
+                </template>
+                <template lwc:if={errorMessage}>
+                    <p class="error" role="alert">{errorMessage}</p>
+                </template>
+
+                <button type="submit" class="submit submit_app" disabled={isWorking}>
+                    <template lwc:if={isWorking}><span class="spinner" aria-hidden="true"></span></template>
+                    {buttonLabel}
+                </button>
+                <p class="appview__safe">Never share your password or OTP with anyone, including bank staff.</p>
+            </form>
+        </div>
+    </template>
+
+    <!-- Website mode (unchanged) -->
+    <template lwc:else>
+    <div class="page">
+        <main class="main">
+            <!-- Left: photo with a navy fade and the headline -->
+            <div class="visual" role="img" aria-label="Customer relaxing in a lounge chair with a laptop">
+                <img class="visual__photo" src={photoUrl} alt="">
+                <div class="visual__fade"></div>
+                <h1 class="visual__title">Your gateway to easy banking</h1>
+                <p class="visual__text">Account, card and requests – all in one place.</p>
+            </div>
+
+            <!-- Right: login card -->
+            <div class="side">
+                <form class={cardClass} onsubmit={handleSubmit} novalidate>
+                    <div class="secure">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+                        Secure login
+                    </div>
+                    <h2 class="title">Welcome to Nexora</h2>
+
+                    <div class="toggle" role="group" aria-label="Choose">
+                        <button type="button" class="toggle__item toggle__item_active" aria-pressed="true">Login</button>
+                        <button type="button" class="toggle__item" data-target="apply" onclick={handleAction}>New customer</button>
+                    </div>
+
+                    <label class="field">Username
+                        <input name="username" type="text" autocomplete="username" placeholder="Enter your username"
+                            value={username} oninput={handleUsername} required>
+                    </label>
+                    <label class="field">Password
+                        <input name="password" type="password" autocomplete="current-password" placeholder="Enter password"
+                            value={password} oninput={handlePassword} required>
+                    </label>
+
+                    <div class="row">
+                        <label class="remember">
+                            <input type="checkbox" checked={rememberMe} onchange={handleRemember}>Remember me
+                        </label>
+                        <button type="button" class="nx-link" data-target="forgotPassword" onclick={handleAction}>Forgot password?</button>
+                    </div>
+
+                    <template lwc:if={idleMessage}>
+                        <p class="info" role="status" data-id="idle">{idleMessage}</p>
+                    </template>
+                    <template lwc:if={errorMessage}>
+                        <p class="error" role="alert">{errorMessage}</p>
+                    </template>
+
+                    <button type="submit" class="submit" disabled={isWorking}>
+                        <template lwc:if={isWorking}><span class="spinner" aria-hidden="true"></span></template>
+                        {buttonLabel}
+                    </button>
+
+                    <p class="signup">Don’t have an account?&nbsp;
+                        <button type="button" class="nx-link" data-target="apply" onclick={handleAction}>Open one online</button>
+                    </p>
+                    <div class="note">First login? Your username is in your approval email. First password: your first name in small letters + date of birth (DDMMYYYY) + last 4 digits of your mobile. You will set your own password straight after.</div>
+                    <div class="note">Never share your password or OTP with anyone, including bank staff.</div>
+                </form>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <div class="nx-wrap footer__row">
+                <span>© {year} Nexora Bank · demo</span>
+                <span>Tips for safe banking · Browser compatibility</span>
+            </div>
+        </footer>
+    </div>
+    </template>
+</template>

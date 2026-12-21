@@ -1,0 +1,11 @@
+<template>
+    <section class="nx-wrap section" aria-labelledby="nx-quick-title">
+        <div class="strip">
+            <h2 id="nx-quick-title" class="title">Quick services</h2>
+            <template for:each={services} for:item="service">
+                <button key={service.key} type="button" class={service.style} data-request={service.requestType}
+                    onclick={handleService}>{service.label}</button>
+            </template>
+        </div>
+    </section>
+</template>

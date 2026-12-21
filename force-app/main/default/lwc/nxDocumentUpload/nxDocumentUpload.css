@@ -1,0 +1,41 @@
+@import 'c/nxStyles';
+
+.uploads { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.slot { display: flex; flex-direction: column; gap: 8px; }
+/* the real file input is visually hidden; the label is the big drop zone (keyboard: focus shows on the label) */
+.file { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+.drop {
+    display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; cursor: pointer;
+    border: 2px dashed var(--nx-border-strong); border-radius: 14px; padding: 24px 16px; background: var(--nx-cloud);
+    transition: transform var(--nx-fast) var(--nx-ease-out), border-color var(--nx-fast) ease;
+}
+.drop:hover { border-color: var(--nx-teal); transform: translateY(-2px); }
+.file:focus-visible + .drop { outline: 3px solid var(--nx-teal); outline-offset: 2px; }
+.icon {
+    width: 44px; height: 44px; border-radius: 12px; background: var(--nx-info-bg); color: var(--nx-teal-dark);
+    display: flex; align-items: center; justify-content: center;
+}
+.title { color: var(--nx-navy); font-size: 15px; }
+.hint { font-size: 13px; color: var(--nx-slate); }
+.choose {
+    margin-top: 6px; min-height: var(--nx-tap); display: inline-flex; align-items: center; padding: 0 18px;
+    border-radius: var(--nx-radius-pill); border: 1.5px solid var(--nx-teal-dark); color: var(--nx-teal-dark); font-weight: 600; font-size: 14px;
+}
+.slot_done .drop { border-style: solid; border-color: var(--nx-success); background: var(--nx-success-bg); }
+.slot_error .drop { border-color: var(--nx-danger); animation: nx-shake 300ms var(--nx-ease-out); }
+.status { margin: 0; display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--nx-slate-2); }
+.slot_error .status { color: var(--nx-danger); }
+.slot_done .status { color: var(--nx-success); }
+.file-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 60%; }
+/* success tick draws along its path */
+.tick path { stroke-dasharray: 24; stroke-dashoffset: 24; animation: nx-draw 400ms var(--nx-ease-out) forwards; }
+.spinner {
+    width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--nx-border); border-top-color: var(--nx-teal-dark);
+    animation: nx-spin 700ms linear infinite;
+}
+@keyframes nx-draw { to { stroke-dashoffset: 0; } }
+@keyframes nx-spin { to { transform: rotate(360deg); } }
+@keyframes nx-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+
+@media (max-width: 767px) { .uploads { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .slot_error .drop { animation: none; } .tick path { animation: none; stroke-dashoffset: 0; } }

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BD360_Debit_Card_Request</fullName>
+    <active>true</active>
+    <businessProcess>BD360_Service_Process</businessProcess>
+    <description>BankDesk360 request type: Debit Card Request</description>
+    <label>Debit Card Request</label>
+</RecordType>

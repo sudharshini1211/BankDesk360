@@ -1,0 +1,51 @@
+<template>
+    <main class="nx-wrap page">
+        <header class="intro">
+            <span class="nx-pill nx-pill_info">Help &amp; Support</span>
+            <h1 class="heading">How can we help?</h1>
+            <p class="lead">Answers to common questions, ways to reach us and quick links.</p>
+        </header>
+
+        <div class="layout">
+            <section class="nx-card faq" aria-labelledby="faq-title">
+                <h2 id="faq-title" class="title">Frequently asked questions</h2>
+                <template for:each={faqs} for:item="faq">
+                    <details key={faq.id} class="item" data-id={faq.id}>
+                        <summary class="question">
+                            <span>{faq.q}</span>
+                            <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+                        </summary>
+                        <p class="answer">{faq.a}</p>
+                    </details>
+                </template>
+            </section>
+
+            <div class="side">
+                <section class="nx-card links" aria-labelledby="links-title">
+                    <h2 id="links-title" class="title">Quick links</h2>
+                    <template lwc:if={isGuest}>
+                        <button type="button" class="nx-btn nx-btn_primary" data-target="track" onclick={handleGo}>Track your application</button>
+                        <button type="button" class="nx-btn nx-btn_outline" data-target="apply" onclick={handleGo}>Open an Account</button>
+                        <button type="button" class="nx-btn nx-btn_light" data-target="login" onclick={handleGo}>Net Banking Login</button>
+                    </template>
+                    <template lwc:else>
+                        <button type="button" class="nx-btn nx-btn_primary" data-target="portalRequests" onclick={handleGo}>Raise or track a request</button>
+                    </template>
+                    <button type="button" class="nx-link" data-target="terms" onclick={handleGo}>Terms &amp; Conditions</button>
+                </section>
+                <section class="nx-card contact" aria-labelledby="contact-title">
+                    <h2 id="contact-title" class="title">Contact us</h2>
+                    <p>24x7 helpline <strong>1800-000-0000</strong> (fictional)</p>
+                    <p>support@nexorabank.example</p>
+                </section>
+            </div>
+        </div>
+
+        <template lwc:if={isGuest}>
+            <p class="note">The Nexora Assist chat answers questions about your own requests after you log in to Net Banking.</p>
+        </template>
+        <template lwc:else>
+            <c-nx-assist-banner></c-nx-assist-banner>
+        </template>
+    </main>
+</template>

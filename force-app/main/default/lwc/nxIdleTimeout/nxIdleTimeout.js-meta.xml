@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Nexora Idle Timeout</masterLabel>
+    <description>Net Banking: warns after 2.5 minutes without activity and logs out at 3 minutes.</description>
+    <targets>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightningCommunity__Default">
+            <property name="idleSeconds" type="Integer" label="Idle seconds before logout" default="180"/>
+            <property name="warningSeconds" type="Integer" label="Warning countdown (seconds)" default="30"/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

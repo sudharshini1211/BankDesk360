@@ -1,0 +1,51 @@
+<template>
+    <article class="nxm">
+        <header class="nxm-head">
+            <lightning-icon icon-name="utility:clock" size="x-small" variant="inverse" class="nxm-head-icon"></lightning-icon>
+            <h2 class="nxm-title">SLA milestones</h2>
+            <template lwc:if={hasMilestones}>
+                <span class={summary.css} data-id="summary">{summary.label}</span>
+            </template>
+            <button class="nxm-refresh" title="Refresh" aria-label="Refresh milestones" onclick={handleRefresh} data-id="refresh">
+                <lightning-icon icon-name="utility:refresh" size="xx-small" variant="inverse"></lightning-icon>
+            </button>
+        </header>
+
+        <div class="nxm-body">
+            <template lwc:if={isLoading}>
+                <div class="nx-skeleton nxm-skel" aria-busy="true" aria-label="Loading"></div>
+            </template>
+            <template lwc:if={error}>
+                <p class="nxm-error" data-id="error">{error}</p>
+            </template>
+            <template lwc:if={isEmpty}>
+                <p class="nxm-empty" data-id="empty">No milestones on this case (no entitlement).</p>
+            </template>
+
+            <template for:each={milestones} for:item="m">
+                <div key={m.key} class={m.css} style={m.style} data-id="milestone">
+                    <div class="nxm-ring" aria-hidden="true">
+                        <svg viewBox="0 0 64 64">
+                            <circle class="nxm-ring-bg" cx="32" cy="32" r="26"></circle>
+                            <circle class="nxm-ring-fg" cx="32" cy="32" r="26" style={m.ringStyle}></circle>
+                        </svg>
+                        <span class="nxm-ring-icon">
+                            <template lwc:if={m.isDone}>✓</template>
+                            <template lwc:elseif={m.isOverdue}>!</template>
+                            <template lwc:else>{m.percent}%</template>
+                        </span>
+                    </div>
+                    <div class="nxm-text">
+                        <p class="nxm-name">{m.name}</p>
+                        <p class="nxm-countdown" data-id="countdown" aria-live="off">{m.countdown}</p>
+                        <template lwc:if={m.targetIso}>
+                            <p class="nxm-target">Target
+                                <lightning-formatted-date-time value={m.targetIso} day="2-digit" month="short" hour="2-digit" minute="2-digit"></lightning-formatted-date-time>
+                            </p>
+                        </template>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </article>
+</template>

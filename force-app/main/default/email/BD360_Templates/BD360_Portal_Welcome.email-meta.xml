@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>T05 Experience site welcome / set password (BBB-37). Network welcome template.</description>
+    <encodingKey>UTF-8</encodingKey>
+    <name>BD360 Portal Welcome</name>
+    <style>none</style>
+    <subject>Your Nexora Bank Net Banking access</subject>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

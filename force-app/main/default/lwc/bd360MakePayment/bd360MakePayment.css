@@ -1,0 +1,115 @@
+@import 'c/nxStyles';
+
+/* Sits under the Accounts content on /portal-accounts: same page colour and width */
+:host { display: block; background: var(--nx-mist); }
+
+/* Layout: form card + side panel (same pattern as nxTrackApplication) */
+.layout { padding-bottom: 64px; display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; box-sizing: border-box; }
+.card {
+    flex: 999 1 520px; min-width: 0; background: var(--nx-white); border: 1px solid var(--nx-border);
+    border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 24px; box-sizing: border-box;
+    box-shadow: 2px 8px 24px rgba(10, 37, 64, 0.06); /* one light source: down and slightly right */
+}
+.card_shake { animation: nx-shake 300ms var(--nx-ease-out); }
+
+.head { display: flex; flex-direction: column; gap: 8px; }
+.eyebrow { color: var(--nx-teal-dark); font-size: 12px; font-weight: 700; letter-spacing: 0.12em; }
+.title { margin: 0; font-size: 22px; }
+
+/* Step pills */
+.steps { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.step {
+    display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; border-radius: var(--nx-radius-pill);
+    background: var(--nx-neutral-bg); color: var(--nx-neutral); font-size: 13px; font-weight: 600;
+}
+.step-dot {
+    width: 24px; height: 24px; border-radius: 50%; background: var(--nx-white); color: var(--nx-neutral);
+    display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700;
+}
+.step_current { background: var(--nx-navy); color: var(--nx-white); }
+.step_current .step-dot { color: var(--nx-navy); }
+.step_done { background: var(--nx-success-bg); color: var(--nx-success); }
+.step_done .step-dot { background: var(--nx-success); color: var(--nx-white); }
+
+/* Step 1 */
+.form { display: flex; flex-direction: column; gap: 18px; max-width: 560px; }
+.group { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.label { padding: 0; font-size: 14px; font-weight: 600; color: var(--nx-ink); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 12px; }
+.tile {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-height: 88px; padding: 16px 18px;
+    border: 1.5px solid var(--nx-border); border-radius: 12px; background: var(--nx-cloud); color: var(--nx-ink);
+    font: inherit; text-align: left; cursor: pointer; box-sizing: border-box;
+    transition: transform var(--nx-fast) var(--nx-ease-out), opacity var(--nx-fast) var(--nx-ease-out);
+}
+.tile:hover { transform: translateY(-2px); }
+.tile:active { transform: scale(0.97); }
+.tile_on { border-color: var(--nx-teal); background: var(--nx-info-bg); box-shadow: inset 0 0 0 1px var(--nx-teal); }
+.tile-name { font-weight: 700; color: var(--nx-navy); }
+.tile-label { font-size: 12px; color: var(--nx-slate); }
+.tile-balance { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.skeleton {
+    height: 88px; border-radius: 12px; background: linear-gradient(90deg, #EEF1F5 25%, #F8FAFC 50%, #EEF1F5 75%);
+    background-size: 200% 100%; animation: nx-shimmer 1.2s linear infinite;
+}
+.action { align-self: flex-start; min-width: 200px; }
+
+/* Errors */
+.alert {
+    margin: 0; border-radius: 12px; padding: 14px 16px; font-size: 14px; line-height: 1.5;
+    background: var(--nx-danger-bg); color: var(--nx-danger); animation: nx-in var(--nx-medium, 300ms) var(--nx-ease-out) both;
+}
+
+/* Step 2 */
+.review { display: flex; flex-direction: column; gap: 18px; max-width: 560px; }
+.review-intro { margin: 0; color: var(--nx-slate); }
+.summary { border: 1px solid var(--nx-border); border-radius: 12px; background: var(--nx-cloud); padding: 20px 24px; }
+.amount-big { font-size: 32px; font-weight: 700; color: var(--nx-navy); font-variant-numeric: tabular-nums; margin-bottom: 12px; }
+.rows { margin: 0; display: flex; flex-direction: column; }
+.row { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid var(--nx-border); font-size: 14px; }
+.row dt { color: var(--nx-slate); }
+.row dd { margin: 0; font-weight: 600; text-align: right; overflow-wrap: anywhere; }
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+.pay { flex: 1 1 220px; }
+.spinner {
+    width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.4); border-top-color: var(--nx-white);
+    animation: nx-spin 700ms linear infinite;
+}
+
+/* Step 3: success tick draws along its path */
+.done { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; max-width: 560px; animation: nx-in var(--nx-medium, 300ms) var(--nx-ease-out) both; }
+.tick { width: 56px; height: 56px; }
+.tick-circle { fill: var(--nx-success-bg); stroke: var(--nx-success); stroke-width: 2; }
+.tick-path {
+    fill: none; stroke: var(--nx-success); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round;
+    stroke-dasharray: 40; stroke-dashoffset: 40; animation: nx-draw 400ms var(--nx-ease-out) 150ms forwards;
+}
+.done-title { margin: 0; font-size: 20px; color: var(--nx-success); }
+.done-text { margin: 0; }
+.rows_done { align-self: stretch; }
+.ref { font-family: ui-monospace, Menlo, monospace; font-size: 13px; }
+
+/* Side panel */
+.side { flex: 1 1 280px; display: flex; flex-direction: column; gap: 20px; }
+.tip { background: var(--nx-white); border: 1px solid var(--nx-border); border-radius: 18px; padding: 24px; font-size: 14px; color: var(--nx-slate-2); }
+.tip h3 { margin: 0 0 10px; font-size: 17px; color: var(--nx-ink); }
+.tip ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; line-height: 1.5; }
+.note { background: var(--nx-info-bg); border-left: 4px solid var(--nx-teal); border-radius: 12px; padding: 18px; font-size: 14px; color: var(--nx-info); line-height: 1.6; }
+
+@keyframes nx-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+@keyframes nx-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes nx-draw { to { stroke-dashoffset: 0; } }
+@keyframes nx-spin { to { transform: rotate(360deg); } }
+@keyframes nx-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+@media (max-width: 767px) {
+    .card { padding: 20px; border-radius: 16px; }
+    .layout { gap: 20px; }
+    .action, .buttons .nx-btn { align-self: stretch; flex: 1 1 100%; }
+    .amount-big { font-size: 26px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .card_shake, .alert, .done, .skeleton, .spinner { animation: none; }
+    .tick-path { animation: none; stroke-dashoffset: 0; }
+    .tile:hover, .tile:active { transform: none; }
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>OCR_Name_Match__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>True when the name read by TruID OCR matches the applicant name.</description>
+    <externalId>false</externalId>
+    <label>OCR Name Match</label>
+    <type>Checkbox</type>
+</CustomField>

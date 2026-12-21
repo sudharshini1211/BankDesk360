@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Default</label>
+    <protected>false</protected>
+    <values>
+        <field>Use_TruID__c</field>
+        <value xsi:type="xsd:boolean">false</value>
+    </values>
+    <values>
+        <field>Named_Credential__c</field>
+        <value xsi:type="xsd:string">BD360_TruID</value>
+    </values>
+    <values>
+        <field>PAN_OCR_Path__c</field>
+        <value xsi:type="xsd:string">/ocr/pan</value>
+    </values>
+    <values>
+        <field>Aadhaar_OCR_Path__c</field>
+        <value xsi:type="xsd:string">/ocr/aadhaar</value>
+    </values>
+    <values>
+        <field>Api_Key_Header__c</field>
+        <value xsi:type="xsd:string">x-api-key</value>
+    </values>
+    <values>
+        <field>Password_Header__c</field>
+        <value xsi:type="xsd:string">x-api-secret</value>
+    </values>
+    <values>
+        <field>File_Field_Name__c</field>
+        <value xsi:type="xsd:string">document</value>
+    </values>
+    <values>
+        <field>Response_Name_Key__c</field>
+        <value xsi:type="xsd:string">data.name</value>
+    </values>
+    <values>
+        <field>Response_Number_Key__c</field>
+        <value xsi:type="xsd:string">data.documentNumber</value>
+    </values>
+    <values>
+        <field>Response_Status_Key__c</field>
+        <value xsi:type="xsd:string">matchStatus</value>
+    </values>
+    <values>
+        <field>Match_Statuses__c</field>
+        <value xsi:type="xsd:string">MATCH</value>
+    </values>
+    <values>
+        <field>Mismatch_Statuses__c</field>
+        <value xsi:type="xsd:string">NO_MATCH,MISMATCH</value>
+    </values>
+    <values>
+        <field>Retryable_Match_Statuses__c</field>
+        <value xsi:type="xsd:string">PENDING,IN_PROGRESS,UNABLE_TO_READ</value>
+    </values>
+    <values>
+        <field>Retryable_Status_Codes__c</field>
+        <value xsi:type="xsd:string">408,429,500,502,503,504</value>
+    </values>
+    <values>
+        <field>Max_Retries__c</field>
+        <value xsi:type="xsd:double">3</value>
+    </values>
+    <values>
+        <field>HTTP_Method__c</field>
+        <value xsi:type="xsd:string">POST</value>
+    </values>
+    <values>
+        <field>File_Name_Field_Name__c</field>
+        <value xsi:type="xsd:string">fileName</value>
+    </values>
+    <values>
+        <field>Reference_Field_Name__c</field>
+        <value xsi:type="xsd:string">referenceId</value>
+    </values>
+    <values>
+        <field>Document_Type_Field_Name__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>Use_DigiLocker__c</field>
+        <value xsi:type="xsd:boolean">false</value>
+    </values>
+    <values>
+        <field>DigiLocker_Initiate_Path__c</field>
+        <value xsi:type="xsd:string">/services/digilocker/initiate</value>
+    </values>
+    <values>
+        <field>DigiLocker_Complete_Path__c</field>
+        <value xsi:type="xsd:string">/services/digilocker/complete</value>
+    </values>
+    <values>
+        <field>DigiLocker_PAN_Path__c</field>
+        <value xsi:type="xsd:string">/services/digilocker/pan</value>
+    </values>
+    <values>
+        <field>DigiLocker_Aadhaar_Path__c</field>
+        <value xsi:type="xsd:string">/services/digilocker/aadhaar</value>
+    </values>
+    <values>
+        <field>DigiLocker_Redirect_URL__c</field>
+        <value xsi:type="xsd:string">https://your-site.my.site.com/nexorabank/s/</value>
+    </values>
+    <values>
+        <field>DigiLocker_Consent_Purpose__c</field>
+        <value xsi:type="xsd:string">KYC for opening a Nexora Bank account (demo)</value>
+    </values>
+    <values>
+        <field>DigiLocker_Retryable_Status_Codes__c</field>
+        <value xsi:type="xsd:string">429,502,503</value>
+    </values>
+    <values>
+        <field>Credential_User_Parameter__c</field>
+        <value xsi:type="xsd:string">ApiKey</value>
+    </values>
+    <values>
+        <field>Credential_Password_Parameter__c</field>
+        <value xsi:type="xsd:string">Password</value>
+    </values>
+    <values>
+        <field>Active_Profile__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>Use_OKYC__c</field>
+        <value xsi:type="xsd:boolean">false</value>
+    </values>
+    <values>
+        <field>OKYC_Generate_OTP_Path__c</field>
+        <value xsi:type="xsd:string">/okyc/generate-otp</value>
+    </values>
+    <values>
+        <field>OKYC_Get_Result_Path__c</field>
+        <value xsi:type="xsd:string">/okyc/get-result</value>
+    </values>
+</CustomMetadata>

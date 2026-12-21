@@ -1,0 +1,42 @@
+<template>
+    <div class="nxd">
+        <template lwc:if={hasUrl}>
+            <div class="nxd-head">
+                <span class="nxd-badge">DigiLocker</span>
+                <h2 class="nxd-title">
+                    Customer authorisation link<template lwc:if={applicationName}> – {applicationName}</template>
+                </h2>
+                <template lwc:if={linkValidMinutes}>
+                    <span class="nxd-timer"><lightning-icon icon-name="utility:clock" size="xx-small"></lightning-icon>{validText}</span>
+                </template>
+            </div>
+
+            <!-- The 3 steps as a vertical timeline -->
+            <ol class="nxd-steps">
+                <li class="nxd-step" style="--i:0"><span class="nxd-num">1</span><p>Open the link (or copy it and send it to the customer).</p></li>
+                <li class="nxd-step" style="--i:1"><span class="nxd-num">2</span><p>The customer signs in to DigiLocker with Aadhaar + OTP and allows sharing PAN and Aadhaar.</p></li>
+                <li class="nxd-step" style="--i:2"><span class="nxd-num">3</span><p>DigiLocker opens the Nexora Bank page. Copy the <b>full address</b> from that browser tab, paste it below and click <b>Complete DigiLocker</b>.</p></li>
+            </ol>
+
+            <label class="nxd-label" for="link">DigiLocker link</label>
+            <div class="nxd-linkbox">
+                <input id="link" type="text" class="nxd-input" readonly data-id="link-text" value={url} />
+                <button class="nxd-btn nxd-btn_ghost" onclick={handleCopy} data-id="copy">
+                    <lightning-icon icon-name="utility:copy" size="x-small"></lightning-icon>
+                    <span>Copy link</span>
+                </button>
+            </div>
+            <div class="nxd-actions">
+                <a href={url} target="_blank" rel="noopener noreferrer" class="nxd-btn nxd-btn_primary" data-id="open">
+                    Open DigiLocker
+                    <lightning-icon icon-name="utility:new_window" size="x-small" variant="inverse"></lightning-icon>
+                </a>
+                <template lwc:if={copied}><span class="nxd-msg nxd-msg_ok" data-id="copied" role="status">✓ Copied</span></template>
+                <template lwc:if={copyFailed}><span class="nxd-msg nxd-msg_err" data-id="copy-failed" role="alert">Select the text above and copy it (Ctrl/Cmd + C)</span></template>
+            </div>
+        </template>
+        <template lwc:else>
+            <p class="nxd-empty" data-id="empty">No DigiLocker link yet.</p>
+        </template>
+    </div>
+</template>

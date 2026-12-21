@@ -1,0 +1,53 @@
+<template>
+    <!-- 1. Utility bar (navy, 40px) -->
+    <template lwc:if={showUtilityBar}>
+        <div class="utility">
+            <div class="nx-wrap utility__row">
+                <div class="utility__group">
+                    <span class="utility__current">Personal</span><span>Business</span><span>NRI</span>
+                </div>
+                <div class="utility__group">
+                    <span>Nexora Bank never asks for your OTP or PIN</span>
+                    <span>Helpline {helpline}</span>
+                    <span>English ▾</span>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- 2. Main header (white, 4px teal top border) -->
+    <header class="header">
+        <div class="nx-wrap header__row">
+            <button type="button" class="logo" data-target="home" onclick={handleNavigate} aria-label="Nexora Bank home">
+                <span class="logo__tile" aria-hidden="true">N<span class="logo__dot"></span></span>
+                <span class="logo__word">NEXORA <span class="logo__accent">BANK</span></span>
+            </button>
+
+            <button type="button" class="menu-button" aria-controls="nx-main-nav" aria-expanded={menuExpanded}
+                aria-label={menuButtonLabel} onclick={handleMenuToggle}>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+            </button>
+
+            <nav id="nx-main-nav" aria-label="Main" class={navClass}>
+                <template for:each={navItems} for:item="item">
+                    <button key={item.key} type="button" class="nav__link" data-target={item.target} onclick={handleNavigate}>{item.label}</button>
+                </template>
+            </nav>
+
+            <div class="actions">
+                <label class="search">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+                    <input type="search" placeholder="Search" aria-label="Search – ask Nexora Assist" onkeydown={handleSearchKey}>
+                </label>
+                <template lwc:if={isGuest}>
+                    <button type="button" class="nx-btn nx-btn_outline" data-target="apply" onclick={handleNavigate}>Open an Account</button>
+                    <button type="button" class="nx-btn nx-btn_primary" data-target="login" onclick={handleNavigate}>Login</button>
+                </template>
+                <template lwc:if={isLoggedIn}>
+                    <button type="button" class="initials" data-target="portal" onclick={handleNavigate} aria-label="My Nexora portal">{initials}</button>
+                    <button type="button" class="nx-btn nx-btn_light" data-target="logout" onclick={handleNavigate}>Logout</button>
+                </template>
+            </div>
+        </div>
+    </header>
+</template>

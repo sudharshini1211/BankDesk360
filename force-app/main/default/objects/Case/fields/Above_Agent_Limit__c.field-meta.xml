@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Above_Agent_Limit__c</fullName>
+    <description>True when the reversal needs manager approval (BBB-49).</description>
+    <label>Above Agent Limit</label>
+    <formula>Reversal_Amount__c &gt; $CustomMetadata.Fee_Reversal_Limit__mdt.Default.Agent_Limit__c</formula>
+    <type>Checkbox</type>
+</CustomField>

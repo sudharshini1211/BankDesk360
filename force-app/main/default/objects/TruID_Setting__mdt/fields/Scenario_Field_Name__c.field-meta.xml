@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Scenario_Field_Name__c</fullName>
+    <description>Mock TruID only: request field for the test scenario (mock_scenario), chosen from the last letter of the identity number (X = mismatch, M = unreadable / not found, F = provider error). Blank = not sent (real TruID).</description>
+    <externalId>false</externalId>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Scenario Field Name</label>
+    <length>80</length>
+    <required>false</required>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

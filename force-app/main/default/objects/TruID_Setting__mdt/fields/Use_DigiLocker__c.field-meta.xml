@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Use_DigiLocker__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>KYC via DigiLocker: true = the DigiLocker quick action / portal choice can call TruID. False = switched off (no call is made).</description>
+    <externalId>false</externalId>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Use DigiLocker</label>
+    <type>Checkbox</type>
+</CustomField>

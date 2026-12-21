@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Source_Application__c</fullName>
+    <description>Application that created this customer.</description>
+    <externalId>false</externalId>
+    <label>Source Application</label>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <referenceTo>ApplicationForm</referenceTo>
+    <relationshipLabel>BD360 Customers</relationshipLabel>
+    <relationshipName>BD360_Customers</relationshipName>
+    <required>false</required>
+    <type>Lookup</type>
+</CustomField>

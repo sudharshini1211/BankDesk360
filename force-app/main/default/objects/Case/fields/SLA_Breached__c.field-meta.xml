@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SLA_Breached__c</fullName>
+    <description>BBB-62: true when the SLA was breached. The milestone violation action sets Escalation Level = L3, so L3 means breached.</description>
+    <formula>ISPICKVAL(Escalation_Level__c, "L3")</formula>
+    <label>SLA Breached</label>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ReportType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <baseObject>IssuedCard</baseObject>
+    <category>other</category>
+    <deployed>true</deployed>
+    <description>BankDesk360 debit cards with status, block reason and expiry (REPORTS-1412). Masked numbers only.</description>
+    <label>BD360 Issued Cards</label>
+    <sections>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Name</field>
+            <table>IssuedCard</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Account</field>
+            <table>IssuedCard</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Masked_Card_Number__c</field>
+            <table>IssuedCard</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Card_Status__c</field>
+            <table>IssuedCard</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Block_Reason__c</field>
+            <table>IssuedCard</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>ExpiryDate</field>
+            <table>IssuedCard</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>CreatedDate</field>
+            <table>IssuedCard</table>
+        </columns>
+        <masterLabel>BD360 Issued Cards</masterLabel>
+    </sections>
+</ReportType>

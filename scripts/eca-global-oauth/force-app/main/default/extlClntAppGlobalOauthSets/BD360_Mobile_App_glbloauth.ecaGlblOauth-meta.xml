@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Global OAuth settings of BD360_Mobile_App. Kept OUT of the main force-app on purpose:
+     Salesforce fills consumerKey / consumerSecret into this type on retrieve, so NEVER retrieve
+     into this folder and never add a key or secret here. Deploy only (see README.md here).
+     Public mobile client: PKCE required, no client secret. Callback URLs one per line. -->
+<ExtlClntAppGlobalOauthSettings xmlns="http://soap.sforce.com/2006/04/metadata">
+    <callbackUrl>http://localhost:5173/callback
+com.nexorabank.app://callback
+https://localhost/callback</callbackUrl>
+    <externalClientApplication>BD360_Mobile_App</externalClientApplication>
+    <isConsumerSecretOptional>true</isConsumerSecretOptional>
+    <isIntrospectAllTokens>false</isIntrospectAllTokens>
+    <isPkceRequired>true</isPkceRequired>
+    <isSecretRequiredForRefreshToken>false</isSecretRequiredForRefreshToken>
+    <label>BD360 Mobile App Global OAuth</label>
+    <shouldRotateConsumerKey>false</shouldRotateConsumerKey>
+    <shouldRotateConsumerSecret>false</shouldRotateConsumerSecret>
+</ExtlClntAppGlobalOauthSettings>

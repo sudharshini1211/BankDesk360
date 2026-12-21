@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Nexora Portal Home</masterLabel>
+    <description>Net Banking page body: Dashboard, Accounts, Cards, Service Requests or Profile (set Page).</description>
+    <targets>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightningCommunity__Default">
+            <property name="page" type="String" label="Page" datasource="dashboard,accounts,cards,requests,profile" default="dashboard"/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

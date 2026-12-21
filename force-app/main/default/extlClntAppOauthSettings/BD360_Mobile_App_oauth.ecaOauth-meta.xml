@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Scopes from bd360-payments/README.md: api + refresh_token -->
+<ExtlClntAppOauthSettings xmlns="http://soap.sforce.com/2006/04/metadata">
+    <commaSeparatedOauthScopes>Api, RefreshToken</commaSeparatedOauthScopes>
+    <externalClientApplication>BD360_Mobile_App</externalClientApplication>
+    <label>BD360 Mobile App OAuth</label>
+</ExtlClntAppOauthSettings>

@@ -1,0 +1,195 @@
+<template>
+    <!-- nx-wrap = same width and side gutter as the other Net Banking sections -->
+    <section class="nx-wrap layout" aria-labelledby="nx-nexorapay-title">
+        <header class="intro">
+            <span class="eyebrow">NEXORA PAY</span>
+            <h2 id="nx-nexorapay-title" class="title">Pay any Nexora Bank customer with a QR code</h2>
+            <p class="lead">Show your QR to receive money. To pay someone, scan their QR in the Nexora Pay app, or type the Pay ID under it here.</p>
+        </header>
+
+        <template lwc:if={isLoading}>
+            <div class="grid">
+                <div class="card skeleton" aria-hidden="true"></div>
+                <div class="card skeleton" aria-hidden="true"></div>
+                <span class="nx-sr-only" role="status">Loading Nexora Pay</span>
+            </div>
+        </template>
+
+        <template lwc:if={loadError}>
+            <p class="alert" role="alert" data-id="load-error">{loadError}</p>
+        </template>
+
+        <template lwc:if={noAccounts}>
+            <p class="alert alert_info" role="status" data-id="no-accounts">You have no active Nexora Bank account for Nexora Pay yet.</p>
+        </template>
+
+        <template lwc:if={hasAccounts}>
+            <div class="grid">
+                <!-- ===================== Receive: my QR ===================== -->
+                <div class="card receive" data-id="receive">
+                    <h3 class="card-title">Receive money</h3>
+
+                    <template lwc:if={hasManyAccounts}>
+                        <div class="pills" role="radiogroup" aria-label="Choose account">
+                            <template for:each={accountPills} for:item="pill">
+                                <button key={pill.id} type="button" class={pill.className} role="radio"
+                                    aria-checked={pill.checked} data-id={pill.id} onclick={handleAccountPick}>
+                                    {pill.label}
+                                </button>
+                            </template>
+                        </div>
+                    </template>
+
+                    <div class="qr-frame">
+                        <svg class="qr" viewBox={qrViewBox} role="img" aria-label={qrLabel} data-id="qr"
+                            shape-rendering="crispEdges">
+                            <rect class="qr-bg" x="0" y="0" width="100%" height="100%"></rect>
+                            <path class="qr-dots" d={qr.path}></path>
+                            <!-- Nexora mark in the middle -->
+                            <rect x={logoBox.x} y={logoBox.y} width={logoBox.size} height={logoBox.size}
+                                rx="1.5" class="qr-mark" stroke-width="0.8"></rect>
+                            <text x={logoBox.textX} y={logoBox.textY} text-anchor="middle" font-size={logoBox.font}
+                                class="qr-mark-text">N</text>
+                        </svg>
+                    </div>
+
+                    <dl class="who">
+                        <div class="who-row"><dt>Account</dt><dd>{selected.name}</dd></div>
+                        <div class="who-row"><dt>Number</dt><dd>{selected.maskedNumber}</dd></div>
+                        <div class="who-row"><dt>Pay ID</dt><dd class="payid" data-id="pay-id">{selected.payId}</dd></div>
+                    </dl>
+
+                    <div class="buttons">
+                        <button type="button" class="nx-btn nx-btn_outline" data-id="copy" onclick={handleCopy}>{copyLabel}</button>
+                        <button type="button" class="nx-btn nx-btn_primary" data-id="download-btn" onclick={handleDownload}>Download QR</button>
+                        <a class="nx-sr-only" data-id="download" tabindex="-1" aria-hidden="true">Download</a>
+                    </div>
+                    <p class="small">Anyone with a Nexora Bank account can pay you with this code. It does not show your account number.</p>
+                </div>
+
+                <!-- ===================== Send money ===================== -->
+                <div class={sendCardClass} onanimationend={handleShakeEnd} data-id="send">
+                    <h3 class="card-title">Send money</h3>
+                    <ol class="steps" aria-label="Send money steps">
+                        <template for:each={steps} for:item="s">
+                            <li key={s.key} class={s.className} aria-current={s.current}>
+                                <span class="step-dot" aria-hidden="true">{s.number}</span>{s.label}
+                            </li>
+                        </template>
+                    </ol>
+
+                    <!-- Step 1: Pay ID -->
+                    <template lwc:if={isFindStep}>
+                        <div class="form">
+                            <label class="field">
+                                <span class="field-label">Pay ID of the person you are paying</span>
+                                <input class="input input_code" type="text" value={payIdInput} maxlength="40"
+                                    placeholder="NXPAY-XXXXXXXX" autocomplete="off" spellcheck="false"
+                                    data-id="pay-id-input" oninput={handlePayIdChange} onkeydown={handlePayIdKey} />
+                            </label>
+                            <p class="small">It is printed under their Nexora Pay QR code. Capitals and spaces do not matter.</p>
+                            <button type="button" class="nx-btn nx-btn_primary nx-btn_large action" data-id="find"
+                                onclick={handleFind} disabled={busy}>
+                                <template lwc:if={busy}><span class="spinner" aria-hidden="true"></span></template>
+                                {findLabel}
+                            </button>
+                        </div>
+                    </template>
+
+                    <!-- Step 2: amount -->
+                    <template lwc:if={isAmountStep}>
+                        <div class="form">
+                            <div class="payee" data-id="payee">
+                                <span class="avatar" aria-hidden="true">{payeeInitials}</span>
+                                <span class="payee-text">
+                                    <strong>{payee.displayName}</strong>
+                                    <small>{payee.accountType} · {payee.maskedNumber} · Nexora Bank</small>
+                                </span>
+                                <button type="button" class="nx-link change" onclick={handleChangePayee}>Change</button>
+                            </div>
+
+                            <template lwc:if={hasManyAccounts}>
+                                <fieldset class="group">
+                                    <legend class="field-label">Pay from</legend>
+                                    <div class="pills" role="radiogroup" aria-label="Pay from">
+                                        <template for:each={accountPills} for:item="pill">
+                                            <button key={pill.id} type="button" class={pill.className} role="radio"
+                                                aria-checked={pill.checked} data-id={pill.id} onclick={handleAccountPick}>
+                                                {pill.label} · {pill.balanceText}
+                                            </button>
+                                        </template>
+                                    </div>
+                                </fieldset>
+                            </template>
+
+                            <label class="field">
+                                <span class="field-label">Amount (₹)</span>
+                                <input class="input input_amount" type="text" inputmode="decimal" value={amountInput}
+                                    placeholder="0" data-id="amount" oninput={handleAmountChange} />
+                            </label>
+                            <p class="small">Available {selectedBalanceText} · up to {limitText} in one transfer.</p>
+
+                            <label class="field">
+                                <span class="field-label">Note (optional)</span>
+                                <input class="input" type="text" value={note} maxlength="60" placeholder="e.g. Lunch"
+                                    data-id="note" oninput={handleNoteChange} />
+                            </label>
+
+                            <button type="button" class="nx-btn nx-btn_primary nx-btn_large action" data-id="continue"
+                                onclick={handleContinue}>Continue</button>
+                        </div>
+                    </template>
+
+                    <!-- Step 3: confirm with a swipe -->
+                    <template lwc:if={isConfirmStep}>
+                        <div class="review" data-id="review">
+                            <div class="amount-big">{amountText}</div>
+                            <dl class="rows">
+                                <div class="row"><dt>To</dt><dd>{payee.displayName} · {payee.maskedNumber}</dd></div>
+                                <div class="row"><dt>From</dt><dd>{selected.name} · {selected.maskedNumber}</dd></div>
+                                <template lwc:if={note}>
+                                    <div class="row"><dt>Note</dt><dd>{note}</dd></div>
+                                </template>
+                                <div class="row"><dt>Balance after</dt><dd>{balanceAfterText}</dd></div>
+                            </dl>
+
+                            <div class={swipeClass} data-id="swipe">
+                                <span class="swipe-fill" style={fillStyle} aria-hidden="true"></span>
+                                <span class="swipe-text" style={swipeTextStyle} aria-hidden="true">{swipeLabel}</span>
+                                <button type="button" class={knobClass} style={knobStyle} data-id="knob"
+                                    aria-label={swipeLabel} onpointerdown={handlePointerDown} onpointermove={handlePointerMove}
+                                    onpointerup={handlePointerUp} onpointercancel={handlePointerUp} onclick={handleKnobClick}>
+                                    {knobSymbol}
+                                </button>
+                            </div>
+                            <button type="button" class="nx-link back" data-id="back" onclick={handleBack} disabled={busy}>Back</button>
+                        </div>
+                    </template>
+
+                    <!-- Step 4: done -->
+                    <template lwc:if={isDoneStep}>
+                        <div class="done" role="status" data-id="done">
+                            <svg class="tick" viewBox="0 0 52 52" aria-hidden="true">
+                                <circle class="tick-circle" cx="26" cy="26" r="24"></circle>
+                                <path class="tick-path" d="M15 27 l7 7 l15 -16"></path>
+                            </svg>
+                            <h4 class="done-title">Money sent</h4>
+                            <p class="done-text">{result.message}</p>
+                            <dl class="rows rows_done">
+                                <div class="row"><dt>Reference</dt><dd class="ref">{result.reference}</dd></div>
+                                <div class="row"><dt>New balance</dt><dd>{newBalanceText}</dd></div>
+                            </dl>
+                            <button type="button" class="nx-btn nx-btn_outline nx-btn_large" data-id="again"
+                                onclick={handleSendAgain}>Send to someone else</button>
+                        </div>
+                    </template>
+
+                    <template lwc:if={formError}>
+                        <p class="alert" role="alert" data-id="form-error">{formError}</p>
+                    </template>
+                </div>
+            </div>
+            <p class="note">Nexora Pay works only between Nexora Bank accounts. Check the name before you pay: a transfer cannot be cancelled. Nexora Bank will never ask for your password or OTP.</p>
+        </template>
+    </section>
+</template>

@@ -1,0 +1,118 @@
+/*
+ * nexoraTheme - the ONE place where the Nexora Bank (fictional) design tokens live.
+ * CSS-only module. Import it with:  @import 'c/nexoraTheme';  (c/nexoraStyles already does).
+ * Rules: Nexora design rules (brand colours, 12px cards / 8px inputs / round pills, 8px spacing,
+ * calm motion: only transform + opacity, ease-out in, ease-in out, prefers-reduced-motion).
+ */
+:host {
+    /* ---- Brand colours ---- */
+    --nx-navy: #0a2540;
+    --nx-navy-light: #163b63;
+    --nx-teal: #00a6a6;        /* accent: borders, highlights - never text */
+    --nx-teal-dark: #007c7c;   /* buttons and links (passes contrast) */
+    --nx-gold: #f2b134;        /* small labels, badges */
+    --nx-mist: #f4f6f9;        /* page */
+    --nx-cloud: #f8fafc;       /* panel */
+    --nx-white: #ffffff;       /* card */
+    --nx-ink: #1f2937;         /* text */
+    --nx-slate: #6b7280;       /* secondary text */
+    --nx-border: #e5e7eb;      /* lines */
+
+    /* ---- Status colours (background / text). A rejected application uses Neutral. ---- */
+    --nx-success-bg: #e6f4ec;  --nx-success: #1e7b4f;
+    --nx-warning-bg: #fff4db;  --nx-warning: #8a5a00;
+    --nx-danger-bg: #fdecea;   --nx-danger: #b42318;
+    --nx-info-bg: #e6f6f6;     --nx-info: #006b6b;
+    --nx-neutral-bg: #eef1f5;  --nx-neutral: #44536a;
+
+    /* ---- Shape and spacing (8px scale) ---- */
+    --nx-radius: 12px;          /* cards */
+    --nx-radius-input: 8px;     /* inputs */
+    --nx-radius-pill: 999px;    /* pills, round buttons */
+    --nx-space-1: 8px;  --nx-space-2: 16px;  --nx-space-3: 24px;  --nx-space-4: 32px;  --nx-space-6: 48px;  --nx-space-8: 64px;
+    --nx-tap: 44px;             /* smallest tap target (Fitts / bigger hit areas) */
+
+    /* ---- One light source: shadows fall down and slightly right ---- */
+    --nx-shadow: 2px 6px 18px rgba(10, 37, 64, 0.08);
+    --nx-shadow-hover: 4px 14px 32px rgba(10, 37, 64, 0.14);
+    --nx-shadow-panel: 6px 24px 48px rgba(10, 37, 64, 0.22);
+
+    /* ---- Motion: easing curves and durations ---- */
+    --nx-ease-out: cubic-bezier(0.22, 1, 0.36, 1);       /* things entering */
+    --nx-ease-in: cubic-bezier(0.55, 0, 1, 0.45);        /* things leaving */
+    --nx-ease-settle: cubic-bezier(0.34, 1.56, 0.64, 1); /* follow-through: tiny overshoot */
+    --nx-dur-micro: 160ms;    /* hover, press, toggles (120-200ms) */
+    --nx-dur-panel: 300ms;    /* drawers, panels, flips (250-350ms) */
+    --nx-dur-page: 450ms;     /* page-level entrances (max 500ms) */
+    --nx-stagger: 40ms;       /* list items enter 30-50ms apart */
+
+    /* ---- Typography ---- */
+    --nx-font: 'Inter', Arial, Helvetica, sans-serif;
+
+    /* ---- Experience Cloud styling hooks, mapped to the brand (site theme and components stay in sync) ---- */
+    --dxp-g-root: var(--nx-mist);
+    --dxp-g-root-contrast: var(--nx-ink);
+    --dxp-g-brand: var(--nx-teal-dark);
+    --dxp-g-brand-contrast: #ffffff;
+    --dxp-g-brand-1: var(--nx-navy);
+    --dxp-g-accent: var(--nx-teal);
+    --dxp-g-accent-contrast: var(--nx-navy);
+    --dxp-g-neutral: var(--nx-border);
+    --dxp-g-neutral-contrast: var(--nx-ink);
+    --dxp-g-neutral-1: var(--nx-slate);
+    --dxp-g-success: var(--nx-success);
+    --dxp-g-warning: var(--nx-warning);
+    --dxp-g-destructive: var(--nx-danger);
+    --dxp-g-info: var(--nx-info);
+    --dxp-s-text-font-family: var(--nx-font);
+    --dxp-s-text-heading-font-family: var(--nx-font);
+    --dxp-s-button-radius: var(--nx-radius-pill);
+    --dxp-s-form-element-radius: var(--nx-radius-input);
+    --dxp-c-link-text-color: var(--nx-teal-dark);
+
+    font-family: var(--nx-font);
+    color: var(--nx-ink);
+}
+
+/* ================= Shared motion helpers (CSS only, pose to pose) ================= */
+
+/* 1 Squash & stretch: press compresses slightly, release returns */
+.nx-press { transition: transform var(--nx-dur-micro) var(--nx-ease-out); }
+.nx-press:active { transform: scale(0.97); }
+
+/* 2 Anticipation + 8 Secondary action: lift 3px on hover with a soft glow behind */
+.nx-lift { position: relative; transition: transform var(--nx-dur-micro) var(--nx-ease-out), box-shadow var(--nx-dur-micro) var(--nx-ease-out); }
+.nx-lift:hover { transform: translateY(-3px); box-shadow: var(--nx-shadow-hover); }
+.nx-lift:active { transform: translateY(-1px) scale(0.98); }
+
+/* 5 Follow-through: items enter with a small rise and a stagger (set style="--i:n") */
+.nx-enter { animation: nx-enter var(--nx-dur-page) var(--nx-ease-out) both; animation-delay: calc(var(--i, 0) * var(--nx-stagger)); }
+@keyframes nx-enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+/* 10 Exaggerated feedback: shake on an invalid field */
+.nx-shake { animation: nx-shake 320ms var(--nx-ease-out); }
+@keyframes nx-shake { 0%, 100% { transform: none; } 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
+
+/* 7 Arcs + 10 feedback: success tick draws along its SVG path */
+.nx-tick circle { stroke-dasharray: 160; stroke-dashoffset: 160; animation: nx-draw 450ms var(--nx-ease-out) forwards; }
+.nx-tick path { stroke-dasharray: 48; stroke-dashoffset: 48; animation: nx-draw 300ms var(--nx-ease-out) 300ms forwards; }
+@keyframes nx-draw { to { stroke-dashoffset: 0; } }
+
+/* Skeleton loader while Apex loads (17 Doherty threshold) - the shimmer is a progress-style animation */
+.nx-skeleton { border-radius: var(--nx-radius-input); background: linear-gradient(90deg, #eef1f5 0%, #f8fafc 50%, #eef1f5 100%); background-size: 200% 100%; animation: nx-shimmer 1.2s linear infinite; }
+@keyframes nx-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+
+/* Visible focus ring everywhere */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+    outline: 3px solid var(--nx-gold); outline-offset: 2px;
+}
+
+/* Reduced motion: no movement, only quick opacity fades */
+@media (prefers-reduced-motion: reduce) {
+    .nx-press:active, .nx-lift:hover, .nx-lift:active { transform: none; }
+    .nx-enter { animation: nx-fade 150ms ease-out both; animation-delay: 0ms; }
+    .nx-shake { animation: none; }
+    .nx-tick circle, .nx-tick path { animation: none; stroke-dashoffset: 0; }
+    .nx-skeleton { animation: none; }
+    @keyframes nx-fade { from { opacity: 0; } to { opacity: 1; } }
+}

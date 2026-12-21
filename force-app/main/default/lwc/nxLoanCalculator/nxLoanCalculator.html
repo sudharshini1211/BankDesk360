@@ -1,0 +1,71 @@
+<template>
+    <section class="nx-wrap section" id="loans" aria-labelledby="nx-loans-title">
+        <span class="eyebrow">LOANS</span>
+        <h2 id="nx-loans-title" class="title">{heading}</h2>
+        <p class="lead">Work out your monthly EMI before you talk to us. Example rates only.</p>
+
+        <div class="calculator">
+            <!-- Inputs -->
+            <div class="inputs">
+                <div class="pills" role="radiogroup" aria-label="Loan type">
+                    <template for:each={typePills} for:item="pill">
+                        <button key={pill.name} type="button" class={pill.className} role="radio" aria-checked={pill.checked}
+                            data-type={pill.name} onclick={selectType}>{pill.label}</button>
+                    </template>
+                </div>
+
+                <div class="field">
+                    <div class="field-head">
+                        <label for="nx-loan-amount-text">Loan amount</label>
+                        <span class="amount-box">
+                            <span aria-hidden="true">₹</span>
+                            <input id="nx-loan-amount-text" class="amount-input" type="text" inputmode="numeric"
+                                value={amountInputText} onchange={handleAmountText} data-id="amount-text"
+                                aria-describedby="nx-loan-amount-error">
+                        </span>
+                    </div>
+                    <input class="slider" type="range" min={minAmount} max={maxAmount} step={amountStep} value={amount}
+                        oninput={handleAmountSlider} aria-label="Loan amount slider" data-id="amount-slider">
+                    <div class="limits"><span>{minAmountText}</span><span>{maxAmountText}</span></div>
+                    <template lwc:if={amountError}>
+                        <p id="nx-loan-amount-error" class="error" role="alert">{amountError}</p>
+                    </template>
+                </div>
+
+                <div class="field">
+                    <div class="field-head">
+                        <label for="nx-loan-years">Tenure</label>
+                        <span class="value">{yearsText}</span>
+                    </div>
+                    <input id="nx-loan-years" class="slider" type="range" min="1" max={maxYears} step="1" value={years}
+                        oninput={handleYears} data-id="years">
+                    <div class="limits"><span>1 year</span><span>{maxYearsText}</span></div>
+                </div>
+
+                <div class="field">
+                    <div class="field-head">
+                        <label for="nx-loan-rate">Interest rate (yearly)</label>
+                        <span class="value">{rateText}</span>
+                    </div>
+                    <input id="nx-loan-rate" class="slider" type="range" min={minRate} max={maxRate} step="0.1" value={rate}
+                        oninput={handleRate} data-id="rate">
+                    <div class="limits"><span>6%</span><span>20%</span></div>
+                </div>
+            </div>
+
+            <!-- Result -->
+            <div class="result" aria-live="polite">
+                <p class="result-label">Your monthly EMI</p>
+                <p class="emi" data-id="emi">{emiText}</p>
+                <div class="bar" aria-hidden="true"><span class="bar-interest" style={interestBarStyle}></span></div>
+                <dl class="breakdown">
+                    <div><dt><span class="dot dot_principal" aria-hidden="true"></span>Principal ({principalShare}%)</dt><dd>{principalText}</dd></div>
+                    <div><dt><span class="dot dot_interest" aria-hidden="true"></span>Total interest ({interestShare}%)</dt><dd data-id="interest">{interestText}</dd></div>
+                    <div class="total"><dt>Total payable</dt><dd data-id="total">{totalText}</dd></div>
+                </dl>
+                <button type="button" class="nx-btn nx-btn_gold nx-btn_large talk" onclick={handleTalk}>Talk to us about a loan</button>
+                <p class="disclaimer">Fictional example rates for this demo. Not an offer of credit.</p>
+            </div>
+        </div>
+    </section>
+</template>

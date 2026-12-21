@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Nexora State and City</masterLabel>
+    <description>Two linked dropdowns: Indian state / union territory, then a city of that state (lists from nxIndiaPlaces). For screen flows and other Nexora forms.</description>
+    <targets>
+        <target>lightning__FlowScreen</target>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+            <property name="state" type="String" label="State" description="The chosen state (read and write)."/>
+            <property name="city" type="String" label="City" description="The chosen city (read and write)."/>
+            <property name="required" type="Boolean" label="Required" role="inputOnly" description="True: both must be chosen before Next."/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

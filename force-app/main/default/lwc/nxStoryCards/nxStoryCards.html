@@ -1,0 +1,21 @@
+<template>
+    <section class="nx-wrap section" aria-labelledby="nx-stories-title">
+        <div class="head">
+            <h2 id="nx-stories-title" class="title">Made for everyday banking</h2>
+            <button type="button" class="nx-link" data-target="apply" onclick={handleAction}>View all →</button>
+        </div>
+        <div class="grid">
+            <template for:each={stories} for:item="story">
+                <article key={story.key} class="story">
+                    <div class="photo-frame"><img class="photo" src={story.image} alt={story.alt} loading="lazy"></div>
+                    <div class="body">
+                        <span class="label">{story.label}</span>
+                        <h3>{story.title}</h3>
+                        <p>{story.text}</p>
+                        <button type="button" class="nx-link" data-target={story.target} onclick={handleAction}>{story.link}</button>
+                    </div>
+                </article>
+            </template>
+        </div>
+    </section>
+</template>

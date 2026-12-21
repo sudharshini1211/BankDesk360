@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>T04 Applicant: application not approved (BBB-33). Related to ApplicationForm.</description>
+    <encodingKey>UTF-8</encodingKey>
+    <name>BD360 Application Rejected</name>
+    <style>none</style>
+    <subject>An update on your Nexora Bank application</subject>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

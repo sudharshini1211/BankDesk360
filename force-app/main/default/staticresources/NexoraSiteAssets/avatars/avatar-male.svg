@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+                <defs>
+                  <radialGradient id="mBg" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#EAF1FA"></stop><stop offset="1" stop-color="#9DB6D3"></stop></radialGradient>
+                  <radialGradient id="mSkin" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#F3C9A2"></stop><stop offset=".7" stop-color="#D99C6E"></stop><stop offset="1" stop-color="#B47447"></stop></radialGradient>
+                  <linearGradient id="mHair" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A2A22"></stop><stop offset="1" stop-color="#120B07"></stop></linearGradient>
+                  <linearGradient id="mTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#25507F"></stop><stop offset="1" stop-color="#0A2540"></stop></linearGradient>
+                </defs>
+                <circle cx="60" cy="60" r="60" fill="url(#mBg)"></circle>
+                <path d="M10 120c2-25 22-35 50-35s48 10 50 35z" fill="url(#mTop)"></path>
+                <path d="M48 84l12 14 12-14z" fill="#fff"></path><path d="M57 88h6l-1 14h-4z" fill="#F2B134"></path>
+                <path d="M50 72h20v14c-3 5-17 5-20 0z" fill="#C2845A"></path>
+                <ellipse cx="38" cy="56" rx="4" ry="6" fill="#D99C6E"></ellipse><ellipse cx="82" cy="56" rx="4" ry="6" fill="#D99C6E"></ellipse>
+                <ellipse cx="60" cy="54" rx="22" ry="25" fill="url(#mSkin)"></ellipse>
+                <path d="M37 52c-2-18 9-29 24-29 15 0 25 10 23 28-3-8-6-12-10-14-8 4-20 5-30 3-4 3-6 7-7 12z" fill="url(#mHair)"></path>
+                <path d="M50 49h6M64 49h6" stroke="#2B1A10" stroke-width="2" stroke-linecap="round"></path>
+                <ellipse cx="53" cy="56" rx="2.4" ry="3" fill="#1B110B"></ellipse><ellipse cx="67" cy="56" rx="2.4" ry="3" fill="#1B110B"></ellipse>
+                <path d="M53 67c4 4 10 4 14 0" stroke="#8A3E2E" stroke-width="2" fill="none" stroke-linecap="round"></path>
+                <ellipse cx="52" cy="40" rx="9" ry="5" fill="#fff" opacity=".2"></ellipse>
+              </svg>

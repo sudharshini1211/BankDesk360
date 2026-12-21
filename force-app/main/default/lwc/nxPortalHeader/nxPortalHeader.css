@@ -1,0 +1,51 @@
+@import 'c/nxStyles';
+
+.header { background: var(--nx-navy); }
+.bar { min-height: 68px; display: flex; flex-wrap: wrap; align-items: center; gap: 32px; }
+.logo {
+    background: none; border: 0; padding: 0; min-height: 44px; cursor: pointer;
+    font-family: var(--nx-font-heading); font-weight: 800; font-size: 18px; color: var(--nx-white);
+}
+.logo-accent { color: var(--nx-gold); }
+.tabs { display: flex; gap: 6px; flex: 1; flex-wrap: wrap; }
+.tab {
+    min-height: 44px; padding: 10px 16px; border: 0; border-radius: 999px; background: transparent;
+    color: var(--nx-on-navy); font: inherit; font-size: 14px; cursor: pointer;
+    transition: background-color var(--nx-fast) var(--nx-ease-out), color var(--nx-fast) var(--nx-ease-out);
+}
+.tab:hover { color: var(--nx-white); }
+.tab_active { background: var(--nx-navy-2); color: var(--nx-white); font-weight: 600; }
+.user { display: flex; align-items: center; gap: 14px; color: var(--nx-white); font-size: 14px; }
+.bell {
+    width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--nx-navy-2); background: transparent; color: var(--nx-white);
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.bell svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
+/* secondary action: the bell swings a little on hover */
+.bell:hover svg { transform: rotate(12deg); }
+.bell svg { transition: transform var(--nx-fast) var(--nx-ease-settle); }
+.initials {
+    width: 40px; height: 40px; border-radius: 50%; background: var(--nx-gold); color: var(--nx-navy); font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+}
+.logout { background: none; border: 0; min-height: 44px; padding: 0 4px; color: var(--nx-on-navy); font: inherit; font-size: 14px; cursor: pointer; }
+.logout:hover { color: var(--nx-white); text-decoration: underline; }
+.tab:focus-visible, .bell:focus-visible, .logout:focus-visible, .logo:focus-visible, .menu:focus-visible {
+    outline: 3px solid var(--nx-gold); outline-offset: 2px;
+}
+.menu { display: none; }
+
+@media (max-width: 1023px) { .bar { gap: 16px; } .tab { padding: 10px 12px; } }
+@media (max-width: 767px) {
+    .bar { gap: 8px; padding-top: 8px; padding-bottom: 8px; }
+    .logo { order: 1; }
+    .user { order: 2; margin-left: auto; gap: 8px; }
+    .menu {
+        order: 3; display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px;
+        border: 1px solid var(--nx-navy-2); background: transparent; color: var(--nx-white); font: inherit; cursor: pointer;
+    }
+    .tabs { order: 4; flex-basis: 100%; display: none; flex-direction: column; padding-bottom: 8px; }
+    .tabs_open { display: flex; }
+    .tab { text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) { .bell:hover svg { transform: none; } }

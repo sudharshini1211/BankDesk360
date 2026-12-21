@@ -1,0 +1,17 @@
+<template>
+    <template lwc:if={showWarning}>
+        <div class="backdrop">
+            <div class="box" role="alertdialog" aria-modal="true" aria-labelledby="idle-title" aria-describedby="idle-text">
+                <span class="nx-pill nx-pill_warning">Are you still there?</span>
+                <h2 id="idle-title" class="title">Your session is about to end</h2>
+                <p id="idle-text" class="text">For your safety you will be logged out in
+                    <strong class="count" aria-live="polite" data-id="count">{countdownText}</strong>
+                    because there was no activity.</p>
+                <div class="actions">
+                    <button type="button" class="nx-btn nx-btn_primary" data-id="stay" onclick={handleStay}>Stay logged in</button>
+                    <button type="button" class="nx-btn nx-btn_light" data-id="logout" onclick={handleLogoutNow}>Log out now</button>
+                </div>
+            </div>
+        </div>
+    </template>
+</template>

@@ -1,0 +1,10 @@
+<template>
+    <div class="dock">
+        <template lwc:if={showNote}>
+            <p class="note" role="status">Nexora Assist chat is coming soon.</p>
+        </template>
+        <button type="button" class="chat" aria-label="Open Nexora Assist chat" onclick={handleClick}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"></path></svg>
+        </button>
+    </div>
+</template>

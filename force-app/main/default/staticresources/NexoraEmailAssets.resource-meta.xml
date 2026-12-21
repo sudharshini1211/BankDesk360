@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<StaticResource xmlns="http://soap.sforce.com/2006/04/metadata">
+    <cacheControl>Public</cacheControl>
+    <contentType>application/zip</contentType>
+    <description>Nexora Bank email images (logo, white logo, 15 banners) for the BD360 email templates. Source: docs/Nexora_Email_Templates/NexoraEmailAssets. URL: https://&lt;site-domain&gt;/resource/NexoraEmailAssets/banners/t01.png</description>
+</StaticResource>

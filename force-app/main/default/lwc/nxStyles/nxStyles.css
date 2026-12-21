@@ -1,0 +1,126 @@
+/*
+ * nxStyles - shared CSS for the nx* components. Import it at the top of a component's CSS:
+ *     @import 'c/nxStyles';
+ * Colours come from the tokens in NexoraSiteAssets/nexora-tokens.css (var(--nx-...)).
+ * Motion rules (Nexora design rules): press = scale(0.97) (1), hover lift 2px (2), ease-out (6), 120-200ms (9),
+ * only transform/opacity are animated, everything off under prefers-reduced-motion.
+ */
+
+:host {
+    display: block;
+    font-family: var(--nx-font-body);
+    color: var(--nx-ink);
+}
+
+h1, h2, h3 {
+    font-family: var(--nx-font-heading);
+    color: var(--nx-navy);
+    margin: 0;
+}
+
+.nx-wrap {
+    max-width: var(--nx-max-width);
+    margin: 0 auto;
+    padding: 0 var(--nx-gutter);
+    box-sizing: border-box;
+}
+
+/* ---------- buttons (all real <button> or <a>, at least 44px tall) ---------- */
+.nx-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: var(--nx-tap);
+    padding: 0 22px;
+    border-radius: var(--nx-radius-pill);
+    border: 1px solid transparent;
+    font: inherit;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: transform var(--nx-fast) var(--nx-ease-out), opacity var(--nx-fast) var(--nx-ease-out);
+}
+.nx-btn:hover { transform: translateY(-2px); }
+.nx-btn:active { transform: scale(0.97); }
+
+.nx-btn_primary { background: var(--nx-teal-dark); color: var(--nx-white); }
+.nx-btn_primary:hover { background: var(--nx-navy); }
+.nx-btn_outline { background: var(--nx-white); color: var(--nx-teal-dark); border: 1.5px solid var(--nx-teal-dark); }
+.nx-btn_light { background: var(--nx-white); color: var(--nx-navy); border-color: var(--nx-border); }
+.nx-btn_gold { background: var(--nx-gold); color: var(--nx-navy); font-weight: 700; }
+.nx-btn_danger { background: var(--nx-danger); color: var(--nx-white); font-weight: 700; border-radius: 10px; }
+.nx-btn_large { min-height: 52px; padding: 0 28px; font-size: 16px; }
+.nx-btn[disabled] { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+/* A button that looks like a text link (used for "Open now →" style links) */
+.nx-link {
+    background: none;
+    border: 0;
+    padding: 0;
+    min-height: var(--nx-tap);
+    display: inline-flex;
+    align-items: center;
+    font: inherit;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--nx-teal-dark);
+    cursor: pointer;
+    text-decoration: none;
+}
+.nx-link:hover { color: var(--nx-navy); text-decoration: underline; }
+
+/* ---------- visible focus ring for keyboard users ---------- */
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible {
+    outline: 3px solid var(--nx-teal);
+    outline-offset: 2px;
+}
+
+/* ---------- pills / badges ---------- */
+.nx-pill {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 6px 12px;
+    border-radius: var(--nx-radius-pill);
+}
+.nx-pill_success { background: var(--nx-success-bg); color: var(--nx-success); }
+.nx-pill_warning { background: var(--nx-warning-bg); color: var(--nx-warning); }
+.nx-pill_danger { background: var(--nx-danger-bg); color: var(--nx-danger); }
+.nx-pill_info { background: var(--nx-info-bg); color: var(--nx-info); }
+.nx-pill_neutral { background: var(--nx-neutral-bg); color: var(--nx-neutral); }
+
+.nx-card {
+    background: var(--nx-white);
+    border: 1px solid var(--nx-border);
+    border-radius: 18px;
+    padding: 24px;
+    box-sizing: border-box;
+}
+
+.nx-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition-duration: 1ms !important;
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+    }
+    .nx-btn:hover, .nx-btn:active { transform: none; }
+}

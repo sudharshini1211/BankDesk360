@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Service_Flag__c</fullName>
+    <description>Copied from the customer when the case is created (BBB-48, BBB-61).</description>
+    <externalId>false</externalId>
+    <label>Service Flag</label>
+    <length>40</length>
+    <required>false</required>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

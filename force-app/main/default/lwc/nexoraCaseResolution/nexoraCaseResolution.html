@@ -1,0 +1,56 @@
+<template>
+    <article class="nxr">
+        <header class="nxr-head">
+            <lightning-icon icon-name="utility:list" size="x-small" variant="inverse"></lightning-icon>
+            <h2 class="nxr-title">How to solve this request</h2>
+            <template lwc:if={guide}><span class="nxr-type">{guide.requestType}</span></template>
+        </header>
+
+        <div class="nxr-body">
+            <template lwc:if={guide}>
+                <ol class="nxr-steps">
+                    <template for:each={steps} for:item="step">
+                        <li key={step.key} class="nxr-step" style={step.style} data-id="step">
+                            <span class="nxr-num" aria-hidden="true">{step.number}</span>
+                            <span>{step.text}</span>
+                        </li>
+                    </template>
+                </ol>
+
+                <template lwc:if={guide.canResolve}>
+                    <div class="nxr-action">
+                        <template lwc:if={guide.canReverse}>
+                            <div class="nxr-reverse">
+                                <lightning-input type="number" step="0.01" min="0.01"
+                                    label="Amount to give back (₹)" value={amount} onchange={handleAmount}
+                                    field-level-help={limitHint} data-id="amount"></lightning-input>
+                                <button class="nxr-btn" onclick={handleReverse} disabled={working} data-id="reverse">
+                                    <span>{reverseLabel}</span>
+                                </button>
+                            </div>
+                            <p class="nxr-or" aria-hidden="true">or, if the fee was correct</p>
+                        </template>
+                        <lightning-textarea label={notesLabel} value={notes} onchange={handleNotes} max-length="2000"
+                            required={notesMarkedRequired} data-id="notes"></lightning-textarea>
+                        <button class={resolveClass} onclick={handleResolve} disabled={working} data-id="resolve">
+                            <template lwc:if={working}><span class="nxr-spinner" aria-hidden="true"></span></template>
+                            <span>{guide.actionLabel}</span>
+                        </button>
+                        <template lwc:if={errorMessage}>
+                            <p class="nxr-error" role="alert" data-id="error">{errorMessage}</p>
+                        </template>
+                    </div>
+                </template>
+                <template lwc:elseif={guide.waitingFor}>
+                    <p class="nxr-wait" data-id="waiting">{guide.waitingFor}</p>
+                </template>
+            </template>
+            <template lwc:elseif={loadError}>
+                <p class="nxr-error" data-id="load-error">{loadError}</p>
+            </template>
+            <template lwc:else>
+                <div class="nx-skeleton nxr-skel" aria-busy="true" aria-label="Loading"></div>
+            </template>
+        </div>
+    </article>
+</template>

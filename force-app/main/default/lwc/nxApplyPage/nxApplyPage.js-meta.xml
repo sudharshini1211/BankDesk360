@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Nexora Open an Account Page</masterLabel>
+    <description>Open an Account: banner, step pills, the guest application Screen Flow and the side panel.</description>
+    <targets>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightningCommunity__Default">
+            <property name="flowApiName" type="String" label="Screen Flow API name" default="BD360_Open_Account_Guest"/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

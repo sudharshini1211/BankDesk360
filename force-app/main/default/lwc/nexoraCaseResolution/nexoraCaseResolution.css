@@ -1,0 +1,46 @@
+/* nexoraCaseResolution - How to solve this request (tokens: c/nexoraTheme). */
+@import 'c/nexoraTheme';
+
+:host { display: block; font-family: inherit; margin-bottom: 12px; }
+.nxr { border-radius: var(--nx-radius); background: var(--nx-white); border: 1px solid var(--nx-border); box-shadow: var(--nx-shadow); overflow: hidden; }
+.nxr-head { display: flex; align-items: center; gap: 8px; padding: 12px 16px; background: linear-gradient(135deg, var(--nx-navy) 0%, var(--nx-navy-light) 100%); }
+.nxr-title { margin: 0; font-size: 0.95rem; font-weight: 700; color: #ffffff; }
+.nxr-type { margin-left: auto; padding: 2px 10px; border-radius: var(--nx-radius-pill); background: var(--nx-gold); color: var(--nx-navy); font-size: 0.72rem; font-weight: 700; }
+.nxr-body { padding: 12px 16px 16px; }
+
+.nxr-steps { margin: 0; padding: 0; list-style: none; counter-reset: none; }
+.nxr-step {
+    display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--nx-border);
+    font-size: 0.82rem; line-height: 1.45; color: var(--nx-ink);
+    animation: nx-enter var(--nx-dur-page) var(--nx-ease-out) both; animation-delay: calc(var(--i, 0) * var(--nx-stagger));
+}
+.nxr-step:last-child { border-bottom: 0; }
+.nxr-num {
+    flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+    background: var(--nx-info-bg); color: var(--nx-info); font-weight: 700; font-size: 0.72rem;
+}
+
+.nxr-action { margin-top: 12px; padding: 12px; border-radius: var(--nx-radius); background: var(--nx-cloud); border: 1px solid var(--nx-border); }
+.nxr-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin-top: 8px;
+    min-height: var(--nx-tap); padding: 0 14px; border: 0; border-radius: var(--nx-radius-pill);
+    background: var(--nx-teal-dark); color: #ffffff; font-family: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer;
+    transition: transform var(--nx-dur-micro) var(--nx-ease-out), box-shadow var(--nx-dur-micro) var(--nx-ease-out);
+}
+.nxr-btn:hover { transform: translateY(-2px); box-shadow: var(--nx-shadow-hover); }
+.nxr-btn:active { transform: scale(0.97); }
+.nxr-btn:disabled { opacity: 0.6; cursor: default; transform: none; }
+.nxr-btn:focus-visible { outline: 3px solid var(--nx-gold); outline-offset: 2px; }
+.nxr-spinner { width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.4); border-top-color: #ffffff; animation: nxr-spin 700ms linear infinite; }
+@keyframes nxr-spin { to { transform: rotate(360deg); } }
+.nxr-btn-secondary { background: var(--nx-white); color: var(--nx-teal-dark); box-shadow: inset 0 0 0 1px var(--nx-teal-dark); }
+.nxr-reverse { padding-bottom: 4px; }
+.nxr-or { margin: 12px 0 4px; color: var(--nx-slate); font-size: 0.75rem; text-align: center; }
+.nxr-wait { margin: 12px 0 0; padding: 10px 12px; border-radius: var(--nx-radius-input); background: var(--nx-warning-bg); color: var(--nx-warning); border-left: 4px solid var(--nx-warning); font-size: 0.8rem; }
+.nxr-error { margin: 8px 0 0; color: var(--nx-danger); font-size: 0.8rem; }
+.nxr-skel { height: 140px; }
+
+@media (prefers-reduced-motion: reduce) {
+    .nxr-btn:hover, .nxr-btn:active { transform: none; }
+    .nxr-step { animation: none; }
+}

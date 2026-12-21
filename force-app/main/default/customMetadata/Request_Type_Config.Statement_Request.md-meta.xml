@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Statement Request</label>
+    <protected>false</protected>
+    <values>
+        <field>Record_Type__c</field>
+        <value xsi:type="xsd:string">BD360_Statement_Request</value>
+    </values>
+    <values>
+        <field>Queue_Name__c</field>
+        <value xsi:type="xsd:string">BD360_Account_Services</value>
+    </values>
+    <values>
+        <field>Entitlement_Name__c</field>
+        <value xsi:type="xsd:string">BD360 Statement Request</value>
+    </values>
+    <values>
+        <field>Needs_OTP__c</field>
+        <value xsi:type="xsd:boolean">false</value>
+    </values>
+    <values>
+        <field>Portal_Label__c</field>
+        <value xsi:type="xsd:string">Download statement</value>
+    </values>
+    <values>
+        <field>Portal_Description__c</field>
+        <value xsi:type="xsd:string">Instant password-protected PDF, up to 12 months.</value>
+    </values>
+    <values>
+        <field>Sort_Order__c</field>
+        <value xsi:type="xsd:double">4</value>
+    </values>
+    <values>
+        <field>Resolution_Steps__c</field>
+        <value xsi:type="xsd:string">Statements are now instant: the customer downloads them in Net Banking &gt; Accounts (PDF password = birth year + last 4 digits of the registered mobile).
+Tell the customer how to download it, or check the account and dates on the case if they could not.
+If the download failed, ask for the error message and note it.
+Write in the notes what you told the customer.
+Press "Close the case".</value>
+    </values>
+</CustomMetadata>

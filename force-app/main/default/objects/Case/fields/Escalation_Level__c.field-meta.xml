@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Escalation_Level__c</fullName>
+    <description>L1 agent, L2 team lead, L3 manager (BBB-56, BBB-57).</description>
+    <externalId>false</externalId>
+    <label>Escalation Level</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>L1</fullName>
+                <default>true</default>
+                <label>L1</label>
+            </value>
+            <value>
+                <fullName>L2</fullName>
+                <default>false</default>
+                <label>L2</label>
+            </value>
+            <value>
+                <fullName>L3</fullName>
+                <default>false</default>
+                <label>L3</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

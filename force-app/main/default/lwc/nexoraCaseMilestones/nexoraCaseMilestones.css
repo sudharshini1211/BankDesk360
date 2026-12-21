@@ -1,0 +1,44 @@
+/* nexoraCaseMilestones - SLA milestone tracker (tokens: c/nexoraTheme). */
+@import 'c/nexoraTheme';
+
+:host { display: block; font-family: inherit; margin-bottom: 12px; }
+.nxm { border-radius: var(--nx-radius); background: var(--nx-white); border: 1px solid var(--nx-border); box-shadow: var(--nx-shadow); overflow: hidden; }
+.nxm-head { display: flex; align-items: center; gap: 8px; padding: 12px 16px; background: linear-gradient(135deg, var(--nx-navy) 0%, var(--nx-navy-light) 100%); color: #ffffff; }
+.nxm-title { flex: 1 1 auto; margin: 0; font-size: 0.95rem; font-weight: 700; color: #ffffff; }
+.nxm-pill { padding: 2px 10px; border-radius: var(--nx-radius-pill); font-size: 0.72rem; font-weight: 700; white-space: nowrap; }
+.nxm-pill_good { background: var(--nx-success-bg); color: var(--nx-success); }
+.nxm-pill_wait { background: var(--nx-warning-bg); color: var(--nx-warning); }
+.nxm-pill_bad { background: var(--nx-danger-bg); color: var(--nx-danger); }
+.nxm-refresh { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 50%; background: rgba(255, 255, 255, 0.1); cursor: pointer; transition: transform var(--nx-dur-micro) var(--nx-ease-out); }
+.nxm-refresh:hover { transform: rotate(90deg); }
+.nxm-refresh:active { transform: rotate(90deg) scale(0.92); }
+
+.nxm-body { padding: 8px 16px 12px; }
+.nxm-item { --tone: var(--nx-success); --tone-bg: var(--nx-success-bg); display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--nx-border); animation: nx-enter var(--nx-dur-page) var(--nx-ease-out) both; animation-delay: calc(var(--i, 0) * var(--nx-stagger)); }
+.nxm-item:last-child { border-bottom: 0; }
+.nxm-item_warning { --tone: var(--nx-warning); --tone-bg: var(--nx-warning-bg); }
+.nxm-item_overdue, .nxm-item_late { --tone: var(--nx-danger); --tone-bg: var(--nx-danger-bg); }
+.nxm-item_open { --tone: var(--nx-neutral); --tone-bg: var(--nx-neutral-bg); }
+
+.nxm-ring { position: relative; flex: 0 0 56px; width: 56px; height: 56px; }
+.nxm-ring svg { width: 56px; height: 56px; transform: rotate(-90deg); }
+.nxm-ring-bg { fill: var(--tone-bg); stroke: var(--nx-border); stroke-width: 6; }
+.nxm-ring-fg { fill: none; stroke: var(--tone); stroke-width: 6; stroke-linecap: round; }
+.nxm-ring-icon { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 700; color: var(--tone); }
+.nxm-item_overdue .nxm-ring-icon { font-size: 1.1rem; }
+.nxm-item_overdue .nxm-ring { animation: nxm-pulse 1.6s var(--nx-ease-out) infinite; }
+@keyframes nxm-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+
+.nxm-text { min-width: 0; }
+.nxm-name { margin: 0; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--nx-slate); }
+.nxm-countdown { margin: 2px 0; font-size: 1.05rem; font-weight: 700; color: var(--tone); font-variant-numeric: tabular-nums; }
+.nxm-target { margin: 0; font-size: 0.75rem; color: var(--nx-slate); }
+.nxm-skel { height: 56px; }
+.nxm-empty, .nxm-error { margin: 8px 0; font-size: 0.85rem; color: var(--nx-slate); }
+.nxm-error { color: var(--nx-danger); }
+
+@media (prefers-reduced-motion: reduce) {
+    .nxm-item { animation: none; }
+    .nxm-item_overdue .nxm-ring { animation: none; }
+    .nxm-refresh:hover, .nxm-refresh:active { transform: none; }
+}

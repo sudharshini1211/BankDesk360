@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <description>BBB-34: when Status changes to Approved (set by the approval process), customer setup creates the customer, financial account and opening deposit (all or nothing), then the portal user. Issue #110 (user decision 13 Dec): this flow only publishes event BD360_Portal_Submission__e with Action = CustomerSetup (sent after the approval commits); trigger BD360PortalSubmissionTrigger then runs CustomerSetupService as Nexora Bank, not as the approver, so any approver (Anil, Kabir) works.</description>
+    <environments>Default</environments>
+    <interviewLabel>BD360 Application Approved {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>BD360 Application Approved</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Request_Customer_Setup</name>
+        <label>Request Customer Setup</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>Action__c</field>
+            <value>
+                <stringValue>CustomerSetup</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Application_Id__c</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <object>BD360_Portal_Submission__e</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Request_Customer_Setup</targetReference>
+        </connector>
+        <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Status__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Approved</stringValue>
+            </value>
+        </filters>
+        <object>ApplicationForm</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

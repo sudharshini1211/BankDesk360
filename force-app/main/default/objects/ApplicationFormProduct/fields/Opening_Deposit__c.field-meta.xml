@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Opening_Deposit__c</fullName>
+    <description>First deposit; becomes the opening transaction (BBB-35).</description>
+    <externalId>false</externalId>
+    <label>Opening Deposit</label>
+    <precision>16</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <type>Currency</type>
+</CustomField>

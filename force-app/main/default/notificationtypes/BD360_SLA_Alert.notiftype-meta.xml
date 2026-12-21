@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomNotificationType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customNotifTypeName>BD360 SLA Alert</customNotifTypeName>
+    <description>Sent to the next level when a case is escalated (BBB-56, BBB-57).</description>
+    <desktop>true</desktop>
+    <masterLabel>BD360 SLA Alert</masterLabel>
+    <mobile>true</mobile>
+</CustomNotificationType>

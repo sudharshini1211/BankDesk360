@@ -1,0 +1,13 @@
+<template>
+    <section class="help" aria-labelledby="assist-title">
+        <img class="photo" src={photo} alt="Support agent with a headset">
+        <div class="nx-card body">
+            <h2 id="assist-title" class="title">Ask Nexora Assist</h2>
+            <p class="text">Ask “where is my request?” or raise a new one in chat. Available on WhatsApp too.</p>
+            <button type="button" class="nx-btn nx-btn_primary start" onclick={handleChat}>Start chat</button>
+            <template lwc:if={chatMissing}>
+                <p class="note" role="status">Chat is being set up. Please use the request tiles above for now.</p>
+            </template>
+        </div>
+    </section>
+</template>

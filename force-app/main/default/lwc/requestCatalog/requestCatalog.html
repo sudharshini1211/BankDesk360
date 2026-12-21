@@ -1,0 +1,161 @@
+<template>
+    <section class="catalog" aria-labelledby="catalog-title">
+        <h2 id="catalog-title" class="title">What do you need help with?</h2>
+
+        <template lwc:if={successMessage}>
+            <div class="msg msg_success" role="status">
+                <svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>
+                {successMessage}
+            </div>
+        </template>
+        <template lwc:if={errorMessage}>
+            <div class="msg msg_error" role="alert">{errorMessage}</div>
+        </template>
+
+        <!-- Step 1: catalog of request types (BBB-43) -->
+        <template lwc:if={showCatalog}>
+            <div class="tiles">
+                <template for:each={tiles} for:item="type">
+                    <button key={type.developerName} type="button" class="tile" data-type={type.developerName} onclick={handleTileClick}>
+                        <strong class={type.titleClass}>{type.label}</strong>
+                        <span class="tile-text">{type.description}</span>
+                    </button>
+                </template>
+            </div>
+        </template>
+
+        <!-- Step 2: the form for the chosen type -->
+        <template lwc:else>
+            <div class="nx-card form">
+                <h3 class="form-title">{selectedType.label}</h3>
+
+                <template lwc:if={isCardBlock}>
+                    <label class="field">Card to block *
+                        <select data-field="cardId" onchange={handleFieldChange} required>
+                            <option value="">Choose...</option>
+                            <template for:each={cardOptions} for:item="option"><option key={option.value} value={option.value}>{option.label}</option></template>
+                        </select>
+                    </label>
+                    <template lwc:if={noCards}><p class="hint hint_error">{emptyText}</p></template>
+                    <lightning-textarea label="What happened?" data-field="description" onchange={handleFieldChange}></lightning-textarea>
+                </template>
+
+                <template lwc:if={isFeeDispute}>
+                    <label class="field">Fee to dispute *
+                        <select data-field="transactionId" onchange={handleFieldChange} required>
+                            <option value="">Choose...</option>
+                            <template for:each={feeOptions} for:item="option"><option key={option.value} value={option.value}>{option.label}</option></template>
+                        </select>
+                    </label>
+                    <template lwc:if={noFees}><p class="hint hint_error">{emptyText}</p></template>
+                    <lightning-textarea label="Why do you think this fee is wrong?" data-field="description" onchange={handleFieldChange}></lightning-textarea>
+                </template>
+
+                <template lwc:if={isAddressChange}>
+                    <div class="grid">
+                        <!-- 10 Dec: full Indian address - line 1, line 2, optional landmark, PIN (joined into one street for Apex) -->
+                        <lightning-input label="Flat / house no. and building" data-field="addressLine1" max-length="100" onchange={handleFieldChange} required></lightning-input>
+                        <lightning-input label="Street, area or locality" data-field="addressLine2" max-length="100" onchange={handleFieldChange} required></lightning-input>
+                        <lightning-input label="Landmark (optional)" data-field="landmark" max-length="50" onchange={handleFieldChange}></lightning-input>
+                        <lightning-input label="PIN code" data-field="postalCode" max-length="6" pattern="[1-9][0-9]{5}" message-when-pattern-mismatch="Enter a 6-digit PIN code." onchange={handleFieldChange} required></lightning-input>
+                    </div>
+                    <!-- 10 Dec: state first, then a city of that state (same lists as account opening) -->
+                    <!-- State then City (lists from c/nxIndiaPlaces). Built in here, not with c-nx-state-city: that one imports
+                         lightning/flowSupport and did not show outside a flow on the LWR site (issue #94). -->
+                    <div class="grid">
+                        <lightning-combobox class="place" data-place="state" label="State / union territory" placeholder="Choose your state"
+                            options={stateOptions} value={form.state} onchange={handleStateChange} required></lightning-combobox>
+                        <lightning-combobox class="place" data-place="city" label="City" placeholder={cityPlaceholder}
+                            options={cityOptions} value={form.city} onchange={handleCityChange} disabled={noState} required></lightning-combobox>
+                    </div>
+                </template>
+
+                <!-- Statement: made on the spot as a password-protected PDF (no case) -->
+                <template lwc:if={isStatement}>
+                    <label class="field">Account *
+                        <select data-field="financialAccountId" onchange={handleFieldChange} required>
+                            <option value="">Choose...</option>
+                            <template for:each={accountOptions} for:item="option"><option key={option.value} value={option.value}>{option.label}</option></template>
+                        </select>
+                    </label>
+                    <template lwc:if={noAccounts}><p class="hint hint_error">{emptyText}</p></template>
+                    <div class="pills" role="group" aria-label="Quick period">
+                        <template for:each={statementPeriods} for:item="period">
+                            <button key={period.months} type="button" class={period.pillClass} data-months={period.months} onclick={handlePeriodClick}>{period.label}</button>
+                        </template>
+                    </div>
+                    <div class="grid">
+                        <lightning-input type="date" label="From" data-field="statementFrom" value={form.statementFrom} max={todayIso} onchange={handleFieldChange} required></lightning-input>
+                        <lightning-input type="date" label="To" data-field="statementTo" value={form.statementTo} max={todayIso} onchange={handleFieldChange} required></lightning-input>
+                    </div>
+                    <div class="pdf-note">
+                        <strong>Password-protected PDF</strong>
+                        <span>Up to 12 months at a time. To open the file, type your <b>birth year</b> followed by the <b>last 4 digits of your registered mobile number</b>. Example: born 1996, mobile ending 0001 gives 19960001.</span>
+                    </div>
+                    <!-- 16 Dec: more than 12 months - show the message and ask before any case is created -->
+                    <template lwc:if={confirmLong}>
+                        <div class="confirm-long" role="alertdialog" aria-labelledby="long-title" aria-describedby="long-text">
+                            <strong id="long-title" class="confirm-title">Statement period is longer than 12 months</strong>
+                            <p id="long-text" class="confirm-text">{longPeriodMessage}</p>
+                            <p class="confirm-question">Shall we create a request for this statement? You get a case number now, and the PDF is emailed to your registered email address after our team approves it.</p>
+                            <div class="confirm-actions">
+                                <button type="button" class="nx-btn nx-btn_outline confirm-no" onclick={handleCancelLong}>No, change the dates</button>
+                                <button type="button" class="nx-btn nx-btn_primary confirm-yes" onclick={handleConfirmLong} disabled={isWorking}>Yes, create the request</button>
+                            </div>
+                        </div>
+                    </template>
+                    <template lwc:if={download}>
+                        <a class="download-link" href={download.url} download={download.fileName}>Download again</a>
+                    </template>
+                </template>
+
+                <template lwc:if={isDebitCard}>
+                    <label class="field">Account for the card *
+                        <select data-field="financialAccountId" onchange={handleFieldChange} required>
+                            <option value="">Choose...</option>
+                            <template for:each={accountOptions} for:item="option"><option key={option.value} value={option.value}>{option.label}</option></template>
+                        </select>
+                    </label>
+                    <template lwc:if={noAccounts}><p class="hint hint_error">{emptyText}</p></template>
+                    <lightning-textarea label="Anything we should know?" data-field="description" onchange={handleFieldChange}></lightning-textarea>
+                </template>
+
+                <!-- Extra check for sensitive requests (BBB-44, BBB-46) -->
+                <template lwc:if={needsOtp}>
+                    <div class="otp-box">
+                        <strong>Extra security check</strong>
+                        <template lwc:if={otpVerified}>
+                            <p class="hint hint_success">Code verified. You can submit now.</p>
+                        </template>
+                        <template lwc:else>
+                            <button type="button" class="nx-btn nx-btn_outline" onclick={handleSendCode}>Send me a code</button>
+                            <template lwc:if={otpSentTo}>
+                                <p class="hint">{otpSentTo}</p>
+                                <lightning-input label="Enter the code" value={otpCode} onchange={handleOtpCodeChange} max-length="6"></lightning-input>
+                                <button type="button" class="nx-btn nx-btn_outline" onclick={handleVerifyCode}>Verify code</button>
+                            </template>
+                        </template>
+                    </div>
+                </template>
+
+                <div class="actions">
+                    <button type="button" class="nx-btn nx-btn_outline" onclick={handleBack}>Back</button>
+                    <template lwc:if={isStatement}>
+                        <template lwc:if={showDownloadButton}>
+                        <button type="button" class="nx-btn nx-btn_primary download" onclick={handleDownload} disabled={isWorking}>
+                            <template lwc:if={isWorking}><span class="spinner" aria-hidden="true"></span></template>
+                            Download statement (PDF)
+                        </button>
+                        </template>
+                    </template>
+                    <template lwc:else>
+                        <button type="button" class="nx-btn nx-btn_primary submit" onclick={handleSubmit} disabled={submitDisabled}>
+                            <template lwc:if={isWorking}><span class="spinner" aria-hidden="true"></span></template>
+                            Submit request
+                        </button>
+                    </template>
+                </div>
+            </div>
+        </template>
+    </section>
+</template>

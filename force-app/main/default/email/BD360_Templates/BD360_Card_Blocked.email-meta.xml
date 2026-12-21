@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>T08 Customer: card blocked (BBB-44). Related to Case; recipient = the customer contact.</description>
+    <encodingKey>UTF-8</encodingKey>
+    <name>BD360 Card Blocked</name>
+    <style>none</style>
+    <subject>Your debit card has been blocked</subject>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

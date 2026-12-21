@@ -1,0 +1,30 @@
+<template>
+    <section class="nx-card profile" aria-labelledby="profile-title">
+        <h2 id="profile-title" class="title">My details</h2>
+        <template lwc:if={hasProfile}>
+            <dl class="details" data-id="details">
+                <dt>Name</dt><dd>{profile.fullName}</dd>
+                <dt>Email</dt><dd>{profile.email}</dd>
+                <dt>Mobile</dt><dd>{profile.phone}</dd>
+                <dt>Address</dt><dd data-id="address">{address}</dd>
+                <dt>Customer since</dt><dd>{customerSince}</dd>
+                <dt>WhatsApp updates</dt><dd data-id="whatsapp">{whatsApp}</dd>
+            </dl>
+            <div class="wa">
+                <label class="switch">
+                    <input type="checkbox" class="switch-input" data-id="wa-toggle" checked={whatsAppOn}
+                        disabled={saving} onchange={handleWhatsAppToggle} aria-describedby="wa-help">
+                    <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+                    <span class="switch-label">Send me updates on WhatsApp</span>
+                </label>
+                <p id="wa-help" class="wa-help">Application decisions and service request updates on your registered mobile. We never send passwords or one-time codes on WhatsApp. You can switch this off at any time.</p>
+                <p lwc:if={whatsAppMessage} class="wa-msg" role="status" data-id="wa-msg">{whatsAppMessage}</p>
+            </div>
+            <p class="note">Moved house? Ask for an address change. We confirm it with a one-time code and a bank officer approves it.</p>
+            <button type="button" class="nx-btn nx-btn_primary change" data-id="change" onclick={handleAddressChange}>Request an address change</button>
+        </template>
+        <template lwc:else>
+            <p class="note" role="status">Loading your details...</p>
+        </template>
+    </section>
+</template>

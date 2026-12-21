@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Band Premium</label>
+    <protected>false</protected>
+    <values>
+        <field>Rule_Category__c</field>
+        <value xsi:type="xsd:string">Rating Band</value>
+    </values>
+    <values>
+        <field>Min_Amount__c</field>
+        <value xsi:type="xsd:double">10000000</value>
+    </values>
+    <values>
+        <field>Max_Amount__c</field>
+        <value xsi:type="xsd:double">999999999999</value>
+    </values>
+    <values>
+        <field>Min_Points__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>Max_Points__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>Rating__c</field>
+        <value xsi:type="xsd:string">Premium</value>
+    </values>
+    <values>
+        <field>Active__c</field>
+        <value xsi:type="xsd:boolean">true</value>
+    </values>
+</CustomMetadata>

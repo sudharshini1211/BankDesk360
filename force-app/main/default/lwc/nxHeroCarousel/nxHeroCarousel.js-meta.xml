@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Nexora Hero Carousel</masterLabel>
+    <description>Home page hero: 4 slides moving right to left in a seamless loop, with arrows, dots, pause on hover/focus and reduced-motion support.</description>
+    <targets>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightningCommunity__Default">
+            <property name="intervalSeconds" type="Integer" label="Seconds between slides" default="5" min="2" max="15"/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

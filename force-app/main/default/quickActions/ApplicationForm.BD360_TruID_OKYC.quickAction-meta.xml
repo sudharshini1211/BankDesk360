@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>KYC via Aadhaar OKYC (TruID): send an OTP to the customer's Aadhaar-linked mobile, verify it and save the result.</description>
+    <flowDefinition>BD360_TruID_OKYC</flowDefinition>
+    <label>Verify with Aadhaar OTP</label>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>Flow</type>
+</QuickAction>

@@ -1,0 +1,59 @@
+{
+  "type": "sfdc_cms__view",
+  "title": "Login",
+  "contentBody": {
+    "component": {
+      "children": [
+        {
+          "children": [
+            {
+              "attributes": {
+                "variant": "login",
+                "helpline": "1800-000-0000"
+              },
+              "definition": "c:nxSlimHeader",
+              "id": "4d32b21b-bcef-599b-b05f-30cb11393c0a",
+              "type": "component"
+            },
+            {
+              "attributes": {},
+              "definition": "c:nxLoginPanel",
+              "id": "e8b075ff-89a3-5e65-bd33-46ea3579229c",
+              "type": "component"
+            }
+          ],
+          "id": "126e0bf4-536e-5767-8351-ab4f3f25be44",
+          "name": "content",
+          "title": "Content",
+          "type": "region"
+        },
+        {
+          "children": [
+            {
+              "attributes": {
+                "customHeadTags": "",
+                "description": "Secure login to Nexora Net Banking.",
+                "pageTitle": "Nexora Net Banking \u2013 Login",
+                "recordId": "{!recordId}"
+              },
+              "definition": "community_builder:seoAssistant",
+              "id": "1784f235-88ad-5d5d-a650-eaa8d72cd2dc",
+              "type": "component"
+            }
+          ],
+          "id": "4e1a376d-edde-54a3-a193-e686cbedc518",
+          "name": "sfdcHiddenRegion",
+          "title": "sfdcHiddenRegion",
+          "type": "region"
+        }
+      ],
+      "definition": "community_layout:sldsFlexibleLayout",
+      "id": "a04cf271-406e-59da-a40c-325a0276db4a",
+      "type": "component"
+    },
+    "dataProviders": [],
+    "themeLayoutType": "Inner",
+    "viewType": "login-main"
+  },
+  "urlName": "login"
+}

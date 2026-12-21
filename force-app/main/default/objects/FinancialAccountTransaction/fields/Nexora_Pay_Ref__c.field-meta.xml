@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Nexora_Pay_Ref__c</fullName>
+    <description>Nexora Pay (plan story PAY-QR, 11 Dec): reference of a customer-to-customer transfer. The Debit row on the sender's account and the Credit row on the receiver's account carry the same reference.</description>
+    <externalId>true</externalId>
+    <inlineHelpText>Same value on both sides of a Nexora Pay transfer (sender Debit and receiver Credit).</inlineHelpText>
+    <label>Nexora Pay Reference</label>
+    <length>20</length>
+    <required>false</required>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

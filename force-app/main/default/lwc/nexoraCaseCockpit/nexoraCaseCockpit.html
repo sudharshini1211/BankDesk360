@@ -1,0 +1,118 @@
+<template>
+    <article class="nxc">
+        <header class="nxc-head">
+            <span class="nxc-head-icon" aria-hidden="true">
+                <lightning-icon icon-name="utility:case" size="small" variant="inverse"></lightning-icon>
+            </span>
+            <div class="nxc-head-text">
+                <p class="nxc-eyebrow">Case cockpit</p>
+                <template lwc:if={hasData}>
+                    <h2 class="nxc-title" data-id="type">{requestType}</h2>
+                    <p class="nxc-meta">
+                        <span data-id="number">{caseNumber}</span>
+                        <template lwc:if={customerName}><span aria-hidden="true">·</span><span data-id="customer">{customerName}</span></template>
+                        <template lwc:if={origin}><span aria-hidden="true">·</span><span>{origin}</span></template>
+                    </p>
+                </template>
+                <template lwc:else><h2 class="nxc-title">Case</h2></template>
+            </div>
+            <template lwc:if={hasData}>
+                <div class="nxc-pills">
+                    <template lwc:if={priority}><span class={priorityClass} data-id="priority">{priority}</span></template>
+                    <span class="nxc-status" data-id="status">{status}</span>
+                </div>
+            </template>
+        </header>
+
+        <div class="nxc-body">
+            <template lwc:if={hasData}>
+                <template lwc:if={subject}><p class="nxc-subject" data-id="subject">{subject}</p></template>
+
+                <!-- Status journey -->
+                <ol class="nxc-journey" aria-label="Case progress">
+                    <template for:each={journey} for:item="step">
+                        <li key={step.key} class={step.css} aria-current={step.ariaCurrent} data-id="journey-step">
+                            <span class="nxc-dot">
+                                <template lwc:if={step.isDone}>✓</template>
+                                <template lwc:else>{step.number}</template>
+                            </span>
+                            <span class="nxc-step-name">{step.name}</span>
+                        </li>
+                    </template>
+                </ol>
+
+                <!-- Tiles -->
+                <div class="nxc-tiles">
+                    <div class={escalationClass} style="--i:0">
+                        <p class="nxc-label">Escalation</p>
+                        <p class="nxc-value" data-id="escalation">{escalationLevel}</p>
+                    </div>
+                    <div class={slaClass} style="--i:1">
+                        <p class="nxc-label">SLA</p>
+                        <p class="nxc-value" data-id="sla">{slaLabel}</p>
+                    </div>
+                    <div class={otpClass} style="--i:2">
+                        <p class="nxc-label">OTP check</p>
+                        <p class="nxc-value" data-id="otp">{otpLabel}</p>
+                    </div>
+                    <div class={approvalClass} style="--i:3">
+                        <p class="nxc-label">Approval</p>
+                        <p class="nxc-value" data-id="approval">{approvalStatus}</p>
+                    </div>
+                </div>
+
+                <!-- Request details for this request type -->
+                <template lwc:if={hasDetails}>
+                    <section class="nxc-box">
+                        <h3 class="nxc-sub">Request details</h3>
+                        <dl class="nxc-rows">
+                            <template for:each={details} for:item="row">
+                                <div key={row.key} class="nxc-row" style={row.style} data-id="detail">
+                                    <dt>{row.label}</dt>
+                                    <dd>{row.value}</dd>
+                                </div>
+                            </template>
+                        </dl>
+                    </section>
+                </template>
+
+                <!-- AI case summary -->
+                <section class="nxc-box nxc-box_summary">
+                    <h3 class="nxc-sub">
+                        <lightning-icon icon-name="utility:sparkles" size="xx-small"></lightning-icon>
+                        Case summary
+                    </h3>
+                    <template lwc:if={summary}>
+                        <p class="nxc-summary" data-id="summary">{summary}</p>
+                    </template>
+                    <template lwc:else>
+                        <p class="nxc-empty" data-id="no-summary">No summary yet. Use the <b>Summarize Case</b> action.</p>
+                    </template>
+                </section>
+
+                <!-- Resolution (closed cases) -->
+                <template lwc:if={hasResolution}>
+                    <section class="nxc-box nxc-box_resolved" data-id="resolution">
+                        <h3 class="nxc-sub">Resolution</h3>
+                        <template lwc:if={resolutionNotes}><p class="nxc-summary">{resolutionNotes}</p></template>
+                        <template lwc:if={resolutionHours}><p class="nxc-hours">Resolved in <b>{resolutionHours}</b></p></template>
+                    </section>
+                </template>
+            </template>
+            <template lwc:elseif={errorMessage}>
+                <p class="nxc-error" data-id="error">{errorMessage}</p>
+            </template>
+            <template lwc:else>
+                <div class="nxc-skel" aria-busy="true" aria-label="Loading">
+                    <div class="nx-skeleton nxc-skel-bar"></div>
+                    <div class="nxc-tiles">
+                        <div class="nx-skeleton nxc-skel-tile"></div>
+                        <div class="nx-skeleton nxc-skel-tile"></div>
+                        <div class="nx-skeleton nxc-skel-tile"></div>
+                        <div class="nx-skeleton nxc-skel-tile"></div>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </article>
+</template>

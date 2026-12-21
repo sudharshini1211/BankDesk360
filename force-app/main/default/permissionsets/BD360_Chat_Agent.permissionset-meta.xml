@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Phase 5C (issue #46): staff who answer portal / WhatsApp chats in Omni-Channel.
+     Needs the Messaging User and Enhanced Chat User permission set licences on the user. Without LiveMessageAgent the
+     "Available - Chat" presence status (Messaging channel) is hidden in the Omni-Channel widget. -->
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>BD360: answer chats (Messaging) in Omni-Channel. Assign to chat agents with the Messaging User licence.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>BD360 Chat Agent</label>
+    <!-- Omni-Channel statuses this user may pick (issue: only Busy/Offline showed because no status was granted) -->
+    <servicePresenceStatusAccesses>
+        <enabled>true</enabled>
+        <servicePresenceStatus>BD360_Available_Chat</servicePresenceStatus>
+    </servicePresenceStatusAccesses>
+    <servicePresenceStatusAccesses>
+        <enabled>true</enabled>
+        <servicePresenceStatus>BD360_Busy</servicePresenceStatus>
+    </servicePresenceStatusAccesses>
+    <!-- Enhanced Chat Rep: needed for Enhanced Chat (MIAW) channels such as BD360 Portal Chat; needs the Enhanced Chat User licence -->
+    <userPermissions>
+        <enabled>true</enabled>
+        <name>EmbeddedMessagingAgent</name>
+    </userPermissions>
+    <userPermissions>
+        <enabled>true</enabled>
+        <name>LiveMessageAgent</name>
+    </userPermissions>
+    <userPermissions>
+        <enabled>true</enabled>
+        <name>LMEndMessagingSessionUserPerm</name>
+    </userPermissions>
+</PermissionSet>

@@ -1,0 +1,14 @@
+{
+  "appId": "com.nexorabank.app",
+  "appName": "Nexora Pay",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https",
+    "allowNavigation": [
+      "your-site.my.site.com",
+      "*.my.site.com",
+      "*.my.salesforce.com",
+      "*.force.com"
+    ]
+  }
+}

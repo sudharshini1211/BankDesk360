@@ -1,0 +1,29 @@
+@import 'c/nxStyles';
+
+.greeting { display: flex; align-items: center; gap: 20px; }
+.avatar-wrap { position: relative; width: 112px; height: 112px; flex: none; }
+/* gold ring with the one light source: shadow falls down */
+.ring {
+    width: 112px; height: 112px; border-radius: 50%; padding: 4px; box-sizing: border-box;
+    background: linear-gradient(145deg, #F7C95E, #D9951A);
+    box-shadow: 0 14px 28px rgba(10, 37, 64, 0.22), inset 0 -4px 8px rgba(0, 0, 0, 0.15);
+    animation: nx-pop var(--nx-medium) var(--nx-ease-settle) both;
+}
+.avatar { display: block; width: 104px; height: 104px; border-radius: 50%; }
+.online {
+    position: absolute; right: 6px; bottom: 8px; width: 18px; height: 18px; border-radius: 50%;
+    background: var(--nx-online); border: 3px solid var(--nx-mist);
+}
+.text { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.hello, .login { font-size: 14px; color: var(--nx-slate); }
+.name { margin: 0; font-size: 36px; overflow-wrap: anywhere; }
+
+@keyframes nx-pop { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+
+@media (max-width: 767px) {
+    .avatar-wrap, .ring { width: 88px; height: 88px; }
+    .avatar { width: 80px; height: 80px; }
+    .name { font-size: 28px; }
+}
+@media (prefers-reduced-motion: reduce) { .ring { animation: nx-fade var(--nx-fast) ease-out both; } }
+@keyframes nx-fade { from { opacity: 0; } to { opacity: 1; } }

@@ -1,0 +1,5 @@
+{
+  "apiName": "Portal_Accounts",
+  "type": "sfdc_cms__view",
+  "path": "views"
+}

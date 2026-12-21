@@ -1,0 +1,113 @@
+<template>
+    <article class="nxp">
+        <header class="nxp-head">
+            <span class="nxp-head-icon" aria-hidden="true">
+                <lightning-icon icon-name="utility:shield" size="small" variant="inverse"></lightning-icon>
+            </span>
+            <div>
+                <p class="nxp-eyebrow">Application cockpit</p>
+                <h2 class="nxp-title">KYC and Risk</h2>
+            </div>
+            <template lwc:if={hasData}>
+                <span class="nxp-status" data-id="status">{status}</span>
+            </template>
+        </header>
+
+        <div class="nxp-body">
+            <template lwc:if={hasData}>
+                <!-- Journey of the application -->
+                <ol class="nxp-journey" aria-label="Application progress">
+                    <template for:each={journey} for:item="step">
+                        <li key={step.key} class={step.css} aria-current={step.ariaCurrent} data-id="journey-step">
+                            <span class="nxp-dot">
+                                <template lwc:if={step.isDone}>✓</template>
+                                <template lwc:else>{step.number}</template>
+                            </span>
+                            <span class="nxp-step-name">{step.name}</span>
+                        </li>
+                    </template>
+                </ol>
+
+                <template lwc:if={kycFailed}>
+                    <div class="nxp-alert" role="alert" data-id="failed">
+                        <lightning-icon icon-name="utility:warning" size="x-small"></lightning-icon>
+                        <span>{failedMessage}</span>
+                    </div>
+                </template>
+
+                <!-- KYC tiles -->
+                <div class="nxp-tiles">
+                    <div class={kycStatusClass} style="--i:0">
+                        <p class="nxp-tile-label">KYC status</p>
+                        <p class="nxp-tile-value" data-id="kyc-status">{kycStatus}</p>
+                    </div>
+                    <div class={kycResultClass} style="--i:1">
+                        <p class="nxp-tile-label">KYC result</p>
+                        <p class="nxp-tile-value" data-id="kyc-result">{kycResult}</p>
+                        <template lwc:if={kycScore}><p class="nxp-tile-sub">Score {kycScore}</p></template>
+                    </div>
+                    <div class={pepClass} style="--i:2">
+                        <p class="nxp-tile-label">PEP</p>
+                        <p class="nxp-tile-value" data-id="pep">
+                            <template lwc:if={isPep}>PEP</template>
+                            <template lwc:else>No</template>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Risk rating scale -->
+                <section class="nxp-risk">
+                    <div class="nxp-risk-head">
+                        <p class="nxp-tile-label">Risk rating</p>
+                        <p class="nxp-risk-value">
+                            <span class={ratingClass} data-id="rating">{riskRating}</span>
+                            <template lwc:if={riskPoints}><span class="nxp-points">{riskPoints} points</span></template>
+                        </p>
+                    </div>
+                    <div class="nxp-risk-scale" role="list" aria-label="Risk categories from lowest to highest">
+                        <template for:each={riskScale} for:item="seg">
+                            <span key={seg.key} class={seg.css} role="listitem" aria-current={seg.ariaCurrent}>{seg.name}</span>
+                        </template>
+                    </div>
+                    <template lwc:if={riskReason}>
+                        <p class="nxp-reason" data-id="reason">{riskReason}</p>
+                    </template>
+                </section>
+
+                <!-- KYC via TruID OCR / DigiLocker: latest document check -->
+                <template lwc:if={hasOcrResult}>
+                    <h3 class="nxp-sub">Document check (TruID OCR / DigiLocker)</h3>
+                    <c-tru-id-kyc-result
+                        hide-title
+                        pan-status={panStatus}
+                        aadhaar-status={aadhaarStatus}
+                        ocr-name={ocrName}
+                        masked-pan={maskedPan}
+                        aadhaar-last4={aadhaarLast4}
+                        name-match={nameMatch}
+                        retry-count={retryCount}
+                        max-retries="3"
+                        error-message={ocrError}
+                        checked-on={checkedOn}
+                        kyc-method={kycMethod}
+                        dob-match={dobMatch}
+                    ></c-tru-id-kyc-result>
+                </template>
+            </template>
+            <template lwc:elseif={errorMessage}>
+                <p class="nxp-error" data-id="error">{errorMessage}</p>
+            </template>
+            <template lwc:else>
+                <!-- Skeleton while the record loads -->
+                <div class="nxp-skel" aria-busy="true" aria-label="Loading">
+                    <div class="nx-skeleton nxp-skel-bar"></div>
+                    <div class="nxp-tiles">
+                        <div class="nx-skeleton nxp-skel-tile"></div>
+                        <div class="nx-skeleton nxp-skel-tile"></div>
+                        <div class="nx-skeleton nxp-skel-tile"></div>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </article>
+</template>

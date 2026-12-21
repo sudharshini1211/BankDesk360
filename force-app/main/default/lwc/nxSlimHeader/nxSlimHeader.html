@@ -1,0 +1,30 @@
+<template>
+    <template lwc:if={showHeader}>
+    <header class="header">
+        <div class="nx-wrap row">
+            <button type="button" class="logo" data-target="home" onclick={handleAction} aria-label="Nexora Bank home">
+                <template lwc:if={isLogin}><span class="logo__tile" aria-hidden="true">N</span></template>
+                <span class="logo__word">NEXORA <span class="logo__accent">BANK</span></span>
+            </button>
+            <template lwc:if={isLogin}>
+                <div class="tools">
+                    <div class="sizes" role="group" aria-label="Text size">
+                        <span class="sizes__label">Text size:</span>
+                        <template for:each={sizes} for:item="size">
+                            <button key={size.key} type="button" class={size.className} aria-label={size.ariaLabel}
+                                aria-pressed={size.pressed} data-size={size.key} onclick={handleSize}>{size.label}</button>
+                        </template>
+                    </div>
+                    <span class="helpline">Helpline {helpline}</span>
+                    <button type="button" class="nx-link" data-target="home" onclick={handleAction}>← Back to home</button>
+                </div>
+            </template>
+            <template lwc:else>
+                <span class="already">Already a customer?
+                    <button type="button" class="nx-link" data-target="login" onclick={handleAction}>Login</button>
+                </span>
+            </template>
+        </div>
+    </header>
+    </template>
+</template>

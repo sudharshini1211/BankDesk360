@@ -1,0 +1,50 @@
+@import 'c/nxStyles';
+
+:host { display: block; background: var(--nx-mist); }
+.page { padding-top: 32px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 28px; box-sizing: border-box; }
+[data-section] { scroll-margin-top: 16px; }
+.top { display: flex; flex-wrap: wrap; gap: 24px; }
+.greeting { flex: 1 1 420px; display: flex; align-items: center; min-width: 0; }
+.promo { flex: 1 1 560px; min-width: 0; }
+.error { background: var(--nx-danger-bg); color: var(--nx-danger); padding: 14px 16px; border-radius: 12px; font-size: 14px; }
+
+/* skeleton loaders while Apex loads (Doherty threshold) */
+.skeletons { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 24px; }
+.skeleton {
+    height: 260px; border-radius: 18px; background: linear-gradient(90deg, #EEF1F5 25%, #F8FAFC 50%, #EEF1F5 75%);
+    background-size: 200% 100%; animation: nx-shimmer 1.2s linear infinite;
+}
+@keyframes nx-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+@media (max-width: 767px) {
+    .page { padding-top: 20px; gap: 20px; }
+    .greeting, .promo { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
+
+/* page heading on the inner Net Banking pages */
+.intro { display: flex; flex-direction: column; gap: 4px; }
+.heading { font-size: 28px; }
+.sub { margin: 0; color: var(--nx-slate); }
+
+/* Dashboard quick actions: big targets, at most 5 (Hick's law) */
+.quick { display: flex; flex-direction: column; gap: 16px; }
+.title { font-size: 20px; }
+.quick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.quick-btn {
+    min-height: 56px;
+    padding: 8px 16px;
+    border: 1px solid var(--nx-border);
+    border-radius: 12px;
+    background: var(--nx-cloud);
+    color: var(--nx-navy);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform var(--nx-fast) var(--nx-ease-out);
+}
+.quick-btn:hover { transform: translateY(-2px); border-color: var(--nx-teal); }
+.quick-btn:active { transform: scale(0.97); }
+.quick-btn:focus-visible { outline: 2px solid var(--nx-teal-dark); outline-offset: 2px; }
+.two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 24px; align-items: start; }
+@media (prefers-reduced-motion: reduce) { .quick-btn { transition: none; } .quick-btn:hover { transform: none; } }

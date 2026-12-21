@@ -1,0 +1,41 @@
+<template>
+    <div class="uploads">
+        <!-- PAN -->
+        <div class={panSlot.className}>
+            <input id="nx-file-PAN" class="file" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
+                data-type="PAN" onchange={handleFile} aria-describedby="nx-hint-PAN">
+            <label for="nx-file-PAN" class="drop">
+                <span class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"></path></svg></span>
+                <strong class="title">{panSlot.title}</strong>
+                <span id="nx-hint-PAN" class="hint">{panSlot.hint} · PDF, JPG or PNG, max 3 MB</span>
+                <span class="choose">Choose file</span>
+            </label>
+            <template lwc:if={panSlot.fileName}>
+                <p class="status" role="status">
+                    <template lwc:if={panSlot.isUploading}><span class="spinner" aria-hidden="true"></span></template>
+                    <template lwc:if={panSlot.isDone}><svg class="tick" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path></svg></template>
+                    <span class="file-name">{panSlot.fileName}</span> – {panSlot.message}
+                </p>
+            </template>
+        </div>
+
+        <!-- Aadhaar -->
+        <div class={aadhaarSlot.className}>
+            <input id="nx-file-Aadhaar" class="file" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
+                data-type="Aadhaar" onchange={handleFile} aria-describedby="nx-hint-Aadhaar">
+            <label for="nx-file-Aadhaar" class="drop">
+                <span class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"></path></svg></span>
+                <strong class="title">{aadhaarSlot.title}</strong>
+                <span id="nx-hint-Aadhaar" class="hint">{aadhaarSlot.hint} · PDF, JPG or PNG, max 3 MB</span>
+                <span class="choose">Choose file</span>
+            </label>
+            <template lwc:if={aadhaarSlot.fileName}>
+                <p class="status" role="status">
+                    <template lwc:if={aadhaarSlot.isUploading}><span class="spinner" aria-hidden="true"></span></template>
+                    <template lwc:if={aadhaarSlot.isDone}><svg class="tick" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path></svg></template>
+                    <span class="file-name">{aadhaarSlot.fileName}</span> – {aadhaarSlot.message}
+                </p>
+            </template>
+        </div>
+    </div>
+</template>

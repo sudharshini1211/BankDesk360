@@ -1,0 +1,58 @@
+<template>
+    <!-- Banner (navy, headline left, photo right) -->
+    <section class="banner">
+        <div class="nx-wrap banner-inner">
+            <div class="banner-text">
+                <span class="eyebrow">OPEN AN ACCOUNT</span>
+                <h1 class="banner-title">Open your Nexora Savings Account online</h1>
+                <p class="banner-sub">Takes about 10 minutes. Keep your PAN and Aadhaar ready.</p>
+            </div>
+            <img class="banner-photo" src={bannerImage} alt="Customer filling the application form on a laptop">
+        </div>
+    </section>
+
+    <main class="nx-wrap layout">
+        <!-- Form card: stepper + embedded Screen Flow -->
+        <section class="form-card" aria-label="Account application">
+            <ol class="stepper" aria-label="Application steps">
+                <template for:each={steps} for:item="step">
+                    <li key={step.number} class={step.className} aria-current={step.ariaCurrent}>
+                        <span class="step-dot" aria-hidden="true">
+                            <template lwc:if={step.isDone}>✓</template>
+                            <template lwc:else>{step.number}</template>
+                        </span>
+                        {step.label}
+                    </li>
+                </template>
+            </ol>
+            <p class="nx-sr-only" aria-live="polite">{stepSummary}</p>
+            <div class="flow">
+                <lightning-flow flow-api-name={flowApiName} onstatuschange={handleStatusChange}></lightning-flow>
+            </div>
+            <!-- Never rendered (preloadFlowComponents is always false). Naming the flow's custom screen
+                 components here puts them in this page's published bundle. A guest visitor can't load
+                 components on demand (the site returns 401), so without this they would not show. -->
+            <template lwc:if={preloadFlowComponents}>
+                <c-bd360-terms></c-bd360-terms>
+                <c-nx-document-upload></c-nx-document-upload>
+                <c-nexora-flow-result></c-nexora-flow-result>
+                <c-nx-state-city></c-nx-state-city>
+            </template>
+        </section>
+
+        <!-- Side panel -->
+        <aside class="side">
+            <div class="ready">
+                <h3>Keep these ready</h3>
+                <span>• PAN card (photo or PDF)</span>
+                <span>• Aadhaar card (photo or PDF)</span>
+                <span>• Mobile number linked to Aadhaar</span>
+            </div>
+            <div class="note">
+                After you submit, we show your application number. Track it any time on&nbsp;
+                <button type="button" class="nx-link note-link" onclick={handleTrack}>Track my application</button>.
+            </div>
+            <img class="side-photo" src={approvedImage} alt="Happy customer with an approved account on his phone">
+        </aside>
+    </main>
+</template>

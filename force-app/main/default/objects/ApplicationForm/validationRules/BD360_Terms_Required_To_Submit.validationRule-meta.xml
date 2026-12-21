@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BD360_Terms_Required_To_Submit</fullName>
+    <active>true</active>
+    <description>Phase 5B: an application can only become Submitted when the terms were accepted and the accepted version and time are saved.</description>
+    <errorConditionFormula>AND(
+  OR(ISNEW(), ISCHANGED(Status__c)),
+  ISPICKVAL(Status__c, &quot;Submitted&quot;),
+  OR(
+    NOT(Terms_Accepted__c),
+    ISBLANK(Terms_Version__c),
+    ISBLANK(Terms_Accepted_On__c)
+  )
+)</errorConditionFormula>
+    <errorDisplayField>Terms_Accepted__c</errorDisplayField>
+    <errorMessage>The applicant must accept the Terms and Conditions before the application can be submitted.</errorMessage>
+</ValidationRule>

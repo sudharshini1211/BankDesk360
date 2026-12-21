@@ -1,0 +1,67 @@
+@import 'c/nxStyles';
+
+.hero { background: var(--nx-mist); position: relative; overflow: hidden; }
+.viewport { overflow: hidden; }
+.track { display: flex; will-change: transform; }
+.slide { flex: 0 0 100%; min-width: 0; }
+
+/* ≥ 1024px: text left, photo right (as in the design) */
+.slide__row { display: flex; align-items: stretch; }
+.slide__text {
+    flex: 1 1 460px; padding: 64px 48px 128px 0;
+    display: flex; flex-direction: column; gap: 22px; justify-content: center;
+}
+.slide__title { font-size: 54px; line-height: 1.08; color: var(--nx-navy); letter-spacing: -0.02em; font-weight: 700; }
+.slide__body { margin: 0; font-size: 18px; line-height: 1.6; color: var(--nx-slate-2); max-width: 480px; }
+.slide__buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+.slide__photo { flex: 1 1 520px; min-height: 540px; width: 100%; min-width: 0; display: block; object-fit: cover; }
+
+/* Controls sit over the bottom of the text column */
+.controls {
+    position: absolute; left: 0; right: 0; bottom: 64px;
+    display: flex; align-items: center; gap: 12px; pointer-events: none;
+}
+.arrow {
+    pointer-events: auto; width: 44px; height: 44px; border-radius: 50%;
+    border: 1px solid var(--nx-border-strong); background: var(--nx-white); color: var(--nx-navy);
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+    transition: transform var(--nx-fast) var(--nx-ease-out);
+}
+.arrow:hover { transform: translateY(-2px); }
+.arrow:active { transform: scale(0.94); }
+.dots { display: flex; gap: 8px; align-items: center; pointer-events: auto; }
+/* dot: 10px grey; active dot: 32px teal bar. The visible dot is small, the hit area is 44px tall. */
+.dot {
+    position: relative; width: 22px; height: 44px; border: 0; padding: 0; background: transparent; cursor: pointer;
+}
+.dot::before {
+    content: ''; position: absolute; left: 6px; top: 17px; width: 10px; height: 10px; border-radius: 999px;
+    background: var(--nx-border-strong);
+    transition: transform 300ms var(--nx-ease-out), background-color 300ms ease;
+    transform-origin: left center;
+}
+.dot_active { width: 44px; }
+.dot_active::before { width: 32px; background: var(--nx-teal); }
+
+/* 768–1023px: text on top, photo below (360px) */
+@media (max-width: 1023px) {
+    .slide__row { flex-direction: column; }
+    .slide__text { flex: none; padding: 48px 0 88px; }
+    .slide__title { font-size: 42px; }
+    .slide__photo { flex: none; min-height: 0; height: 360px; }
+    .controls { position: static; padding-top: 16px; padding-bottom: 72px; }
+}
+
+/* < 768px: photo 260px, smaller headline */
+@media (max-width: 767px) {
+    .slide__text { padding: 32px 0 24px; gap: 16px; }
+    .slide__title { font-size: 32px; }
+    .slide__body { font-size: 16px; }
+    .slide__buttons .nx-btn { flex: 1 1 100%; }
+    .slide__photo { height: 260px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .track { transition: none !important; }
+    .arrow:hover, .arrow:active { transform: none; }
+}

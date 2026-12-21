@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Deposit_Band__c</fullName>
+    <description>Only for Politician / Media Person (10 Dec, user decision). The opening deposit is the lower end of the band; 5 Cr+ sets PEP Flag = true.</description>
+    <externalId>false</externalId>
+    <label>Opening Deposit Band</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>1 Cr to 3 Cr</fullName>
+                <default>false</default>
+                <label>1 Cr to 3 Cr</label>
+            </value>
+            <value>
+                <fullName>3 Cr to 5 Cr</fullName>
+                <default>false</default>
+                <label>3 Cr to 5 Cr</label>
+            </value>
+            <value>
+                <fullName>5 Cr+</fullName>
+                <default>false</default>
+                <label>5 Cr+</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

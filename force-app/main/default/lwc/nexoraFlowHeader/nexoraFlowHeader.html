@@ -1,0 +1,34 @@
+<template>
+    <header class="nxf-banner nx-enter">
+        <div class="nxf-top">
+            <span class="nxf-icon" aria-hidden="true">
+                <lightning-icon icon-name={iconName} size="small" variant="inverse"></lightning-icon>
+            </span>
+            <div class="nxf-text">
+                <template lwc:if={eyebrow}><p class="nxf-eyebrow" data-id="eyebrow">{eyebrow}</p></template>
+                <h2 class="nxf-title" data-id="title">{heading}</h2>
+                <template lwc:if={subtitle}><p class="nxf-subtitle" data-id="subtitle">{subtitle}</p></template>
+            </div>
+            <template lwc:if={hasSteps}>
+                <span class="nxf-count" data-id="count">{stepText}</span>
+            </template>
+        </div>
+
+        <template lwc:if={hasSteps}>
+            <ol class="nxf-steps" aria-label="Progress">
+                <template for:each={stepList} for:item="step">
+                    <li key={step.key} class={step.css} aria-current={step.ariaCurrent} style={step.style} data-id="step">
+                        <span class="nxf-dot">
+                            <template lwc:if={step.isDone}>
+                                <svg viewBox="0 0 16 16" class="nxf-check" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg>
+                            </template>
+                            <template lwc:else>{step.number}</template>
+                        </span>
+                        <span class="nxf-name">{step.name}</span>
+                    </li>
+                </template>
+            </ol>
+            <div class="nxf-track" aria-hidden="true"><div class="nxf-fill" style={progressStyle}></div></div>
+        </template>
+    </header>
+</template>

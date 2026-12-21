@@ -1,0 +1,22 @@
+@import 'c/nxStyles';
+
+/* The negative margin pulls the cards 48px up over the hero */
+.products { position: relative; margin-top: -48px; z-index: 1; }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.card {
+    background: var(--nx-white); border: 1px solid var(--nx-border); border-radius: var(--nx-radius-card);
+    padding: 24px; box-shadow: var(--nx-shadow-card); display: flex; flex-direction: column; gap: 10px;
+    transition: transform var(--nx-fast) var(--nx-ease-out), box-shadow var(--nx-fast) var(--nx-ease-out);
+}
+/* anticipation: the card lifts 4px on hover, the shadow grows (one light source, shadow falls down) */
+.card:hover { transform: translateY(-4px); box-shadow: var(--nx-shadow-lift); }
+.icon {
+    width: 44px; height: 44px; border-radius: 12px; background: var(--nx-info-bg); color: var(--nx-teal-dark);
+    display: flex; align-items: center; justify-content: center;
+}
+h3 { font-size: 18px; }
+p { margin: 0; font-size: 14px; color: var(--nx-slate); line-height: 1.5; flex: 1; }
+
+@media (max-width: 1023px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 767px) { .products { margin-top: -32px; } .grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .card:hover { transform: none; } }

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Failed_Calls</fullName>
+    <columns>NAME</columns>
+    <columns>Service_Name__c</columns>
+    <columns>Application_Form__c</columns>
+    <columns>Status_Code__c</columns>
+    <columns>Error_Message__c</columns>
+    <columns>Called_At__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Success__c</field>
+        <operation>equals</operation>
+        <value>0</value>
+    </filters>
+    <label>Failed Calls</label>
+</ListView>

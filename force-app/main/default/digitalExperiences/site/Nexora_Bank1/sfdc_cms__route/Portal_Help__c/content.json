@@ -1,0 +1,12 @@
+{
+  "type": "sfdc_cms__route",
+  "title": "Net Banking Help",
+  "contentBody": {
+    "activeViewId": "Portal_Help",
+    "configurationTags": [],
+    "pageAccess": "RequiresLogin",
+    "routeType": "custom-portal-help",
+    "urlPrefix": "portal-help"
+  },
+  "urlName": "portal-help"
+}

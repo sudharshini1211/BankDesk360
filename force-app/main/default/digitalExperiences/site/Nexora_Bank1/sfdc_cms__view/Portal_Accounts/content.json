@@ -1,0 +1,70 @@
+{
+  "type": "sfdc_cms__view",
+  "title": "Accounts",
+  "contentBody": {
+    "component": {
+      "children": [
+        {
+          "children": [
+            {
+              "attributes": {},
+              "definition": "c:nxPortalHeader",
+              "id": "af9c5c7d-352c-40f6-a0df-4e9e36f5c5c7",
+              "type": "component"
+            },
+            {
+              "attributes": {
+                "page": "accounts"
+              },
+              "definition": "c:nxPortalHome",
+              "id": "feb19bdb-75ba-4e74-85eb-55c3bf15ecca",
+              "type": "component"
+            },
+            {
+              "attributes": {},
+              "definition": "c:bd360MakePayment",
+              "id": "ebbaa586-6a03-4b88-baa3-bf1cc7dfd318",
+              "type": "component"
+            },
+            {
+              "attributes": {},
+              "definition": "c:nexoraPayQr",
+              "id": "5b0c2a7e-9d41-4f3a-8e6b-2c7d1f0a9e31",
+              "type": "component"
+            }
+          ],
+          "id": "9106bf8d-803e-45d0-b6af-abaf48d19109",
+          "name": "content",
+          "title": "Content",
+          "type": "region"
+        },
+        {
+          "children": [
+            {
+              "attributes": {
+                "customHeadTags": "",
+                "description": "",
+                "pageTitle": "Accounts | Nexora Net Banking",
+                "recordId": "{!recordId}"
+              },
+              "definition": "community_builder:seoAssistant",
+              "id": "6e8d0bfe-1a0b-4267-adad-0d10cb0e9ff3",
+              "type": "component"
+            }
+          ],
+          "id": "d821c12c-64fb-49d3-95a5-4d19fad27b30",
+          "name": "sfdcHiddenRegion",
+          "title": "sfdcHiddenRegion",
+          "type": "region"
+        }
+      ],
+      "definition": "community_layout:sldsFlexibleLayout",
+      "id": "7ef82ec5-3564-41ed-a4cd-9937bc6364c9",
+      "type": "component"
+    },
+    "dataProviders": [],
+    "themeLayoutType": "NetBanking",
+    "viewType": "custom-portal-accounts"
+  },
+  "urlName": "portal-accounts"
+}

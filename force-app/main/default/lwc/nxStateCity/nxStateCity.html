@@ -1,0 +1,8 @@
+<template>
+    <div class="nsc">
+        <lightning-combobox class="nsc-field" name="state" label="State / union territory" placeholder="Choose your state"
+            options={stateOptions} value={state} onchange={handleState} required={required} data-id="state"></lightning-combobox>
+        <lightning-combobox class="nsc-field" name="city" label="City" placeholder={cityPlaceholder}
+            options={cityOptions} value={city} onchange={handleCity} required={required} disabled={noState} data-id="city"></lightning-combobox>
+    </div>
+</template>

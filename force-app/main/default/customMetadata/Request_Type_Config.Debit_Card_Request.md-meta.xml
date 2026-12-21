@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Debit Card Request</label>
+    <protected>false</protected>
+    <values>
+        <field>Record_Type__c</field>
+        <value xsi:type="xsd:string">BD360_Debit_Card_Request</value>
+    </values>
+    <values>
+        <field>Queue_Name__c</field>
+        <value xsi:type="xsd:string">BD360_Card_Services</value>
+    </values>
+    <values>
+        <field>Entitlement_Name__c</field>
+        <value xsi:type="xsd:string">BD360 Debit Card Request</value>
+    </values>
+    <values>
+        <field>Needs_OTP__c</field>
+        <value xsi:type="xsd:boolean">false</value>
+    </values>
+    <values>
+        <field>Portal_Label__c</field>
+        <value xsi:type="xsd:string">Request a debit card</value>
+    </values>
+    <values>
+        <field>Portal_Description__c</field>
+        <value xsi:type="xsd:string">Ask for a debit card on your account.</value>
+    </values>
+    <values>
+        <field>Sort_Order__c</field>
+        <value xsi:type="xsd:double">5</value>
+    </values>
+    <values>
+        <field>Resolution_Steps__c</field>
+        <value xsi:type="xsd:string">Automatic: if the customer has an active account and no active card, the request was approved and the card issued at once - the case is already closed.
+Otherwise check why the customer needs another card (the current card may be damaged or about to expire).
+Check the account chosen for the card is Active.
+Press "Approve and issue the card": the card is created with a masked number and a 5-year expiry, the case closes, and the customer gets an email with the last 4 digits.
+To refuse, set Approval Status = Rejected with the reason in the notes and close the case.</value>
+    </values>
+</CustomMetadata>

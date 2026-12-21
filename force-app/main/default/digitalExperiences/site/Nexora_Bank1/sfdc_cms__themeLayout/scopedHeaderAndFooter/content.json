@@ -1,0 +1,47 @@
+{
+  "type": "sfdc_cms__themeLayout",
+  "title": "Scoped Header and Footer",
+  "contentBody": {
+    "component": {
+      "attributes": {
+        "hideThemeFooter": false,
+        "showThemeFooterAtBottom": true,
+        "stickyThemeHeader": false
+      },
+      "children": [
+        {
+          "id": "314376be-9b19-47b8-80ad-2a4954c9b415",
+          "name": "header",
+          "title": "Theme Header",
+          "type": "region"
+        },
+        {
+          "children": [
+            {
+              "attributes": {
+                "clientVersion": "WebV1",
+                "deploymentName": "BD360_Portal_Chat",
+                "hideChatButtonOnLoad": "Default",
+                "isExpSiteAuthMode": false,
+                "mobileDeploymentName": "",
+                "scrtUrl": "https://nexorabank.my.salesforce-scrt.com",
+                "siteEndpoint": "https://your-site.my.site.com/ESWBD360PortalC1796206265988"
+              },
+              "definition": "experience_messaging:embeddedMessaging",
+              "id": "b11328ef-ad78-481f-afee-4cfba54a5a6a",
+              "type": "component"
+            }
+          ],
+          "id": "3f433467-b0f7-4225-8465-0a5f8fbea455",
+          "name": "footer",
+          "title": "Theme Footer",
+          "type": "region"
+        }
+      ],
+      "definition": "community_byo:scopedHeaderAndFooter",
+      "id": "06c458d9-acc8-4201-ab0d-11626212fda3",
+      "type": "component"
+    }
+  },
+  "urlName": "scoped-header-and-footer"
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Nexora_Pay_Id__c</fullName>
+    <caseSensitive>false</caseSensitive>
+    <description>Nexora Pay (plan story PAY-QR, 11 Dec): random public payment id of this account, e.g. NXPAY-7F3K9Q2M. The account's QR code holds only this id (nexorapay://pay?id=...), never the account number. Set by NexoraPayService.</description>
+    <externalId>true</externalId>
+    <inlineHelpText>Public Nexora Pay id shown in the account's QR code. Other Nexora customers use it to send money to this account.</inlineHelpText>
+    <label>Nexora Pay ID</label>
+    <length>14</length>
+    <required>false</required>
+    <type>Text</type>
+    <unique>true</unique>
+</CustomField>

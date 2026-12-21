@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>BD360 Flow Result</masterLabel>
+    <description>Nexora Bank outcome card (success / warning / error / info / neutral) with reference chip, detail rows and next steps. Display only.</description>
+    <targets>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+            <property name="variant" type="String" label="Variant (success, warning, error, info, neutral)" role="inputOnly"/>
+            <property name="heading" type="String" label="Title" role="inputOnly"/>
+            <property name="message" type="String" label="Message" role="inputOnly"/>
+            <property name="reference" type="String" label="Reference" role="inputOnly"/>
+            <property name="referenceLabel" type="String" label="Reference label" role="inputOnly"/>
+            <property name="nextSteps" type="String" label="What happens next" role="inputOnly"/>
+            <property name="label1" type="String" label="Row 1 label" role="inputOnly"/>
+            <property name="value1" type="String" label="Row 1 value" role="inputOnly"/>
+            <property name="label2" type="String" label="Row 2 label" role="inputOnly"/>
+            <property name="value2" type="String" label="Row 2 value" role="inputOnly"/>
+            <property name="label3" type="String" label="Row 3 label" role="inputOnly"/>
+            <property name="value3" type="String" label="Row 3 value" role="inputOnly"/>
+            <property name="label4" type="String" label="Row 4 label" role="inputOnly"/>
+            <property name="value4" type="String" label="Row 4 value" role="inputOnly"/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

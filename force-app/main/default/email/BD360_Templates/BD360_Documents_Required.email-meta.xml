@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>T02 Applicant: officer requested documents (BBB-31). Related to ApplicationForm; the officer note is Decision_Comment__c.</description>
+    <encodingKey>UTF-8</encodingKey>
+    <name>BD360 Documents Required</name>
+    <style>none</style>
+    <subject>Action needed: more documents for your application</subject>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

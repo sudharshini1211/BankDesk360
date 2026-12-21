@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Issue #71 (user decision 8 Dec 2026): the website submit event is handled as an internal user, not the site guest,
+     so the KYC / risk / approval / email steps that follow can read the application. User = the site's default
+     record owner "Nexora Bank", who has the TruID credential through BD360_Admin. -->
+<PlatformEventSubscriberConfig xmlns="http://soap.sforce.com/2006/04/metadata">
+    <batchSize>50</batchSize>
+    <masterLabel>BD360 Portal Submission Config</masterLabel>
+    <platformEventConsumer>BD360PortalSubmissionTrigger</platformEventConsumer>
+    <user>admin@nexorabank.example.bd360</user>
+</PlatformEventSubscriberConfig>

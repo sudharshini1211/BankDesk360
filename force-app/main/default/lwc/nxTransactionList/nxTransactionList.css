@@ -1,0 +1,63 @@
+@import 'c/nxStyles';
+
+.feed { display: flex; flex-direction: column; gap: 16px; }
+.title { font-size: 20px; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill {
+    min-height: var(--nx-tap);
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1px solid var(--nx-border);
+    background: var(--nx-white);
+    color: var(--nx-ink);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform var(--nx-fast) var(--nx-ease-out);
+}
+.pill:active { transform: scale(0.97); }
+.pill_on { background: var(--nx-navy); border-color: var(--nx-navy); color: var(--nx-white); }
+.pill:focus-visible, .date-field input:focus-visible { outline: 2px solid var(--nx-teal-dark); outline-offset: 2px; }
+.dates { display: flex; flex-wrap: wrap; gap: 16px; }
+.date-field { display: flex; flex-direction: column; gap: 4px; font-weight: 600; font-size: 14px; }
+.date-field input {
+    min-height: var(--nx-tap);
+    padding: 0 12px;
+    border: 1px solid var(--nx-border);
+    border-radius: 8px;
+    font: inherit;
+}
+.list { list-style: none; margin: 0; padding: 0; }
+.row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 56px;
+    padding: 8px 0;
+    border-top: 1px solid var(--nx-border);
+    animation: enter 250ms ease-out both;
+}
+.row:first-child { border-top: 0; }
+.main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.desc { font-weight: 600; color: var(--nx-ink); overflow-wrap: anywhere; }
+.badge { margin-left: 8px; }
+.meta { font-size: 13px; color: var(--nx-slate); }
+.amount { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--nx-ink); }
+.amount_credit { color: var(--nx-success); }
+.skeleton {
+    height: 48px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    background: var(--nx-mist);
+    animation: pulse 1.2s ease-in-out infinite;
+}
+.empty { margin: 0; color: var(--nx-slate); }
+.error { margin: 0; color: var(--nx-danger); }
+
+@keyframes enter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+@media (prefers-reduced-motion: reduce) {
+    .row { animation: none; }
+    .skeleton { animation: none; }
+    .pill { transition: none; }
+}

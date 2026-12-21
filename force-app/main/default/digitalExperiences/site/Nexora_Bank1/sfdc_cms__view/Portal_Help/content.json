@@ -1,0 +1,56 @@
+{
+  "type": "sfdc_cms__view",
+  "title": "Net Banking Help",
+  "contentBody": {
+    "component": {
+      "children": [
+        {
+          "children": [
+            {
+              "attributes": {},
+              "definition": "c:nxPortalHeader",
+              "id": "d2710385-0b26-49e9-a364-10a026e746d0",
+              "type": "component"
+            },
+            {
+              "attributes": {},
+              "definition": "c:nxHelpCenter",
+              "id": "21d61f37-236b-4601-9616-232191741757",
+              "type": "component"
+            }
+          ],
+          "id": "e4d960ee-b297-4e90-a317-ca9a276a1cb8",
+          "name": "content",
+          "title": "Content",
+          "type": "region"
+        },
+        {
+          "children": [
+            {
+              "attributes": {
+                "customHeadTags": "",
+                "description": "",
+                "pageTitle": "Help | Nexora Net Banking",
+                "recordId": "{!recordId}"
+              },
+              "definition": "community_builder:seoAssistant",
+              "id": "72cb5327-5916-4e48-a0bf-12a116ca803a",
+              "type": "component"
+            }
+          ],
+          "id": "6ba8947b-d561-4ba7-88b1-77af66f78ede",
+          "name": "sfdcHiddenRegion",
+          "title": "sfdcHiddenRegion",
+          "type": "region"
+        }
+      ],
+      "definition": "community_layout:sldsFlexibleLayout",
+      "id": "c6a53e74-2109-4b31-b06c-7d3380ef470b",
+      "type": "component"
+    },
+    "dataProviders": [],
+    "themeLayoutType": "NetBanking",
+    "viewType": "custom-portal-help"
+  },
+  "urlName": "portal-help"
+}

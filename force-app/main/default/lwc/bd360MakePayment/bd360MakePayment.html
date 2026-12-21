@@ -1,0 +1,131 @@
+<template>
+    <!-- nx-wrap = same width and side gutter as the other Net Banking sections -->
+    <section class="nx-wrap layout" aria-labelledby="nx-pay-title">
+        <div class={cardClass} onanimationend={handleShakeEnd} data-id="card">
+            <header class="head">
+                <span class="eyebrow">PAY A BILL OR A PERSON</span>
+                <h2 id="nx-pay-title" class="title">Make a payment</h2>
+
+                <!-- Step pills: Details -> Review -> Done -->
+                <ol class="steps" aria-label="Payment steps">
+                    <template for:each={steps} for:item="step">
+                        <li key={step.key} class={step.className} aria-current={step.current}>
+                            <span class="step-dot" aria-hidden="true">{step.number}</span>{step.label}
+                        </li>
+                    </template>
+                </ol>
+            </header>
+
+            <!-- Accounts could not be loaded -->
+            <template lwc:if={loadError}>
+                <p class="alert" role="alert" data-id="load-error">{loadError}</p>
+            </template>
+
+            <!-- Step 1: enter details -->
+            <template lwc:if={isFormStep}>
+                <div class="form">
+                    <fieldset class="group">
+                        <legend class="label">Pay from</legend>
+                        <template lwc:if={isLoading}>
+                            <div class="skeleton" aria-hidden="true"></div>
+                            <span class="nx-sr-only">Loading your accounts</span>
+                        </template>
+                        <div class="tiles" role="radiogroup" aria-label="Pay from">
+                            <template for:each={accountTiles} for:item="tile">
+                                <button key={tile.financialAccountId} type="button" class={tile.className}
+                                    role="radio" aria-checked={tile.checked} data-id="account"
+                                    data-account={tile.financialAccountId} onclick={handleAccountPick}>
+                                    <span class="tile-name">{tile.name}</span>
+                                    <span class="tile-label">Available balance</span>
+                                    <span class="tile-balance">{tile.balanceText}</span>
+                                </button>
+                            </template>
+                        </div>
+                    </fieldset>
+
+                    <lightning-input label="Pay to (biller or name)" value={payee} placeholder="e.g. BESCOM"
+                        onchange={handlePayeeChange} max-length="80" required
+                        message-when-value-missing="Enter who you are paying."></lightning-input>
+
+                    <lightning-input type="number" label="Amount (INR)" value={amount}
+                        formatter="currency" step="0.01" min="1" max={maxAmount}
+                        onchange={handleAmountChange} required
+                        message-when-value-missing="Enter the amount."
+                        field-level-help="Up to ₹1,00,000 in one payment."></lightning-input>
+
+                    <lightning-input label="Note (optional)" value={note} placeholder="e.g. December bill"
+                        onchange={handleNoteChange} max-length="100"></lightning-input>
+
+                    <template lwc:if={formError}>
+                        <p class="alert" role="alert" data-id="form-error">{formError}</p>
+                    </template>
+
+                    <button type="button" class="nx-btn nx-btn_primary nx-btn_large action"
+                        data-id="review" onclick={handleReview}>Review payment</button>
+                </div>
+            </template>
+
+            <!-- Step 2: confirm -->
+            <template lwc:if={isConfirmStep}>
+                <div class="review">
+                    <p class="review-intro">Please check the details before you pay.</p>
+                    <div class="summary" data-id="summary">
+                        <div class="amount-big">{amountText}</div>
+                        <dl class="rows">
+                            <div class="row"><dt>From</dt><dd>{selectedAccountName}</dd></div>
+                            <div class="row"><dt>To</dt><dd>{payee}</dd></div>
+                            <template lwc:if={note}>
+                                <div class="row"><dt>Note</dt><dd>{note}</dd></div>
+                            </template>
+                            <div class="row"><dt>Balance after</dt><dd>{balanceAfterText}</dd></div>
+                        </dl>
+                    </div>
+
+                    <template lwc:if={formError}>
+                        <p class="alert" role="alert" data-id="form-error">{formError}</p>
+                    </template>
+
+                    <div class="buttons">
+                        <button type="button" class="nx-btn nx-btn_outline nx-btn_large" data-id="back"
+                            onclick={handleBack} disabled={isPaying}>Back</button>
+                        <button type="button" class="nx-btn nx-btn_primary nx-btn_large pay" data-id="pay"
+                            onclick={handlePay} disabled={isPaying} aria-busy={isPayingText}>
+                            <template lwc:if={isPaying}><span class="spinner" aria-hidden="true"></span></template>
+                            {payButtonLabel}
+                        </button>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Step 3: done -->
+            <template lwc:if={isDoneStep}>
+                <div class="done" role="status" data-id="done">
+                    <svg class="tick" viewBox="0 0 52 52" aria-hidden="true">
+                        <circle class="tick-circle" cx="26" cy="26" r="24"></circle>
+                        <path class="tick-path" d="M15 27 l7 7 l15 -16"></path>
+                    </svg>
+                    <h3 class="done-title">Payment successful</h3>
+                    <p class="done-text">{result.message}</p>
+                    <dl class="rows rows_done">
+                        <div class="row"><dt>New balance</dt><dd>{newBalanceText}</dd></div>
+                        <div class="row"><dt>Reference</dt><dd class="ref">{result.transactionId}</dd></div>
+                    </dl>
+                    <button type="button" class="nx-btn nx-btn_outline nx-btn_large" data-id="again"
+                        onclick={handleReset}>Make another payment</button>
+                </div>
+            </template>
+        </div>
+
+        <aside class="side" aria-label="Payment safety tips">
+            <div class="tip">
+                <h3>Pay safely</h3>
+                <ul>
+                    <li>Check the payee name before you pay.</li>
+                    <li>A payment cannot be cancelled once it is made.</li>
+                    <li>Up to ₹1,00,000 in one payment.</li>
+                </ul>
+            </div>
+            <div class="note">Nexora Bank will never ask for your password or OTP by phone, email or chat.</div>
+        </aside>
+    </section>
+</template>

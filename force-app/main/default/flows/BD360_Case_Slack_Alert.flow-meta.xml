@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Send_Slack_Alert</name>
+        <label>Send Slack Alert</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>SlackAlertService</actionName>
+        <actionType>apex</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>alertType</name>
+            <value>
+                <elementReference>alertType</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>caseId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>previousStatus</name>
+            <value>
+                <elementReference>previousStatus</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>SlackAlertService</nameSegment>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
+    <apiVersion>62.0</apiVersion>
+    <description>Plan story SL: Slack alerts for bank staff. A new request goes to the channel of its level, every change of Escalation Level (L2 SLA warning, L3 SLA breach) goes to that level's channel, and (A106, 14 Dec) every Status change incl. Closed goes to the channel of the case's current level. A change to Escalated is skipped because the escalation alert already covers it. The Slack call itself runs in a background job queued by SlackAlertService (no callout before the save commits). SlackAlertService skips non-BD360 cases and does nothing while Slack Setting is off.</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>New (no prior record), Escalation (level changed) or Status (status changed).</description>
+        <name>alertType</name>
+        <dataType>String</dataType>
+        <expression>IF(ISBLANK({!$Record__Prior.Id}), &quot;New&quot;, IF(TEXT({!$Record__Prior.Escalation_Level__c}) &lt;&gt; TEXT({!$Record.Escalation_Level__c}), &quot;Escalation&quot;, &quot;Status&quot;))</expression>
+    </formulas>
+    <formulas>
+        <description>Status before this save (empty for a new case).</description>
+        <name>previousStatus</name>
+        <dataType>String</dataType>
+        <expression>TEXT({!$Record__Prior.Status})</expression>
+    </formulas>
+    <interviewLabel>BD360 Case Slack Alert {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>BD360 Case Slack Alert</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Send_Slack_Alert</targetReference>
+        </connector>
+        <doesRequireRecordChangedToMeetCriteria>false</doesRequireRecordChangedToMeetCriteria>
+        <filterFormula>ISNEW() || ISCHANGED({!$Record.Escalation_Level__c}) || (ISCHANGED({!$Record.Status}) &amp;&amp; TEXT({!$Record.Status}) &lt;&gt; &quot;Escalated&quot;)</filterFormula>
+        <object>Case</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

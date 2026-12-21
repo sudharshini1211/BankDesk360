@@ -1,0 +1,12 @@
+{
+  "type": "sfdc_cms__route",
+  "title": "Portal Home",
+  "contentBody": {
+    "activeViewId": "Portal_Home",
+    "configurationTags": [],
+    "pageAccess": "RequiresLogin",
+    "routeType": "custom-portal-home",
+    "urlPrefix": "portal-home"
+  },
+  "urlName": "portal-home"
+}

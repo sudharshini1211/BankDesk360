@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>BD360 TruID KYC Result</masterLabel>
+    <description>KYC via TruID OCR: shows the PAN / Aadhaar OCR result (status badges, name, masked numbers, retries, error).</description>
+    <targets>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+            <property name="applicationName" type="String" label="Application Number" role="inputOnly"/>
+            <property name="panStatus" type="String" label="PAN OCR Status" role="inputOnly"/>
+            <property name="aadhaarStatus" type="String" label="Aadhaar OCR Status" role="inputOnly"/>
+            <property name="ocrName" type="String" label="OCR Name" role="inputOnly"/>
+            <property name="maskedPan" type="String" label="Masked PAN" role="inputOnly"/>
+            <property name="aadhaarLast4" type="String" label="Aadhaar Last 4" role="inputOnly"/>
+            <property name="nameMatch" type="Boolean" label="Name Match" role="inputOnly"/>
+            <property name="retryCount" type="Integer" label="Retry Count" role="inputOnly"/>
+            <property name="maxRetries" type="Integer" label="Max Retries" role="inputOnly"/>
+            <property name="errorMessage" type="String" label="Error Message" role="inputOnly"/>
+            <property name="checkedOn" type="DateTime" label="Checked On" role="inputOnly"/>
+            <property name="retryScheduled" type="Boolean" label="Retry Scheduled" role="inputOnly"/>
+            <property name="kycMethod" type="String" label="KYC Method" role="inputOnly"/>
+            <property name="dobMatch" type="Boolean" label="DOB Match (DigiLocker)" role="inputOnly"/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Nexora Site Footer</masterLabel>
+    <description>Navy footer with 4 columns and the fictional-bank disclaimer.</description>
+    <targets>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightningCommunity__Default">
+            <property name="helpline" type="String" label="Helpline number" default="1800-000-0000"/>
+            <property name="supportEmail" type="String" label="Support email" default="support@nexorabank.example"/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

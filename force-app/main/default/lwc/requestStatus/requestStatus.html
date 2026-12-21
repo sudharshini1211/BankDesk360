@@ -1,0 +1,36 @@
+<template>
+    <section class="nx-card status" aria-labelledby="status-title">
+        <div class="head">
+            <h2 id="status-title" class="title">My requests</h2>
+            <button type="button" class="refresh" aria-label="Refresh my requests" onclick={handleRefresh}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"></path></svg>
+            </button>
+        </div>
+        <template lwc:if={errorMessage}>
+            <p class="error" role="alert">{errorMessage}</p>
+        </template>
+        <template lwc:if={hasRows}>
+            <div class="scroll">
+                <table>
+                    <thead>
+                        <tr><th scope="col">REQUEST NO.</th><th scope="col">TYPE</th><th scope="col">RAISED ON</th><th scope="col">STATUS</th><th scope="col">DUE BY</th></tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={rows} for:item="row">
+                            <tr key={row.id}>
+                                <td class="number">{row.caseNumber}</td>
+                                <td>{row.requestType}</td>
+                                <td>{row.raisedOn}</td>
+                                <td><span class={row.statusClass}>{row.status}</span></td>
+                                <td>{row.dueOn}</td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+        </template>
+        <template lwc:else>
+            <p class="empty">You have no requests yet.</p>
+        </template>
+    </section>
+</template>

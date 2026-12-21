@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Recalculate_Balance_And_Level</name>
+        <label>Recalculate Balance And Level</label>
+        <locationX>176</locationX>
+        <locationY>323</locationY>
+        <actionName>CustomerLevelService</actionName>
+        <actionType>apex</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>financialAccountId</name>
+            <value>
+                <elementReference>$Record.FinancialAccountId</elementReference>
+            </value>
+        </inputParameters>
+    </actionCalls>
+    <apiVersion>62.0</apiVersion>
+    <description>10 Dec (user decision): every time a transaction is created or changed, refresh the account balance (FinancialAccount.Current_Balance__c) and the customer level (Account.Risk_Rating__c: Personal / Priority / Premium from the total balance). The portal licence is not changed.</description>
+    <environments>Default</environments>
+    <interviewLabel>BD360 Transaction Balance {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>BD360 Transaction Balance</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Recalculate_Balance_And_Level</targetReference>
+        </connector>
+        <object>FinancialAccountTransaction</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

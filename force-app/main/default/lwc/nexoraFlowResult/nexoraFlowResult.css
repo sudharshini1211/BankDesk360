@@ -1,0 +1,64 @@
+/* nexoraFlowResult - outcome card. Tokens come from c/nexoraTheme. */
+@import 'c/nexoraTheme';
+
+:host { display: block; font-family: inherit; }
+
+.nxr-card {
+    --tone: var(--nx-info);
+    --tone-bg: var(--nx-info-bg);
+    max-width: 640px;
+    margin: 0 auto;
+    padding: var(--nx-space-4) var(--nx-space-3) var(--nx-space-3);
+    text-align: center;
+    background: var(--nx-white);
+    border: 1px solid var(--nx-border);
+    border-top: 4px solid var(--tone);
+    border-radius: var(--nx-radius);
+    box-shadow: var(--nx-shadow);
+}
+.nxr-card_success { --tone: var(--nx-success); --tone-bg: var(--nx-success-bg); }
+.nxr-card_warning { --tone: var(--nx-warning); --tone-bg: var(--nx-warning-bg); }
+.nxr-card_error   { --tone: var(--nx-danger);  --tone-bg: var(--nx-danger-bg); }
+.nxr-card_info    { --tone: var(--nx-info);    --tone-bg: var(--nx-info-bg); }
+.nxr-card_neutral { --tone: var(--nx-neutral); --tone-bg: var(--nx-neutral-bg); }
+
+/* Icon: circle + mark draw along their path (nx-tick from the theme) */
+.nxr-icon {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 80px; height: 80px; margin-bottom: var(--nx-space-2);
+    border-radius: 50%;
+    background: var(--tone-bg);
+    animation: nxr-pop var(--nx-dur-panel) var(--nx-ease-settle) both;
+}
+.nxr-svg { width: 56px; height: 56px; fill: none; stroke: var(--tone); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes nxr-pop { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: scale(1); } }
+
+.nxr-title { margin: 0 0 var(--nx-space-1); font-size: 1.35rem; font-weight: 700; color: var(--nx-navy); }
+.nxr-message { margin: 0 auto; max-width: 60ch; white-space: pre-line; font-size: 0.95rem; line-height: 1.5; color: var(--nx-ink); }
+
+.nxr-ref {
+    display: inline-flex; align-items: center; gap: var(--nx-space-1);
+    margin: var(--nx-space-2) 0 0; padding: 6px 6px 6px 14px;
+    border-radius: var(--nx-radius-pill);
+    background: var(--nx-cloud); border: 1px solid var(--nx-border);
+}
+.nxr-ref-label { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--nx-slate); }
+.nxr-ref-value { padding: 4px 12px; border-radius: var(--nx-radius-pill); background: var(--nx-navy); color: #ffffff; font-weight: 700; letter-spacing: 0.04em; }
+
+.nxr-rows { margin: var(--nx-space-3) 0 0; padding: 0; text-align: left; border-top: 1px solid var(--nx-border); }
+.nxr-row { display: flex; justify-content: space-between; gap: var(--nx-space-2); padding: 12px 4px; border-bottom: 1px solid var(--nx-border); }
+.nxr-row dt { color: var(--nx-slate); font-size: 0.85rem; }
+.nxr-row dd { margin: 0; color: var(--nx-ink); font-weight: 600; text-align: right; overflow-wrap: anywhere; }
+
+.nxr-next { margin-top: var(--nx-space-3); padding: var(--nx-space-2); text-align: left; border-radius: var(--nx-radius-input); background: var(--tone-bg); border-left: 4px solid var(--tone); }
+.nxr-next-title { margin: 0 0 4px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--tone); }
+.nxr-next-text { margin: 0; font-size: 0.9rem; line-height: 1.5; color: var(--nx-ink); white-space: pre-line; }
+
+@media (max-width: 600px) {
+    .nxr-card { padding: var(--nx-space-3) var(--nx-space-2) var(--nx-space-2); }
+    .nxr-row { flex-direction: column; gap: 2px; }
+    .nxr-row dd { text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .nxr-icon { animation: nx-fade 150ms ease-out both; }
+}

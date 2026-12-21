@@ -1,0 +1,12 @@
+{
+  "type": "sfdc_cms__route",
+  "title": "Open an Account",
+  "contentBody": {
+    "activeViewId": "Open_an_Account",
+    "configurationTags": [],
+    "pageAccess": "Public",
+    "routeType": "custom-open-an-account",
+    "urlPrefix": "open-an-account"
+  },
+  "urlName": "open-an-account"
+}

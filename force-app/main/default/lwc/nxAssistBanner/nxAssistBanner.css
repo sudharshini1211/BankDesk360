@@ -1,0 +1,9 @@
+@import 'c/nxStyles';
+
+.help { display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch; }
+.photo { flex: 1 1 360px; min-height: 200px; border-radius: 18px; display: block; width: 100%; min-width: 0; object-fit: cover; }
+.body { flex: 1 1 480px; display: flex; flex-direction: column; gap: 12px; justify-content: center; }
+.title { margin: 0; font-size: 22px; }
+.text { margin: 0; color: var(--nx-slate); font-size: 15px; line-height: 1.6; }
+.start { align-self: flex-start; border-radius: 999px; }
+.note { margin: 0; font-size: 13px; color: var(--nx-info); }

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Nexora Bank mobile / React app (plan story PAY-1012). Customers log in with their portal
+     username and password (OAuth 2.0 Authorization Code + PKCE on the Experience site) and call
+     /services/apexrest/bd360/payments as themselves. -->
+<ExternalClientApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <contactEmail>digital-banking@nexorabank.example</contactEmail>
+    <description>Nexora Bank mobile app (demo): customer login with PKCE and the payments REST API.</description>
+    <distributionState>Local</distributionState>
+    <isProtected>false</isProtected>
+    <label>BD360 Mobile App</label>
+</ExternalClientApplication>

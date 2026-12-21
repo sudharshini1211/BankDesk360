@@ -1,0 +1,158 @@
+<template>
+    <article class="nx3">
+        <!-- Profile header -->
+        <header class="nx3-head">
+            <template lwc:if={hasCustomer}>
+                <span class="nx3-avatar" aria-hidden="true">{initials}</span>
+                <div class="nx3-who">
+                    <p class="nx3-eyebrow">Customer 360</p>
+                    <h2 class="nx3-name" data-id="name">{name}</h2>
+                    <p class="nx3-contact">
+                        <template lwc:if={email}><span><lightning-icon icon-name="utility:email" size="xx-small" variant="inverse"></lightning-icon>{email}</span></template>
+                        <template lwc:if={phone}><span><lightning-icon icon-name="utility:call" size="xx-small" variant="inverse"></lightning-icon>{phone}</span></template>
+                        <template lwc:if={city}><span><lightning-icon icon-name="utility:location" size="xx-small" variant="inverse"></lightning-icon>{city}</span></template>
+                    </p>
+                </div>
+                <div class="nx3-chips">
+                    <template lwc:if={riskRating}><span class={riskClass} data-id="risk">Risk: {riskRating}</span></template>
+                    <template lwc:if={enhancedChecks}><span class="nx3-pill nx3-pill_wait" data-id="enhanced">Enhanced checks</span></template>
+                    <template lwc:if={whatsApp}><span class="nx3-pill nx3-pill_info" data-id="whatsapp">WhatsApp opted in</span></template>
+                    <template lwc:if={customerSince}>
+                        <span class="nx3-since" data-id="since">Customer since
+                            <lightning-formatted-date-time value={customerSince} year="numeric" month="short" day="2-digit"></lightning-formatted-date-time>
+                        </span>
+                    </template>
+                </div>
+            </template>
+            <template lwc:elseif={customerError}>
+                <p class="nx3-error-head" data-id="error">{customerError}</p>
+            </template>
+            <template lwc:else>
+                <div class="nx-skeleton nx3-skel-head" aria-busy="true" aria-label="Loading"></div>
+            </template>
+        </header>
+
+        <div class="nx3-body">
+            <!-- Totals -->
+            <div class="nx3-tiles">
+                <div class="nx3-tile nx3-tile_navy" style="--i:0">
+                    <p class="nx3-label">Total balance</p>
+                    <template lwc:if={summaryLoading}><div class="nx-skeleton nx3-skel-line"></div></template>
+                    <template lwc:else><p class="nx3-value" data-id="total">{totalBalance}</p></template>
+                </div>
+                <div class="nx3-tile" style="--i:1">
+                    <p class="nx3-label">Accounts</p>
+                    <p class="nx3-value" data-id="account-count">{accountCount}</p>
+                </div>
+                <div class="nx3-tile" style="--i:2">
+                    <p class="nx3-label">Active cards</p>
+                    <p class="nx3-value" data-id="card-count">{activeCardCount}</p>
+                </div>
+                <div class={requestsTileClass} style="--i:3">
+                    <p class="nx3-label">Open requests</p>
+                    <p class="nx3-value" data-id="open-count">{openCaseCount}</p>
+                    <template lwc:if={escalatedCount}><p class="nx3-tile-sub" data-id="escalated">{escalatedCount} escalated</p></template>
+                </div>
+            </div>
+
+            <div class="nx3-grid">
+                <!-- Accounts -->
+                <section class="nx3-box">
+                    <h3 class="nx3-sub"><lightning-icon icon-name="utility:moneybag" size="xx-small"></lightning-icon>Accounts</h3>
+                    <template lwc:if={hasAccounts}>
+                        <ul class="nx3-list">
+                            <template for:each={accounts} for:item="acc">
+                                <li key={acc.key} class="nx3-row nx3-row_link" style={acc.style} data-id="account"
+                                    data-record-id={acc.id} onclick={openRecord} onkeydown={handleRowKey} tabindex="0" role="link">
+                                    <div class="nx3-row-main">
+                                        <p class="nx3-row-title">{acc.type}</p>
+                                        <p class="nx3-row-sub">{acc.masked}</p>
+                                    </div>
+                                    <span class={acc.balanceClass}>{acc.balance}</span>
+                                </li>
+                            </template>
+                        </ul>
+                    </template>
+                    <template lwc:else><p class="nx3-empty" data-id="no-accounts">No financial accounts yet.</p></template>
+                </section>
+
+                <!-- Cards -->
+                <section class="nx3-box">
+                    <h3 class="nx3-sub"><lightning-icon icon-name="utility:payment_gateway" size="xx-small"></lightning-icon>Debit cards</h3>
+                    <template lwc:if={hasCards}>
+                        <template for:each={cards} for:item="card">
+                            <div key={card.key} class={card.cardClass} style={card.style} data-id="card">
+                                <div class="nx3-card-top">
+                                    <span class="nx3-card-brand">Nexora</span>
+                                    <span class={card.pillClass}>{card.status}</span>
+                                </div>
+                                <p class="nx3-card-number">{card.masked}</p>
+                                <template lwc:if={card.expiry}>
+                                    <p class="nx3-card-exp">Valid thru
+                                        <lightning-formatted-date-time value={card.expiry} year="2-digit" month="2-digit"></lightning-formatted-date-time>
+                                    </p>
+                                </template>
+                            </div>
+                        </template>
+                    </template>
+                    <template lwc:else><p class="nx3-empty" data-id="no-cards">No cards issued.</p></template>
+                </section>
+
+                <!-- Transactions -->
+                <section class="nx3-box">
+                    <h3 class="nx3-sub"><lightning-icon icon-name="utility:list" size="xx-small"></lightning-icon>Latest transactions</h3>
+                    <template lwc:if={hasTransactions}>
+                        <ul class="nx3-list">
+                            <template for:each={transactionRows} for:item="tx">
+                                <li key={tx.key} class="nx3-row" style={tx.style} data-id="transaction">
+                                    <div class="nx3-row-main">
+                                        <p class="nx3-row-title">{tx.description}
+                                            <template lwc:if={tx.isFee}><span class="nx3-pill nx3-pill_wait nx3-pill_small">Fee</span></template>
+                                        </p>
+                                        <p class="nx3-row-sub">
+                                            <lightning-formatted-date-time value={tx.date} day="2-digit" month="short" year="numeric"></lightning-formatted-date-time>
+                                            <template lwc:if={tx.account}> · {tx.account}</template>
+                                        </p>
+                                    </div>
+                                    <span class={tx.amountClass}>{tx.amount}</span>
+                                </li>
+                            </template>
+                        </ul>
+                    </template>
+                    <template lwc:else><p class="nx3-empty" data-id="no-transactions">No transactions yet.</p></template>
+                </section>
+
+                <!-- Open requests -->
+                <section class="nx3-box">
+                    <h3 class="nx3-sub"><lightning-icon icon-name="utility:case" size="xx-small"></lightning-icon>Open service requests</h3>
+                    <template lwc:if={hasOpenCases}>
+                        <ul class="nx3-list">
+                            <template for:each={openCases} for:item="c">
+                                <li key={c.key} class="nx3-row nx3-row_link" style={c.style} data-id="case"
+                                    data-record-id={c.id} onclick={openRecord} onkeydown={handleRowKey} tabindex="0" role="link">
+                                    <div class="nx3-row-main">
+                                        <p class="nx3-row-title">{c.type}</p>
+                                        <p class="nx3-row-sub">{c.number} · {c.subject}</p>
+                                    </div>
+                                    <span class={c.pillClass}>{c.status}</span>
+                                </li>
+                            </template>
+                        </ul>
+                    </template>
+                    <template lwc:else><p class="nx3-empty" data-id="no-cases">No open requests.</p></template>
+                </section>
+            </div>
+
+            <!-- Onboarding and risk reason -->
+            <template lwc:if={hasCustomer}>
+                <template lwc:if={sourceAppName}>
+                    <p class="nx3-foot" data-id="source">
+                        Opened from application
+                        <a href="#" data-record-id={sourceAppId} onclick={openRecord}>{sourceAppName}</a>
+                        <template lwc:if={riskReason}> · {riskReason}</template>
+                    </p>
+                </template>
+            </template>
+        </div>
+    </article>
+</template>

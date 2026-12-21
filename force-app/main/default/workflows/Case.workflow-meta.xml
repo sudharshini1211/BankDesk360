@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fieldUpdates>
+        <fullName>BD360_Case_Approval_Pending</fullName>
+        <description>Set when an address change or fee reversal is submitted.</description>
+        <field>Approval_Status__c</field>
+        <literalValue>Pending</literalValue>
+        <name>BD360 Case Approval Pending</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>BD360_Case_Approved</fullName>
+        <description>Final approval (BBB-46, BBB-49).</description>
+        <field>Approval_Status__c</field>
+        <literalValue>Approved</literalValue>
+        <name>BD360 Case Approved</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>BD360_Case_Rejected</fullName>
+        <description>Rejection (BBB-46, BBB-49).</description>
+        <field>Approval_Status__c</field>
+        <literalValue>Rejected</literalValue>
+        <name>BD360 Case Rejected</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>BD360_Escalate_L2</fullName>
+        <description>Milestone warning action (BBB-56): starts L2 escalation.</description>
+        <field>Escalation_Level__c</field>
+        <literalValue>L2</literalValue>
+        <name>BD360 Escalate L2</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>BD360_Escalate_L3</fullName>
+        <description>Milestone violation action (BBB-57): starts L3 escalation.</description>
+        <field>Escalation_Level__c</field>
+        <literalValue>L3</literalValue>
+        <name>BD360 Escalate L3</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+</Workflow>

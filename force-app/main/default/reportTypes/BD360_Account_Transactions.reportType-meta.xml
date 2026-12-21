@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ReportType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <baseObject>FinancialAccountTransaction</baseObject>
+    <category>other</category>
+    <deployed>true</deployed>
+    <description>BankDesk360 account transactions incl. fees and Nexora Pay payments (REPORTS-1412).</description>
+    <label>BD360 Account Transactions</label>
+    <sections>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Name</field>
+            <table>FinancialAccountTransaction</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>FinancialAccount</field>
+            <table>FinancialAccountTransaction</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>TransactionDate</field>
+            <table>FinancialAccountTransaction</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Amount</field>
+            <table>FinancialAccountTransaction</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Type</field>
+            <table>FinancialAccountTransaction</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>DebitCreditIndicator</field>
+            <table>FinancialAccountTransaction</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Description</field>
+            <table>FinancialAccountTransaction</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Is_Fee__c</field>
+            <table>FinancialAccountTransaction</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Nexora_Pay_Ref__c</field>
+            <table>FinancialAccountTransaction</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>CreatedDate</field>
+            <table>FinancialAccountTransaction</table>
+        </columns>
+        <masterLabel>BD360 Account Transactions</masterLabel>
+    </sections>
+</ReportType>

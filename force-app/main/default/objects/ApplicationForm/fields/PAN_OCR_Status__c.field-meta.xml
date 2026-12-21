@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PAN_OCR_Status__c</fullName>
+    <description>Result of the TruID OCR read of the uploaded PAN card. KYC via TruID.</description>
+    <externalId>false</externalId>
+    <label>PAN OCR Status</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Verified</fullName>
+                <default>false</default>
+                <label>Verified</label>
+            </value>
+            <value>
+                <fullName>Mismatch</fullName>
+                <default>false</default>
+                <label>Mismatch</label>
+            </value>
+            <value>
+                <fullName>Unreadable</fullName>
+                <default>false</default>
+                <label>Unreadable</label>
+            </value>
+            <value>
+                <fullName>Retrying</fullName>
+                <default>false</default>
+                <label>Retrying</label>
+            </value>
+            <value>
+                <fullName>Error</fullName>
+                <default>false</default>
+                <label>Error</label>
+            </value>
+            <value>
+                <fullName>Document Missing</fullName>
+                <default>false</default>
+                <label>Document Missing</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

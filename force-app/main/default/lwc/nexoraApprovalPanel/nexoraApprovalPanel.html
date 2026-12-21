@@ -1,0 +1,47 @@
+<template>
+    <!-- Shown only while the record has a pending approval request -->
+    <template lwc:if={pending}>
+        <section class={cardClass} aria-label="Pending approval">
+            <header class="nxp-head">
+                <span class="nxp-badge">Approval needed</span>
+                <h2 class="nxp-title">{pending.processName}</h2>
+            </header>
+            <div class="nxp-body">
+                <dl class="nxp-facts">
+                    <div><dt>Waiting with</dt><dd>{pending.approverName}</dd></div>
+                    <div><dt>Submitted by</dt><dd>{pending.submittedBy}</dd></div>
+                    <div><dt>Submitted on</dt><dd><lightning-formatted-date-time value={pending.submittedOn} year="numeric" month="short" day="numeric" hour="2-digit" minute="2-digit"></lightning-formatted-date-time></dd></div>
+                </dl>
+
+                <template lwc:if={pending.canAct}>
+                    <lightning-textarea class="nxp-comment" label="Comment" placeholder="Required when you reject" max-length="1000"
+                        value={comments} onchange={handleComments}></lightning-textarea>
+                    <template lwc:if={errorMessage}>
+                        <p class="nxp-error" role="alert">{errorMessage}</p>
+                    </template>
+                    <div class="nxp-actions">
+                        <button type="button" class="nxp-btn nxp-btn_approve" data-action="Approve" onclick={handleDecision} disabled={isWorking}>
+                            <template lwc:if={approving}><span class="nxp-spinner" aria-hidden="true"></span></template>
+                            Approve
+                        </button>
+                        <button type="button" class="nxp-btn nxp-btn_reject" data-action="Reject" onclick={handleDecision} disabled={isWorking}>
+                            <template lwc:if={rejecting}><span class="nxp-spinner nxp-spinner_dark" aria-hidden="true"></span></template>
+                            Reject
+                        </button>
+                    </div>
+                </template>
+                <template lwc:else>
+                    <p class="nxp-note">Only {pending.approverName} can decide this request.</p>
+                </template>
+            </div>
+        </section>
+    </template>
+
+    <!-- Short confirmation after a decision -->
+    <template lwc:if={doneMessage}>
+        <section class="nxp nxp_done" role="status">
+            <svg class="nxp-tick" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+            <span>{doneMessage}</span>
+        </section>
+    </template>
+</template>

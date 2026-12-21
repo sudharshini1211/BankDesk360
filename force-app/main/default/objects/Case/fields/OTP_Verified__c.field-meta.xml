@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>OTP_Verified__c</fullName>
+    <description>Step-up check passed (BBB-44, BBB-46).</description>
+    <externalId>false</externalId>
+    <label>OTP Verified</label>
+    <defaultValue>false</defaultValue>
+    <type>Checkbox</type>
+</CustomField>

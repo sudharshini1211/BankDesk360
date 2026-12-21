@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>T01 Applicant: application submitted (Status = Submitted). Related to ApplicationForm. {APPLICANT_FIRST_NAME} is filled by the sender.</description>
+    <encodingKey>UTF-8</encodingKey>
+    <name>BD360 Application Received</name>
+    <style>none</style>
+    <subject>We've received your Nexora Bank account application</subject>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

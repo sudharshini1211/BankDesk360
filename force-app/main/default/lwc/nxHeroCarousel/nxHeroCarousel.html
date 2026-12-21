@@ -1,0 +1,51 @@
+<template>
+    <section class="hero" aria-roledescription="carousel" aria-label="Highlights"
+        onmouseenter={handleMouseEnter} onmouseleave={handleMouseLeave}
+        onfocusin={handleFocusIn} onfocusout={handleFocusOut} onkeydown={handleKeyDown}>
+
+        <div class="viewport">
+            <div class="track" style={trackStyle} ontransitionend={handleTransitionEnd} aria-live={liveMode}>
+                <template for:each={slides} for:item="slide">
+                    <div key={slide.viewKey} class="slide" role="group" aria-roledescription="slide"
+                        aria-label={slide.ariaLabel} aria-hidden={slide.ariaHidden}>
+                        <div class="nx-wrap slide__row">
+                            <div class="slide__text">
+                                <span class={slide.pillClass}>{slide.label}</span>
+                                <template lwc:if={slide.isFirst}>
+                                    <h1 class="slide__title">{slide.title}</h1>
+                                </template>
+                                <template lwc:else>
+                                    <h2 class="slide__title">{slide.title}</h2>
+                                </template>
+                                <p class="slide__body">{slide.text}</p>
+                                <div class="slide__buttons">
+                                    <button type="button" class="nx-btn nx-btn_primary nx-btn_large" tabindex={slide.tabIndex}
+                                        data-action={slide.primary.action} onclick={handleAction}>{slide.primary.label}</button>
+                                    <button type="button" class="nx-btn nx-btn_light nx-btn_large" tabindex={slide.tabIndex}
+                                        data-action={slide.secondary.action} onclick={handleAction}>{slide.secondary.label}</button>
+                                </div>
+                            </div>
+                            <img class="slide__photo" src={slide.imageUrl} alt={slide.alt} loading="lazy">
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </div>
+
+        <!-- Controls: previous / dots / next -->
+        <div class="nx-wrap controls">
+            <button type="button" class="arrow" aria-label="Previous slide" onclick={handlePrevious}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+            </button>
+            <div class="dots">
+                <template for:each={dots} for:item="dot">
+                    <button key={dot.key} type="button" class={dot.className} aria-label={dot.label}
+                        aria-current={dot.current} data-index={dot.index} onclick={handleDot}></button>
+                </template>
+            </div>
+            <button type="button" class="arrow" aria-label="Next slide" onclick={handleNext}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+            </button>
+        </div>
+    </section>
+</template>

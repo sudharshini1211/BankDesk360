@@ -1,0 +1,72 @@
+@import 'c/nxStyles';
+
+.section { padding-top: 88px; text-align: center; }
+.eyebrow { color: var(--nx-teal-dark); font-size: 12px; font-weight: 700; letter-spacing: 0.12em; }
+.title { font-size: 36px; margin: 8px 0; }
+.lead { margin: 0 0 32px; color: var(--nx-slate); font-size: 16px; }
+
+.calculator {
+    display: grid; grid-template-columns: 3fr 2fr; text-align: left; border-radius: 20px; overflow: hidden;
+    border: 1px solid var(--nx-border); background: var(--nx-white); box-shadow: var(--nx-shadow-card);
+}
+
+/* Inputs */
+.inputs { padding: 32px; display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill {
+    min-height: var(--nx-tap, 44px); padding: 0 18px; border-radius: 999px; border: 1px solid var(--nx-border-strong);
+    background: var(--nx-white); color: var(--nx-ink); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+    transition: background-color var(--nx-fast) var(--nx-ease-out), color var(--nx-fast) var(--nx-ease-out), transform var(--nx-fast) var(--nx-ease-out);
+}
+.pill:active { transform: scale(0.97); }
+.pill:focus-visible, .slider:focus-visible, .amount-input:focus-visible { outline: 3px solid var(--nx-teal); outline-offset: 2px; }
+.pill_on { background: var(--nx-navy); border-color: var(--nx-navy); color: var(--nx-white); }
+
+.field { display: flex; flex-direction: column; gap: 10px; }
+.field-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.field-head label { font-weight: 600; font-size: 15px; color: var(--nx-ink); }
+.value { font-family: var(--nx-font-heading); font-weight: 700; font-size: 18px; color: var(--nx-navy); }
+.amount-box {
+    display: inline-flex; align-items: center; gap: 4px; padding: 0 12px; min-height: var(--nx-tap, 44px);
+    border: 1px solid var(--nx-border-strong); border-radius: 8px; font-weight: 700; color: var(--nx-navy);
+}
+.amount-input { border: 0; width: 130px; font: inherit; font-size: 18px; color: var(--nx-navy); background: transparent; text-align: right; }
+.slider { width: 100%; accent-color: var(--nx-teal-dark); min-height: 32px; cursor: pointer; }
+.limits { display: flex; justify-content: space-between; font-size: 12px; color: var(--nx-slate); }
+.error { margin: 0; color: var(--nx-danger); font-size: 13px; }
+
+/* Result (navy panel) */
+.result {
+    background: linear-gradient(160deg, var(--nx-navy), var(--nx-navy-2)); color: var(--nx-white);
+    padding: 32px; display: flex; flex-direction: column; gap: 14px; min-width: 0;
+}
+.result-label { margin: 0; color: var(--nx-on-navy); font-size: 14px; }
+.emi { margin: 0; font-family: var(--nx-font-heading); font-weight: 800; font-size: 40px; line-height: 1.1; color: var(--nx-white); }
+.bar { position: relative; height: 10px; border-radius: 999px; background: var(--nx-teal); overflow: hidden; }
+.bar-interest {
+    position: absolute; inset: 0; background: var(--nx-gold); transform-origin: right center;
+    transition: transform var(--nx-medium, 300ms) var(--nx-ease-out);
+}
+.breakdown { margin: 0; display: flex; flex-direction: column; gap: 10px; font-size: 14px; }
+.breakdown div { display: flex; justify-content: space-between; gap: 12px; }
+.breakdown dt { color: var(--nx-on-navy); display: flex; align-items: center; gap: 8px; }
+.breakdown dd { margin: 0; font-weight: 700; }
+.breakdown .total { border-top: 1px solid rgba(255, 255, 255, 0.2); padding-top: 10px; }
+.breakdown .total dt { color: var(--nx-white); font-weight: 600; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.dot_principal { background: var(--nx-teal); }
+.dot_interest { background: var(--nx-gold); }
+.talk { margin-top: 8px; }
+.disclaimer { margin: 0; font-size: 12px; color: var(--nx-on-navy-soft); }
+
+@media (max-width: 1023px) { .calculator { grid-template-columns: 1fr; } }
+@media (max-width: 767px) {
+    .section { padding-top: 56px; }
+    .title { font-size: 28px; }
+    .inputs, .result { padding: 20px; }
+    .emi { font-size: 32px; }
+    .amount-input { width: 110px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .bar-interest, .pill { transition: none; }
+}

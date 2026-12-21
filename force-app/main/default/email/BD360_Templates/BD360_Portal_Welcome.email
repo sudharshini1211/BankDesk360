@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your Nexora Bank Net Banking access</title></head>
+<body style="margin:0;padding:0;background:#F4F6F9;">
+<!-- Nexora Bank | Net Banking Welcome | BD360_Portal_Welcome -->
+<div style="display:none;max-height:0;overflow:hidden;">Your Nexora Bank Net Banking access</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#F4F6F9" style="background:#F4F6F9;">
+<tr><td align="center" style="padding:24px 12px;">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#FFFFFF;border:1px solid #E5E7EB;border-radius:10px;overflow:hidden;">
+  <!-- HEADER: white bar, logo left, link right -->
+  <tr><td style="padding:18px 28px;border-top:4px solid #00A6A6;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+      <td><img src="https://your-site.my.site.com/resource/NexoraEmailAssets/nexora-logo.png" width="160" height="38" alt="Nexora Bank" style="display:block;border:0;"></td>
+      <td align="right" style="font-family:Arial,Helvetica,sans-serif;font-size:13px;"><a href="https://your-site.my.site.com/nexorabank/login" style="color:#007C7C;text-decoration:none;font-weight:bold;">Net Banking</a></td>
+    </tr></table></td></tr>
+  <!-- BANNER IMAGE (1200x400 file shown at 600x200) -->
+  <tr><td><img src="https://your-site.my.site.com/resource/NexoraEmailAssets/banners/t05.png" width="600" alt="Your online banking is ready" style="display:block;width:100%;max-width:600px;height:auto;border:0;"></td></tr>
+  <!-- CONTENT -->
+  <tr><td style="padding:28px 28px 8px;">
+    <span style="display:inline-block;background:#E6F4EC;color:#1E7B4F;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:bold;letter-spacing:.5px;text-transform:uppercase;padding:5px 12px;border-radius:999px;">Account active</span>
+    <h1 style="font-family:Arial,Helvetica,sans-serif;font-size:22px;line-height:30px;color:#0A2540;margin:16px 0 12px;">Hi {!Receiving_User.FirstName}, you're all set</h1>
+    <p style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:24px;color:#1F2937;margin:0 0 14px;">Your Nexora Bank Net Banking login has been created. Use the button below to set your password and sign in for the first time.</p>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F8FAFC;border:1px solid #E5E7EB;border-radius:8px;margin-top:6px;"><tr><td style="font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#6B7280;padding:10px 16px;border-bottom:1px solid #E5E7EB;width:42%;">Username</td><td style="font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#1F2937;font-weight:bold;padding:10px 16px;border-bottom:1px solid #E5E7EB;">{!Receiving_User.Username}</td></tr><tr><td style="font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#6B7280;padding:10px 16px;border-bottom:1px solid #E5E7EB;width:42%;">Login page</td><td style="font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#1F2937;font-weight:bold;padding:10px 16px;border-bottom:1px solid #E5E7EB;">{!Community_Url}</td></tr></table>
+    <table role="presentation" cellpadding="0" cellspacing="0" style="margin:22px 0 6px;"><tr><td bgcolor="#007C7C" style="border-radius:6px;"><a href="{!Community_Url}" style="display:inline-block;padding:13px 28px;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:bold;color:#FFFFFF;text-decoration:none;border-radius:6px;">Set my password &rarr;</a></td></tr></table><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:22px;"><tr><td style="background:#E6F6F6;border-left:4px solid #00A6A6;border-radius:4px;padding:12px 16px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:20px;color:#006B6B;">This link expires in 24 hours. If it does, use 'Forgot password' on the login page.</td></tr></table>
+    <p style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:24px;color:#1F2937;margin:26px 0 0;">Warm regards,<br><strong style="color:#0A2540;">Team Nexora Bank</strong></p>
+  </td></tr>
+  <!-- SECURITY STRIP -->
+  <tr><td style="padding:20px 28px 24px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+      <td style="border-top:1px solid #E5E7EB;padding-top:16px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:18px;color:#6B7280;">
+      &#128274; Nexora Bank will never ask for your OTP, PIN, CVV or password by email, phone or SMS.</td></tr></table></td></tr>
+  <!-- FOOTER: navy -->
+  <tr><td bgcolor="#0A2540" style="background:#0A2540;padding:24px 28px;">
+    <img src="https://your-site.my.site.com/resource/NexoraEmailAssets/nexora-logo-white.png" width="120" height="29" alt="Nexora Bank" style="display:block;border:0;margin-bottom:12px;">
+    <p style="font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:19px;color:#C8D3E0;margin:0 0 8px;">Nexora Bank Ltd., 12 MG Road, Bengaluru 560001 &nbsp;|&nbsp; 24x7 helpline 1800-000-0000</p>
+    <p style="font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:19px;margin:0 0 10px;">
+      <a href="https://your-site.my.site.com/nexorabank/help" style="color:#F2B134;text-decoration:none;">Help centre</a> &nbsp;&middot;&nbsp;
+      <a href="https://your-site.my.site.com/nexorabank/terms" style="color:#F2B134;text-decoration:none;">Privacy</a> &nbsp;&middot;&nbsp;
+      <a href="https://your-site.my.site.com/nexorabank/terms" style="color:#F2B134;text-decoration:none;">Terms</a></p>
+    <p style="font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:16px;color:#8FA3BA;margin:0;">This is an automated message for BankDesk360 (a demo POC; Nexora Bank is a fictional bank). Please do not reply to this email.</p>
+  </td></tr>
+</table></td></tr></table>
+</body></html>

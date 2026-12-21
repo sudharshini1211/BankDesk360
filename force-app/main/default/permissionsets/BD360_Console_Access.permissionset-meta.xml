@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Gives Nexora Bank staff the BankDesk360 console app (BD360_Console): workspace tabs + Omni-Channel utility for portal chats.
+     Kept separate so the big staff permission sets do not need to be redeployed. -->
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <applicationVisibilities>
+        <application>BD360_Console</application>
+        <visible>true</visible>
+    </applicationVisibilities>
+    <description>BD360: access to the BankDesk360 console app (BD360_Console). Assign to all staff personas.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>BD360 Console Access</label>
+</PermissionSet>

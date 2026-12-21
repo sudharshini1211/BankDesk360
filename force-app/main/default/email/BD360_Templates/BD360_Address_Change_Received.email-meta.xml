@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>T10 Customer: address change received (BBB-46). Related to Case.</description>
+    <encodingKey>UTF-8</encodingKey>
+    <name>BD360 Address Change Received</name>
+    <style>none</style>
+    <subject>Address change request received - {!Case.CaseNumber}</subject>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

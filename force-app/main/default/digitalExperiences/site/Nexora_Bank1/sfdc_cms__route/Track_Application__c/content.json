@@ -1,0 +1,12 @@
+{
+  "type": "sfdc_cms__route",
+  "title": "Track My Application",
+  "contentBody": {
+    "activeViewId": "Track_Application",
+    "configurationTags": [],
+    "pageAccess": "Public",
+    "routeType": "custom-track-application",
+    "urlPrefix": "track-application"
+  },
+  "urlName": "track-application"
+}

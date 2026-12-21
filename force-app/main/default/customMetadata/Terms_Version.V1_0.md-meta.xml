@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Version 1.0</label>
+    <protected>false</protected>
+    <values>
+        <field>Version__c</field>
+        <value xsi:type="xsd:string">1.0</value>
+    </values>
+    <values>
+        <field>Effective_Date__c</field>
+        <value xsi:type="xsd:date">2026-12-02</value>
+    </values>
+    <values>
+        <field>Is_Current__c</field>
+        <value xsi:type="xsd:boolean">true</value>
+    </values>
+    <values>
+        <field>Terms_Text__c</field>
+        <value xsi:type="xsd:string">NEXORA BANK (FICTIONAL) – ACCOUNT AND NET BANKING TERMS
+Version 1.0 – effective 2 December 2026
+Demo terms, not legal advice. Nexora Bank is a fictional bank used to demonstrate the BankDesk360 system. All data in this demo is synthetic.
+
+1. Account opening and eligibility
+1.1 You must be at least 18 years old on the date you apply and an Indian resident.
+1.2 One application per person. If your PAN or email is already used in another application, we may ask you to confirm that it is a different person, or we may reject the new application.
+1.3 Products: Nexora Savings Account, Nexora Current Account and Nexora Salary Account. The account type you choose decides the minimum balance (see section 7).
+1.4 Your application is complete only after you accept these terms and it is submitted. We tell you the result by email.
+
+2. Identity verification (KYC)
+2.1 By submitting you agree that we check your identity using your PAN and Aadhaar.
+2.2 The check is automatic. In this demo a simulator is used; later it may be done by our verification partner, either by reading the PAN and Aadhaar files you upload or through DigiLocker, where you sign in yourself and give consent.
+2.3 If the check is unclear (for example the name does not match or a document cannot be read), a bank officer reviews it by hand.
+2.4 We may ask for more documents, or reject the application, if your identity cannot be confirmed.
+
+3. Risk rating and approval
+3.1 Every application gets a risk rating from your KYC result, your employment type and your expected deposits.
+3.2 The risk rating decides which bank team approves your application. Higher-risk applications need a more senior approver.
+3.3 Every decision (approved, rejected or documents requested) is recorded with the name of the person who decided and the time.
+3.4 When your application is approved, we create your customer record, your account with the opening deposit, and your Net Banking login.
+
+4. Your data and privacy
+4.1 We store only what we need to open and run your account: name, date of birth, email, mobile number, address, account type and the KYC result.
+4.2 For identity numbers we keep only a masked PAN (last 4 characters) and the last 4 digits of your Aadhaar. We never store your full Aadhaar number, your photo or downloaded identity documents from verification services.
+4.3 Every call to a verification service is logged with its status and a shortened, cleaned-up response so we can fix problems. Logs never contain document images or full identity numbers.
+4.4 Your risk rating is internal. Service staff see only a service flag, not the rating.
+4.5 We do not sell your data. In this demo, data is kept only for the demo and may be deleted at any time.
+
+5. Net Banking and security
+5.1 Keep your Net Banking username and password secret. Do not share them with anyone, including bank staff.
+5.2 For sensitive requests (blocking a card, changing your address) we send a one-time password (OTP) to your registered email. An OTP is valid for 5 minutes and can be used once.
+5.3 Nexora Bank will never ask for your password or OTP by phone, email, chat or WhatsApp.
+5.4 In Net Banking you see only your own accounts, cards, transactions and requests.
+
+6. Service requests and timelines
+6.1 You can raise these requests in Net Banking or through the assistant: block a lost or stolen card, dispute a fee, change your address, request a statement, and request a debit card.
+6.2 Each request has a target time. Net Banking shows the due time. If a request is close to its target, it moves to a team lead; if the target is missed, it moves to a service manager.
+6.3 A blocked card cannot be used again. A replacement card is created only after the bank approves the replacement request.
+6.4 Address changes take effect only after a bank officer approves them.
+6.5 Fee reversals up to Rs 1,000 can be decided by a service agent. Larger reversals need a service manager's approval.
+6.6 A debit card is issued only after the bank approves your debit card request.
+
+7. Fees
+7.1 If your balance falls below the minimum balance for your account type, a minimum-balance charge may apply. Minimum balance: Savings Rs 1,000; Current Rs 10,000; Salary none.
+7.2 Fees are shown as transactions in your account history.
+7.3 You can dispute a fee in Net Banking ("Dispute a fee"). We review it and tell you the result.
+
+8. Virtual assistant (chat and WhatsApp)
+8.1 The Nexora Bank Assistant is an automated (AI) assistant. It can tell you the status of your own requests and open a new request for you after you confirm.
+8.2 The assistant cannot approve applications, reverse fees, block cards or change addresses. For these it opens a request or tells you how to do it in Net Banking.
+8.3 The assistant only talks about your own requests. It never discusses another customer.
+8.4 If the assistant cannot help, your chat is passed to a bank team member.
+8.5 WhatsApp is used only if you opt in. You can opt out at any time.
+
+9. Communications
+9.1 We contact you by email about your application result, OTPs, your Net Banking login and updates on your requests.
+9.2 If you opt in to WhatsApp, we may also send request updates there.
+9.3 Keep your email address and mobile number up to date.
+
+10. Changes and contact
+10.1 We may change these terms. The new version and its date are shown on the Terms &amp; Conditions page. Every application records the version that was accepted.
+10.2 Contact (fictional): Nexora Bank Customer Care, support@nexorabank.example.
+10.3 This is a demo system. Nexora Bank does not exist, no real accounts are opened, and these terms create no legal obligations.</value>
+    </values>
+</CustomMetadata>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Resolution_Notes__c</fullName>
+    <description>Email template T13: what was done to resolve the request; the agent fills it before closing the case.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Shown to the customer in the "Request resolved" email. Plain words, no internal notes.</inlineHelpText>
+    <label>Resolution Notes</label>
+    <length>2000</length>
+    <trackHistory>false</trackHistory>
+    <type>LongTextArea</type>
+    <visibleLines>4</visibleLines>
+</CustomField>

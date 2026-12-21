@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Minimum_Age__c</fullName>
+    <description>Phase 5A: minimum age (years) of an applicant on the application date. Used by the Applicant validation rule, the officer screen flow and the portal form.</description>
+    <externalId>false</externalId>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <inlineHelpText>Applicants younger than this cannot submit an application.</inlineHelpText>
+    <label>Minimum Age</label>
+    <precision>3</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

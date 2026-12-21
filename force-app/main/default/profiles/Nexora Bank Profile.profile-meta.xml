@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Site guest user profile of the Nexora Bank LWR site (public pages: Home, Login, Open an Account).
+  Minimum access only - every line is listed with its reason in PROJECT_DOCUMENTATION.md (Site rebuild, guest access).
+  Deploying a profile only changes the items in this file; everything else stays "no access".
+-->
+<Profile xmlns="http://soap.sforce.com/2006/04/metadata">
+    <!-- Login page: custom login (Site.login) -->
+    <classAccesses>
+        <apexClass>NexoraLoginController</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <!-- Open an Account: nxDocumentUpload calls uploadDocument (token-protected, insert only) -->
+    <classAccesses>
+        <apexClass>PortalApplicationService</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <!-- Open an Account: flow actions that create and submit the visitor's own Draft application -->
+    <classAccesses>
+        <apexClass>PortalApplicationStartAction</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
+        <apexClass>PortalApplicationSubmitAction</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <!-- Open an Account: the account-type list (a guest can't read Product2 records itself, issue #69) -->
+    <classAccesses>
+        <apexClass>PortalProductListAction</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <!-- Open an Account: the Terms & Conditions text (bd360Terms) -->
+    <classAccesses>
+        <apexClass>TermsService</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <custom>true</custom>
+    <!-- Open an Account flow: 18+ minimum age and the current terms version -->
+    <customMetadataTypeAccesses>
+        <enabled>true</enabled>
+        <name>BD360_Setting__mdt</name>
+    </customMetadataTypeAccesses>
+    <customMetadataTypeAccesses>
+        <enabled>true</enabled>
+        <name>Terms_Version__mdt</name>
+    </customMetadataTypeAccesses>
+    <!-- Open an Account flow: account type list (active Nexora products, public catalogue data) -->
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Product2.Account_Type__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <!-- The website application flow -->
+    <flowAccesses>
+        <enabled>true</enabled>
+        <flow>BD360_Open_Account_Guest</flow>
+    </flowAccesses>
+    <objectPermissions>
+        <allowCreate>false</allowCreate>
+        <allowDelete>false</allowDelete>
+        <allowEdit>false</allowEdit>
+        <allowRead>true</allowRead>
+        <modifyAllRecords>false</modifyAllRecords>
+        <object>Product2</object>
+        <viewAllRecords>false</viewAllRecords>
+    </objectPermissions>
+    <userLicense>Guest User License</userLicense>
+    <userPermissions>
+        <enabled>false</enabled>
+        <name>ApiEnabled</name>
+    </userPermissions>
+</Profile>

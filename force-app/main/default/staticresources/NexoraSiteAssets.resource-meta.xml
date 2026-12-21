@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<StaticResource xmlns="http://soap.sforce.com/2006/04/metadata">
+    <cacheControl>Public</cacheControl>
+    <contentType>application/zip</contentType>
+    <description>Nexora Bank LWR site assets: images/ (13 photos), fonts/ (self-hosted Inter + Plus Jakarta Sans) and nexora-tokens.css (brand tokens). No external URLs.</description>
+</StaticResource>

@@ -1,0 +1,85 @@
+<template>
+    <lightning-card title="Make a Payment" icon-name="standard:payment_gateway">
+        <div class="slds-p-horizontal_medium">
+
+            <!-- Loading / error for the account list -->
+            <template lwc:if={loadError}>
+                <div class="slds-text-color_error slds-m-bottom_small">{loadError}</div>
+            </template>
+
+            <!-- Step 1: enter details -->
+            <template lwc:if={isFormStep}>
+                <lightning-combobox
+                    label="Pay from"
+                    placeholder="Choose your account"
+                    options={accountOptions}
+                    value={financialAccountId}
+                    onchange={handleAccountChange}
+                    required>
+                </lightning-combobox>
+
+                <template lwc:if={selectedBalanceText}>
+                    <p class="slds-text-body_small slds-text-color_weak slds-m-top_xx-small">
+                        Available balance: {selectedBalanceText}
+                    </p>
+                </template>
+
+                <lightning-input label="Pay to (biller or name)" value={payee}
+                    onchange={handlePayeeChange} max-length="80" required
+                    class="slds-m-top_small"></lightning-input>
+
+                <lightning-input type="number" label="Amount (INR)" value={amount}
+                    formatter="currency" step="0.01" min="1" max={maxAmount}
+                    onchange={handleAmountChange} required
+                    class="slds-m-top_small"></lightning-input>
+
+                <lightning-input label="Note (optional)" value={note}
+                    onchange={handleNoteChange} max-length="100"
+                    class="slds-m-top_small"></lightning-input>
+
+                <template lwc:if={formError}>
+                    <div class="slds-text-color_error slds-m-top_small">{formError}</div>
+                </template>
+
+                <lightning-button variant="brand" label="Review payment" onclick={handleReview}
+                    class="slds-m-top_medium slds-show"></lightning-button>
+            </template>
+
+            <!-- Step 2: confirm -->
+            <template lwc:if={isConfirmStep}>
+                <div class="slds-box slds-theme_shade">
+                    <p class="slds-text-heading_small slds-m-bottom_small">Please confirm</p>
+                    <p>From: <strong>{selectedAccountName}</strong></p>
+                    <p>To: <strong>{payee}</strong></p>
+                    <p>Amount: <strong>{amountText}</strong></p>
+                    <template lwc:if={note}><p>Note: {note}</p></template>
+                </div>
+
+                <template lwc:if={formError}>
+                    <div class="slds-text-color_error slds-m-top_small">{formError}</div>
+                </template>
+
+                <div class="slds-m-top_medium">
+                    <lightning-button label="Back" onclick={handleBack} disabled={isPaying}></lightning-button>
+                    <lightning-button variant="brand" label={payButtonLabel} onclick={handlePay}
+                        disabled={isPaying} class="slds-m-left_small"></lightning-button>
+                </div>
+                <template lwc:if={isPaying}>
+                    <lightning-spinner alternative-text="Processing payment" size="small"></lightning-spinner>
+                </template>
+            </template>
+
+            <!-- Step 3: done -->
+            <template lwc:if={isDoneStep}>
+                <div class="slds-box slds-theme_success">
+                    <p class="slds-text-heading_small">Payment successful</p>
+                    <p class="slds-m-top_x-small">{result.message}</p>
+                    <p>New balance: {newBalanceText}</p>
+                    <p class="slds-text-body_small">Reference: {result.transactionId}</p>
+                </div>
+                <lightning-button label="Make another payment" onclick={handleReset}
+                    class="slds-m-top_medium slds-show"></lightning-button>
+            </template>
+        </div>
+    </lightning-card>
+</template>

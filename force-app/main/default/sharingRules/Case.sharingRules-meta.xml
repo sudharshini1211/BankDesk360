@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <!-- 11 Dec (issue #100, A95): an address change that is still waiting for the Team Lead's approval can escalate to L3
+         (owner = BD360 Service Managers queue) before Tara approves. Team Leads must still open the case to approve it. -->
+    <sharingOwnerRules>
+        <fullName>BD360_Escalated_To_Team_Leads</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>BankDesk360: cases escalated to L3 (owned by the BD360 Service Managers queue) stay visible to Team Leads, who may still have to approve them (address change approval) and know the case history.</description>
+        <label>BD360 Escalated To Team Leads</label>
+        <sharedTo>
+            <role>BD360_Team_Lead</role>
+        </sharedTo>
+        <sharedFrom>
+            <queue>BD360_Service_Managers</queue>
+        </sharedFrom>
+    </sharingOwnerRules>
+</SharingRules>

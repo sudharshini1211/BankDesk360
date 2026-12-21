@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AI_Case_Summary__c</fullName>
+    <description>Short summary for staff (BBB-52).</description>
+    <externalId>false</externalId>
+    <label>Case Summary</label>
+    <length>32768</length>
+    <type>LongTextArea</type>
+    <visibleLines>4</visibleLines>
+</CustomField>

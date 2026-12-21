@@ -1,0 +1,4 @@
+/* nxStateCity - two linked dropdowns, side by side on wide screens, stacked on phones. */
+:host { display: block; }
+.nsc { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 600px) { .nsc { grid-template-columns: 1fr 1fr; } }

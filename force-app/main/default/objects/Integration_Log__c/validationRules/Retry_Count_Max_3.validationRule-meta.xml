@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Retry_Count_Max_3</fullName>
+    <active>true</active>
+    <description>KYC via TruID: a call is retried at most 3 times, so Retry Count can never be more than 3.</description>
+    <errorConditionFormula>Retry_Count__c &gt; 3</errorConditionFormula>
+    <errorDisplayField>Retry_Count__c</errorDisplayField>
+    <errorMessage>Retry Count cannot be greater than 3 (maximum 3 retries).</errorMessage>
+</ValidationRule>

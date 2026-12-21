@@ -1,0 +1,23 @@
+@import 'c/nxStyles';
+
+.section { padding-top: 88px; }
+.head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+.title { font-size: 36px; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.story {
+    border: 1px solid var(--nx-border); border-radius: 18px; overflow: hidden; background: var(--nx-white);
+    transition: transform var(--nx-fast) var(--nx-ease-out), box-shadow var(--nx-fast) var(--nx-ease-out);
+}
+.story:hover { transform: translateY(-4px); box-shadow: var(--nx-shadow-card); }
+.photo-frame { overflow: hidden; height: 220px; }
+.photo { height: 220px; width: 100%; display: block; object-fit: cover; transition: transform var(--nx-medium) var(--nx-ease-out); }
+/* secondary action: the photo zooms slightly while the card lifts */
+.story:hover .photo { transform: scale(1.04); }
+.body { padding: 22px; }
+.label { font-size: 12px; font-weight: 700; color: var(--nx-teal-dark); letter-spacing: 0.1em; }
+h3 { margin: 8px 0; font-size: 20px; }
+p { margin: 0 0 4px; color: var(--nx-slate); font-size: 14px; line-height: 1.6; }
+
+@media (max-width: 1023px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 767px) { .section { padding-top: 56px; } .title { font-size: 28px; } .grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .story:hover, .story:hover .photo { transform: none; } }

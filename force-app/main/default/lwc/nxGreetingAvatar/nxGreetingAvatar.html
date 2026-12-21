@@ -1,0 +1,15 @@
+<template>
+    <div class="greeting">
+        <div class="avatar-wrap">
+            <div class="ring">
+                <img class="avatar" src={avatarUrl} alt={avatarAlt} width="104" height="104">
+            </div>
+            <span class="online" role="img" aria-label="Online"></span>
+        </div>
+        <div class="text">
+            <span class="hello">{greeting}</span>
+            <h1 class="name">{name}</h1>
+            <span class="login">{lastLoginText}</span>
+        </div>
+    </div>
+</template>

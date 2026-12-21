@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Mock TruID API (MockTruIdSupport): the Basic-auth username and password the mock endpoints accept. Demo-only mock credentials, not the real TruID keys. Change the Default password in Setup after deploy.</description>
+    <label>Mock TruID Setting</label>
+    <pluralLabel>Mock TruID Settings</pluralLabel>
+    <visibility>Public</visibility>
+</CustomObject>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Plan story WA: lets staff whose actions send a WhatsApp update (closing a request, approving an application) use the External Credential BD360_Twilio. No object access.</description>
+    <externalCredentialPrincipalAccesses>
+        <enabled>true</enabled>
+        <externalCredentialPrincipal>BD360_Twilio-Twilio_Principal</externalCredentialPrincipal>
+    </externalCredentialPrincipalAccesses>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>BD360 WhatsApp Callout</label>
+</PermissionSet>

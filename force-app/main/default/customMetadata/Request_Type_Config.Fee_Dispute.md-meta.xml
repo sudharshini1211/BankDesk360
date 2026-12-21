@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Fee Dispute</label>
+    <protected>false</protected>
+    <values>
+        <field>Record_Type__c</field>
+        <value xsi:type="xsd:string">BD360_Fee_Dispute</value>
+    </values>
+    <values>
+        <field>Queue_Name__c</field>
+        <value xsi:type="xsd:string">BD360_Account_Services</value>
+    </values>
+    <values>
+        <field>Entitlement_Name__c</field>
+        <value xsi:type="xsd:string">BD360 Fee Dispute</value>
+    </values>
+    <values>
+        <field>Needs_OTP__c</field>
+        <value xsi:type="xsd:boolean">false</value>
+    </values>
+    <values>
+        <field>Portal_Label__c</field>
+        <value xsi:type="xsd:string">Dispute a fee</value>
+    </values>
+    <values>
+        <field>Portal_Description__c</field>
+        <value xsi:type="xsd:string">Pick the fee you think is wrong.</value>
+    </values>
+    <values>
+        <field>Sort_Order__c</field>
+        <value xsi:type="xsd:double">2</value>
+    </values>
+    <values>
+        <field>Resolution_Steps__c</field>
+        <value xsi:type="xsd:string">Open the Disputed Transaction and check the date, amount and account of the fee.
+Compare the account balance at that time with the product's minimum balance (Product &gt; Minimum Balance).
+If the fee was charged wrongly, enter the Reversal Amount on the case and save. Up to your agent limit (Rs 1,000, setting Fee Reversal Limit) you can reverse it yourself; above the limit the case goes to a Service Manager for approval.
+If the fee was correct, leave the Reversal Amount empty and explain the minimum-balance rule in the notes.
+Press "Reverse the fee and close" (the amount is credited back to the account) or "Close - the fee was correct".</value>
+    </values>
+</CustomMetadata>
